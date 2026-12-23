@@ -88,6 +88,8 @@ def test_rechaza_mas_de_20_personajes_por_lote():
 def test_resuelve_plantilla_2014_segun_bandera(monkeypatch, tmp_path):
     monkeypatch.setattr(generar, 'RAIZ', tmp_path)
     nombre = 'DND2014_FICHA_EDITABLE.pdf'
+    assert generar.USAR_PLANTILLA_2014_DEL_REPO is True
+    assert generar.resolver_plantilla('2014') == tmp_path / 'plantilla' / nombre
     monkeypatch.setattr(generar, 'USAR_PLANTILLA_2014_DEL_REPO', False)
     assert generar.resolver_plantilla('2014') == tmp_path / 'salida' / nombre
     monkeypatch.setattr(generar, 'USAR_PLANTILLA_2014_DEL_REPO', True)

@@ -35,7 +35,7 @@ python -m pip install pymupdf
 python tools/crear_plantilla_editable_2014.py ruta/al/dnd_blankcharactersheet_es.pdf salida/DND2014_FICHA_EDITABLE.pdf
 ```
 
-Para usarla localmente con el CLI, guarda la copia personal en `salida/DND2014_FICHA_EDITABLE.pdf`, excluida de Git, o pásala con `--plantilla`. Si existe una plantilla 2014 redistribuible en `plantilla/DND2014_FICHA_EDITABLE.pdf`, cambia `USAR_PLANTILLA_2014_DEL_REPO` a `True` en `generar.py` para seleccionarla; `--plantilla` siempre tiene prioridad. No subas la plantilla original ni una copia de uso personal. Para generar fichas 2014 desde el CLI también necesitas PyMuPDF: `python -m pip install pymupdf`.
+Para usarla localmente con el CLI, guarda la copia personal de 8 páginas en `plantilla/DND2014_FICHA_EDITABLE.pdf`; esta ruta es la seleccionada por defecto. `.gitignore` ignora una copia nueva con ese nombre para evitar agregarla accidentalmente. La bandera `USAR_PLANTILLA_2014_DEL_REPO` en `generar.py` puede ponerse en `False` para usar la copia alternativa de `salida/`, o pasa una ruta con `--plantilla` (tiene prioridad). No subas la plantilla original ni una copia de uso personal. Para generar fichas 2014 desde el CLI también necesitas PyMuPDF: `python -m pip install pymupdf`.
 
 ## Línea de comandos
 
@@ -48,7 +48,7 @@ python generar.py --clase guerrero --clase mago --especie enano --semilla 42
 python generar.py --config config/filtros.ejemplo.yaml
 ```
 
-Filtros disponibles: `--nivel` (común) o `--niveles` (lista separada por comas con un nivel por personaje), `--cantidad` (máximo 20 por lote), `--clase`, `--especie`, `--trasfondo` (repetibles), `--estilo` (`cuerpo`, `distancia`, `lanzador`), `--metodo` (`arreglo_estandar`, `tirada_4d6`) y `--semilla`. Para 2014, pasa una plantilla con `--plantilla`; por defecto el CLI usa la copia local en `salida/`, o la del repositorio en `plantilla/` cuando `USAR_PLANTILLA_2014_DEL_REPO` está activada. En la web, “Todos al mismo nivel” es la opción predeterminada; también se puede elegir un nivel, clase, especie y subclase por personaje, dejando opciones en aleatorio. En un archivo de configuración, `niveles` acepta una lista que debe tener exactamente `cantidad` elementos. Las claves de clase, especie y trasfondo son las del YAML de la edición elegida.
+Filtros disponibles: `--nivel` (común) o `--niveles` (lista separada por comas con un nivel por personaje), `--cantidad` (máximo 20 por lote), `--clase`, `--especie`, `--trasfondo` (repetibles), `--estilo` (`cuerpo`, `distancia`, `lanzador`), `--metodo` (`arreglo_estandar`, `tirada_4d6`) y `--semilla`. Para 2014, pasa una plantilla con `--plantilla`; por defecto el CLI usa la copia local de 8 páginas en `plantilla/`, o la de `salida/` si se desactiva `USAR_PLANTILLA_2014_DEL_REPO`. En la web, “Todos al mismo nivel” es la opción predeterminada; también se puede elegir un nivel, clase, especie y subclase por personaje, dejando opciones en aleatorio. En un archivo de configuración, `niveles` acepta una lista que debe tener exactamente `cantidad` elementos. Las claves de clase, especie y trasfondo son las del YAML de la edición elegida.
 
 ## Estructura
 

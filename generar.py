@@ -19,7 +19,7 @@ from fichas import motor, pdf, union
 
 RAIZ = Path(__file__).resolve().parent
 MAX_PERSONAJES = 20
-USAR_PLANTILLA_2014_DEL_REPO = True  # True: plantilla/; False: copia local en salida/
+USAR_PLANTILLA_2014_DEL_REPO = True  # False para usar la copia local alternativa en salida/
 
 
 def slug(s):
