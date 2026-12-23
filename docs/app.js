@@ -367,7 +367,7 @@ async function cargarEdicion(edicion) {
     }
   } else if (edicion === '2014') {
     try {
-      const r = await fetch('../plantilla/DND2014_FICHA_EDITABLE.pdf');
+      const r = await fetch('DND2014_FICHA_EDITABLE.pdf');
       if (!r.ok) throw new Error(`No se pudo cargar la plantilla local (${r.status}).`);
       const bytes = new Uint8Array(await r.arrayBuffer());
       await validarPlantilla(bytes, edicion);
