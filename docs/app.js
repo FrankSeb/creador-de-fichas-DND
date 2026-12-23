@@ -365,7 +365,7 @@ async function cargarEdicion(edicion) {
     } catch (e) {
       aviso(e.message);
     }
-  } else if (edicion === '2014' && ['localhost', '127.0.0.1', '::1'].includes(location.hostname)) {
+  } else if (edicion === '2014') {
     try {
       const r = await fetch('../plantilla/DND2014_FICHA_EDITABLE.pdf');
       if (!r.ok) throw new Error(`No se pudo cargar la plantilla local (${r.status}).`);
