@@ -2,8 +2,9 @@
 import { ABS, MAX_NIVEL, crearRng, generar, mod, sg } from './motor.js';
 import { crearPDF, unirAplanados } from './pdf.js';
 
+const MAX_PERSONAJES = 20;
 const $ = (s) => document.querySelector(s);
-const estado = { datos: null, plantilla: null, nombrePlantilla: '', fichas: [], filtros: null, personajes: [], ocupado: false };
+const estado = { edicion: '2024', datos: null, plantilla: null, nombrePlantilla: '', fichas: [], filtros: null, personajes: [], ocupado: false };
 
 // ---------- almacenamiento local de la plantilla (IndexedDB) ----------
 const BD = 'fichas-dnd';
@@ -15,33 +16,36 @@ function abrirBD() {
     r.onerror = () => rej(r.error);
   });
 }
-async function guardarPlantilla(nombre, bytes) {
-  try {
-    const db = await abrirBD();
-    await new Promise((res, rej) => {
-      const t = db.transaction('archivos', 'readwrite');
-      t.objectStore('archivos').put({ nombre, bytes }, 'plantilla');
-      t.oncomplete = res; t.onerror = () => rej(t.error);
-    });
-  } catch (e) { /* sin almacenamiento: se usa solo durante la sesión */ }
+async function guardarPlantilla(edicion, nombre, bytes) {
+  const db = await abrirBD();
+  await new Promise((res, rej) => {
+    const t = db.transaction('archivos', 'readwrite');
+    t.objectStore('archivos').put({ nombre, bytes }, `plantilla_${edicion}`);
+    t.oncomplete = res;
+    t.onerror = () => rej(t.error);
+    t.onabort = () => rej(t.error || new Error('La transacción de almacenamiento fue cancelada.'));
+  });
 }
-async function leerPlantilla() {
-  try {
-    const db = await abrirBD();
-    return await new Promise((res, rej) => {
-      const q = db.transaction('archivos').objectStore('archivos').get('plantilla');
-      q.onsuccess = () => res(q.result || null); q.onerror = () => rej(q.error);
-    });
-  } catch (e) { return null; }
+async function leerPlantilla(edicion) {
+  const db = await abrirBD();
+  const leer = (clave) => new Promise((res, rej) => {
+    const q = db.transaction('archivos').objectStore('archivos').get(clave);
+    q.onsuccess = () => res(q.result || null);
+    q.onerror = () => rej(q.error);
+  });
+  return await leer(`plantilla_${edicion}`) || (edicion === '2024' ? await leer('plantilla') : null);
 }
-async function borrarPlantilla() {
-  try {
-    const db = await abrirBD();
-    await new Promise((res) => {
-      const t = db.transaction('archivos', 'readwrite');
-      t.objectStore('archivos').delete('plantilla'); t.oncomplete = res; t.onerror = res;
-    });
-  } catch (e) { /* nada */ }
+async function borrarPlantilla(edicion) {
+  const db = await abrirBD();
+  await new Promise((res, rej) => {
+    const t = db.transaction('archivos', 'readwrite');
+    const archivos = t.objectStore('archivos');
+    archivos.delete(`plantilla_${edicion}`);
+    if (edicion === '2024') archivos.delete('plantilla');
+    t.oncomplete = res;
+    t.onerror = () => rej(t.error);
+    t.onabort = () => rej(t.error || new Error('La transacción de almacenamiento fue cancelada.'));
+  });
 }
 
 // ---------- utilidades ----------
@@ -71,15 +75,34 @@ function actualizarBotones() {
 function mostrarPlantilla() {
   const el = $('#estado-plantilla');
   if (estado.plantilla) { el.textContent = `Plantilla lista: ${estado.nombrePlantilla}`; el.className = 'estado ok'; }
-  else { el.textContent = 'Aún no hay plantilla cargada.'; el.className = 'estado'; }
+  else {
+    el.textContent = estado.edicion === '2014'
+      ? 'Carga tu copia editable 2014 para habilitar la generación.'
+      : 'Aún no hay plantilla cargada.';
+    el.className = 'estado';
+  }
+  $('#ayuda-plantilla').textContent = estado.edicion === '2014'
+    ? 'Carga tu copia editable 2014 directamente; se guarda solo en este navegador. La hoja personal de 8 páginas funciona sin prepararla.'
+    : 'La plantilla 2024 incluida se carga automáticamente. Si cargas otra, se guarda solo en este navegador para no tener que subirla cada vez.';
   actualizarBotones();
 }
 async function cargarArchivo(file) {
+  const edicion = estado.edicion;
   const bytes = new Uint8Array(await file.arrayBuffer());
   try {
     const doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
-    const campos = doc.getForm().getFields().length;
-    if (doc.getPageCount() < 2 || campos < 100) throw new Error('No parece la ficha editable de D&D 2024 (faltan páginas o campos).');
+    const campos = doc.getForm().getFields().map((campo) => campo.getName());
+    if (edicion === '2014') {
+      const anterior = doc.getPageCount() === 3 && campos.length >= 300
+        && ['personaje', 'fue_score', 'conjuros_nivel_9_1_nombre'].every((n) => campos.includes(n));
+      const nueva = doc.getPageCount() === 8
+        && ['Text7', 'Fuerza', 'FueMod', 'CheckFue', 'Caradeconj', 'Conj9-7', 'DescConj9-7'].every((n) => campos.includes(n));
+      if (!anterior && !nueva) {
+        throw new Error('No parece una plantilla editable 2014 compatible (se admite la hoja de 8 páginas o la plantilla anterior).');
+      }
+    } else if (doc.getPageCount() < 2 || campos.length < 100 || !['NOMBRE', 'NIVEL'].every((n) => campos.includes(n))) {
+      throw new Error('No parece la ficha editable de D&D 2024 (faltan páginas o campos).');
+    }
   } catch (e) {
     aviso(`Ese PDF no sirve como plantilla: ${e.message}`);
     $('#archivo').value = '';
@@ -87,7 +110,11 @@ async function cargarArchivo(file) {
   }
   aviso('');
   estado.plantilla = bytes; estado.nombrePlantilla = file.name;
-  await guardarPlantilla(file.name, bytes);
+  try {
+    await guardarPlantilla(edicion, file.name, bytes);
+  } catch (e) {
+    aviso(`Plantilla lista para esta sesión, pero no se pudo guardar en este navegador: ${e.message}`);
+  }
   mostrarPlantilla();
 }
 
@@ -151,7 +178,7 @@ function nivelPersonaje(indice) {
 
 function pintarNivelesIndividuales() {
   const cont = $('#niveles-individuales');
-  const cantidad = Math.max(1, Math.min(20, Number($('#cantidad').value) || 1));
+  const cantidad = Math.max(1, Math.min(MAX_PERSONAJES, Number($('#cantidad').value) || 1));
   const anteriores = [...cont.querySelectorAll('select')].map((s) => s.value);
   cont.innerHTML = '';
   for (let i = 0; i < cantidad; i++) {
@@ -195,7 +222,7 @@ function actualizarEspecialidades(select, clase, nivel, anterior = '') {
 function pintarConfiguracionGrupo() {
   const cont = $('#lista-personajes');
   if (!estado.datos) return;
-  const cantidad = Math.max(1, Math.min(20, Number($('#cantidad').value) || 1));
+  const cantidad = Math.max(1, Math.min(MAX_PERSONAJES, Number($('#cantidad').value) || 1));
   const anteriores = [...cont.children].map((tarjeta) => Object.fromEntries(
     [...tarjeta.querySelectorAll('select')].map((s) => [s.dataset.campo, s.value]),
   ));
@@ -280,7 +307,7 @@ function pintarTarjetas() {
   actualizarBotones();
 }
 
-async function docFicha(c) { return crearPDF(PDFLib, estado.plantilla, c); }
+async function docFicha(c) { return crearPDF(PDFLib, estado.plantilla, c, estado.edicion); }
 async function blobFicha(c) {
   const doc = await docFicha(c);
   return new Blob([await doc.save({ updateFieldAppearances: false, useObjectStreams: false })], { type: 'application/pdf' });
@@ -290,12 +317,24 @@ async function accion(fn) {
   try { await fn(); } catch (e) { console.error(e); aviso(`No se pudo crear el PDF: ${e.message}`); } finally { ocupado(false); }
 }
 
-// ---------- arranque ----------
-async function iniciar() {
-  const niveles = $('#nivel');
-  for (let n = 1; n <= MAX_NIVEL; n++) niveles.add(new Option(`Nivel ${n}`, n, n === MAX_NIVEL, n === MAX_NIVEL));
+async function cargarEdicion(edicion) {
+  estado.edicion = edicion;
+  estado.datos = null;
+  estado.plantilla = null;
+  estado.nombrePlantilla = '';
+  estado.fichas = [];
+  estado.personajes = [];
+  estado.filtros = null;
+  $('#edicion').disabled = true;
+  $('#archivo').value = '';
+  $('#lista-trasfondos').innerHTML = '';
+  $('#lista-personajes').innerHTML = '';
+  aviso('');
+  pintarTarjetas();
+  mostrarPlantilla();
+
   try {
-    const r = await fetch('datos/2024.json');
+    const r = await fetch(`datos/${edicion}.json`);
     if (!r.ok) throw new Error(r.status);
     estado.datos = await r.json();
   } catch (e) {
@@ -304,11 +343,17 @@ async function iniciar() {
   if (estado.datos) {
     construirLista('#lista-trasfondos', estado.datos.trasfondos, '#cont-trasfondos');
   }
-  const guardada = await leerPlantilla();
+
+  let guardada = null;
+  try {
+    guardada = await leerPlantilla(edicion);
+  } catch (e) {
+    aviso(`No se pudo leer la plantilla guardada en este navegador: ${e.message}`);
+  }
   if (guardada) {
     estado.plantilla = guardada.bytes;
     estado.nombrePlantilla = guardada.nombre;
-  } else {
+  } else if (edicion === '2024') {
     try {
       const r = await fetch('DND2024_FICHA_EDITABLE.pdf');
       if (!r.ok) throw new Error(`No se pudo cargar la plantilla incluida (${r.status}).`);
@@ -318,12 +363,27 @@ async function iniciar() {
       aviso(e.message);
     }
   }
+  $('#edicion').disabled = false;
   mostrarPlantilla();
+  pintarNivelesIndividuales();
+  pintarConfiguracionGrupo();
+}
+
+// ---------- arranque ----------
+async function iniciar() {
+  const niveles = $('#nivel');
+  for (let n = 1; n <= MAX_NIVEL; n++) niveles.add(new Option(`Nivel ${n}`, n, n === MAX_NIVEL, n === MAX_NIVEL));
 
   $('#archivo').addEventListener('change', (e) => { if (e.target.files[0]) cargarArchivo(e.target.files[0]); });
   $('#quitar-plantilla').addEventListener('click', async () => {
-    await borrarPlantilla(); estado.plantilla = null; estado.nombrePlantilla = ''; $('#archivo').value = ''; mostrarPlantilla();
+    try {
+      await borrarPlantilla(estado.edicion);
+      estado.plantilla = null; estado.nombrePlantilla = ''; $('#archivo').value = ''; mostrarPlantilla();
+    } catch (e) {
+      aviso(`No se pudo quitar la plantilla guardada: ${e.message}`);
+    }
   });
+  $('#edicion').addEventListener('change', () => cargarEdicion($('#edicion').value));
   $('#modo-nivel').addEventListener('change', actualizarModoNivel);
   $('#cantidad').addEventListener('input', () => {
     pintarNivelesIndividuales();
@@ -336,12 +396,13 @@ async function iniciar() {
     }
     pintarConfiguracionGrupo();
   });
-  pintarNivelesIndividuales();
-  pintarConfiguracionGrupo();
-  actualizarModoNivel();
   $('#generar').addEventListener('click', () => {
     aviso('');
     try {
+      const cantidad = Number($('#cantidad').value);
+      if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > MAX_PERSONAJES) {
+        throw new Error(`La cantidad debe ser un número entero entre 1 y ${MAX_PERSONAJES}.`);
+      }
       estado.filtros = leerFiltros();
       const rng = crearRng($('#semilla').value.trim());
       estado.personajes = leerPersonajes();
@@ -361,6 +422,7 @@ async function iniciar() {
     const todo = await unirAplanados(PDFLib, docs);
     descargar(new Blob([await todo.save({ updateFieldAppearances: false, useObjectStreams: false })], { type: 'application/pdf' }), 'fichas_dnd_todas.pdf');
   }));
-  actualizarBotones();
+  await cargarEdicion(estado.edicion);
+  actualizarModoNivel();
 }
 iniciar();

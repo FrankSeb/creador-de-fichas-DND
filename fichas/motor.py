@@ -148,7 +148,7 @@ def generar(datos, f, rng):
         sub = cl['subclases'][sub_nombre]
 
     # habilidades
-    habs = list(bg['habilidades']) + list(esp.get('habilidades', []))
+    habs = list(dict.fromkeys(list(bg['habilidades']) + list(esp.get('habilidades', []))))
     pool = [h for h in cl['habilidades']['opciones'] if h not in habs]
     habs += rng.sample(pool, cl['habilidades']['n'])
     pericia = []
@@ -189,7 +189,7 @@ def generar(datos, f, rng):
 
     # conjuros
     spells = None
-    cj = cl.get('conjuros')
+    cj = cl.get('conjuros') or sub.get('conjuros')
     atq_conj = []
     if cj:
         mc = mod(sd[cj['car']])
@@ -209,7 +209,8 @@ def generar(datos, f, rng):
         for lv, n in rng.sample(cand, min(cj['preparados'][nivel], len(cand))):
             lista.append((lv, n, ''))
         lista.sort(key=lambda e: e[0])
-        spells = dict(mod=mc, dc=8 + prof + mc, atk=prof + mc, slots=dict(espacios), list=lista)
+        spells = dict(mod=mc, dc=8 + prof + mc, atk=prof + mc, ability=cj['car'],
+                      slots=dict(espacios), list=lista)
 
     # ataques
     ataques = []
@@ -227,8 +228,8 @@ def generar(datos, f, rng):
     equipo = list(cl['equipo']) + list(bg.get('equipo', []))
     herr = ', '.join(x for x in (cl.get('herramientas'), bg.get('herramienta'),
                                  ', '.join(esp.get('herramientas', []))) if x)
-    pers = (f"Ideal: {rng.choice(IDEALES)}.\nVínculo: {rng.choice(VINCULOS)}.\n"
-            f"Defecto: {rng.choice(DEFECTOS)}.")
+    ideal, vinculo, defecto = rng.choice(IDEALES), rng.choice(VINCULOS), rng.choice(DEFECTOS)
+    pers = f'Ideal: {ideal}.\nVínculo: {vinculo}.\nDefecto: {defecto}.'
 
     return dict(
         name=nombre_pj, bg=bg['nombre'], cls=cl['nombre'], species=esp['nombre'], sub=sub_nombre,
@@ -239,5 +240,6 @@ def generar(datos, f, rng):
         armor=tuple(int(x in cl['armaduras']) for x in ('ligera', 'media', 'pesada', 'escudo')),
         attacks=ataques, class_txt=B(lineas), sp_txt=B(sp), feat_txt=B([bg.get('dote', bg.get('rasgo', ''))]),
         weapons=cl['armas'], tools=herr, spells=spells,
-        align=rng.choice(ALINEAMIENTOS), pers=pers, inv=B(equipo + ['Mochila']),
+        align=rng.choice(ALINEAMIENTOS), pers=pers, ideal=ideal, bond=vinculo, flaw=defecto,
+        inv=B(equipo + ['Mochila']),
         _clase=ck)

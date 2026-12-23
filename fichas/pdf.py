@@ -6,6 +6,7 @@ ve igual en cualquier visor y sigue siendo editable. Los nombres de campo
 corresponden a la plantilla DND2024_FICHA_EDITABLE.pdf (u/Beaoudix).
 """
 import re
+from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import (ArrayObject, DictionaryObject, FloatObject,
@@ -43,6 +44,31 @@ SK = {
 SUFIJOS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '11', '22', '33', '44',
            '55', '66', '77', '88', '99', '00', '111', '222', '333', '444', '555',
            '666', '777', '888', '999', '000']
+
+SK_2014 = {
+    'Acrobacias': ('acrobacias', 'DES'), 'Atletismo': ('atletismo', 'FUE'),
+    'Arcana': ('arcana', 'INT'), 'Engaño': ('engano', 'CAR'), 'Historia': ('historia', 'INT'),
+    'Interpretación': ('interpretacion', 'CAR'), 'Intimidación': ('intimidacion', 'CAR'),
+    'Investigación': ('investigacion', 'INT'), 'Juego de Manos': ('juego_manos', 'DES'),
+    'Medicina': ('medicina', 'SAB'), 'Naturaleza': ('naturaleza', 'INT'),
+    'Percepción': ('percepcion', 'SAB'), 'Perspicacia': ('perspicacia', 'SAB'),
+    'Persuasión': ('persuasion', 'CAR'), 'Religión': ('religion', 'INT'),
+    'Sigilo': ('sigilo', 'DES'), 'Supervivencia': ('supervivencia', 'SAB'),
+    'Trato con Animales': ('animales', 'SAB'),
+}
+
+SK_FORM_2014 = {
+    'Acrobacias': ('CheckAcrobacias', 'AcroMod'), 'Arcana': ('Check Arcano', 'ArcaMod'),
+    'Atletismo': ('CheckAtletismo', 'AtleMod'), 'Engaño': ('Check Engaño', 'EngMod'),
+    'Historia': ('Check Historia', 'HisMod'), 'Interpretación': ('Check Interpretacion', 'InterMod'),
+    'Intimidación': ('Check Intimidacion', 'IntiMod'), 'Investigación': ('Check Investigacion', 'InveMod'),
+    'Juego de Manos': ('Check Juego de Manos', 'JdMMod'), 'Medicina': ('Check Medicina', 'MediMod'),
+    'Naturaleza': ('Check Naturaleza', 'NatuMod'), 'Percepción': ('Check Percepcion', 'PercMod'),
+    'Perspicacia': ('Check Perspicacia', 'PersMod'), 'Persuasión': ('Check Persuacion', 'PersuMod'),
+    'Religión': ('Check Religion', 'ReliMod'), 'Sigilo': ('Check Sigilo', 'SigMod'),
+    'Supervivencia': ('Check Supervivencia', 'SuperMod'),
+    'Trato con Animales': ('Check Trato con Animales', 'TcAMod'),
+}
 
 
 def sg(n):
@@ -245,4 +271,260 @@ def build(c, plantilla, salida):
         _apply_texts(w, pg, txs)
     with open(salida, 'wb') as fh:
         w.write(fh)
+    return str(salida)
+
+
+def build_2014(c, plantilla, salida):
+    """Rellena una copia personal rellenable de la ficha 2014."""
+    try:
+        import pymupdf
+    except ImportError as exc:
+        raise SystemExit('Para rellenar fichas 2014 instala PyMuPDF: python -m pip install pymupdf') from exc
+
+    doc = pymupdf.open(str(plantilla))
+    if len(doc) == 8:
+        return _build_2014_ocho_paginas(c, doc, salida, pymupdf)
+    if len(doc) != 3:
+        raise ValueError('La plantilla editable 2014 debe tener 3 páginas (anterior) u 8 páginas.')
+
+    textos = {
+        'personaje': c['name'], 'personaje_p2': c['name'],
+        'clase_nivel': f"{c['cls']} {c['nivel']}", 'trasfondo': c['bg'], 'raza': c['species'],
+        'alineamiento': c['align'], 'experiencia': '', 'bonificador_competencia': sg(c['prof']),
+        'ca': c['ca'], 'iniciativa': c['init'], 'velocidad': c['speed'],
+        'pg_maximos': c['pg'], 'pg_actuales': c['pg'], 'pg_temporales': '',
+        'dados_golpe_total': f"{c['nivel']}d{c['dg']}", 'dados_golpe_restantes': '',
+        'equipo': c['inv'], 'competencias_idiomas': '\n'.join(x for x in (c['weapons'], c['tools']) if x),
+        'rasgos_clase': c['class_txt'],
+        'rasgos_adicionales': '\n'.join(x for x in (c['sp_txt'], c['feat_txt']) if x),
+        'ideales': c.get('ideal', ''), 'vinculos': c.get('bond', ''), 'defectos': c.get('flaw', ''),
+    }
+    checks = set()
+    scores = dict(zip(ABS, c['stats']))
+    for habilidad in ABS:
+        clave = habilidad.lower()
+        textos[f'{clave}_score'] = scores[habilidad]
+        textos[f'{clave}_mod'] = sg(mod(scores[habilidad]))
+        bono = mod(scores[habilidad]) + (c['prof'] if habilidad in c['saves'] else 0)
+        textos[f'salvacion_{clave}_bono'] = sg(bono)
+        if habilidad in c['saves']:
+            checks.add(f'salvacion_{clave}')
+
+    bonos_habilidad = {}
+    for nombre, (clave, atributo) in SK_2014.items():
+        bono = mod(scores[atributo])
+        if nombre in c['skills']:
+            bono += c['prof']
+            checks.add(f'habilidad_{clave}')
+        if nombre in c.get('expertise', []):
+            bono += c['prof']
+        bonos_habilidad[nombre] = bono
+        textos[f'habilidad_{clave}_bono'] = sg(bono)
+    textos['percepcion_pasiva'] = 10 + bonos_habilidad['Percepción']
+
+    for i, (nombre, bono, dano, _) in enumerate(c['attacks'][:6], 1):
+        textos[f'ataque_{i}_nombre'] = nombre
+        textos[f'ataque_{i}_bono'] = bono
+        textos[f'ataque_{i}_dano'] = dano
+
+    sp = c.get('spells')
+    if sp:
+        textos.update({
+            'clase_lanzadora': c['cls'], 'aptitud_magica': sp['ability'],
+            'cd_conjuros': sp['dc'], 'ataque_conjuros': sg(sp['atk']),
+        })
+        trucos = [nombre for nivel, nombre, _ in sp['list'] if nivel == 0]
+        for i, nombre in enumerate(trucos[:12], 1):
+            textos[f'truco_{i}'] = nombre
+        filas_nivel = {1: 11, 2: 11, 3: 9, 4: 11, 5: 11, 6: 9, 7: 11, 8: 4, 9: 7}
+        for nivel, filas in filas_nivel.items():
+            espacios = sp['slots'].get(nivel, 0)
+            textos[f'conjuros_nivel_{nivel}_espacios_totales'] = espacios or ''
+            textos[f'conjuros_nivel_{nivel}_espacios_gastados'] = ''
+            conjuros = [nombre for lv, nombre, _ in sp['list'] if lv == nivel][:filas]
+            for i, nombre in enumerate(conjuros, 1):
+                textos[f'conjuros_nivel_{nivel}_{i}_nombre'] = nombre
+                checks.add(f'conjuros_nivel_{nivel}_{i}_preparado')
+
+    campos = set()
+    for page in doc:
+        widgets = page.widgets()
+        if not widgets:
+            continue
+        for widget in widgets:
+            campos.add(widget.field_name)
+            if widget.field_type == pymupdf.PDF_WIDGET_TYPE_TEXT and widget.field_name in textos:
+                widget.field_value = str(textos[widget.field_name])
+                widget.update()
+            elif widget.field_type == pymupdf.PDF_WIDGET_TYPE_CHECKBOX and widget.field_name in checks:
+                widget.field_value = True
+                widget.update()
+    requeridos = {'personaje', 'fue_score', 'salvacion_fue', 'habilidad_percepcion_bono'}
+    if not requeridos.issubset(campos):
+        raise ValueError('La plantilla no contiene los campos esperados de la ficha 2014.')
+
+    salida = Path(salida)
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    doc.save(str(salida), garbage=4, deflate=True)
+    return str(salida)
+
+
+def _build_2014_ocho_paginas(c, doc, salida, pymupdf):
+    widget_pages = {}
+    widget_rects = {}
+    checkboxes = []
+    for page in doc:
+        for widget in page.widgets() or []:
+            widget_pages[widget.field_name] = page.number
+            widget_rects[widget.field_name] = widget.rect
+            if widget.field_type == pymupdf.PDF_WIDGET_TYPE_CHECKBOX:
+                checkboxes.append((page.number, widget.field_name, widget.rect))
+
+    required = {'Text7', 'Fuerza', 'FueMod', 'CheckFue', 'Caradeconj', 'Conj9-7', 'DescConj9-7'}
+    if not required.issubset(widget_pages):
+        raise ValueError('La plantilla editable 2014 de 8 páginas no contiene todos los campos requeridos.')
+
+    def text(name, value=''):
+        if name not in widget_pages:
+            raise ValueError(f'Falta el campo de texto 2014 "{name}".')
+        for widget in doc[widget_pages[name]].widgets() or []:
+            if widget.field_name == name:
+                if widget.field_type not in (
+                        pymupdf.PDF_WIDGET_TYPE_TEXT, pymupdf.PDF_WIDGET_TYPE_COMBOBOX):
+                    raise ValueError(f'El campo 2014 "{name}" no es de texto.')
+                widget.field_value = str(value if value is not None else '')
+                widget.update()
+                return
+        raise ValueError(f'No se pudo abrir el campo de texto 2014 "{name}".')
+
+    def set_checkbox(name, checked):
+        for widget in doc[widget_pages[name]].widgets() or []:
+            if widget.field_name == name:
+                if widget.field_type != pymupdf.PDF_WIDGET_TYPE_CHECKBOX:
+                    raise ValueError(f'El campo 2014 "{name}" no es una casilla.')
+                widget.field_value = checked
+                widget.update()
+                return
+        raise ValueError(f'No se pudo abrir la casilla 2014 "{name}".')
+
+    def set_lines(prefix, value, condition=lambda rect: True):
+        fields = sorted(
+            (name for name, rect in widget_rects.items()
+             if name.startswith(prefix) and condition(rect)),
+            key=lambda name: (widget_rects[name].y0, widget_rects[name].x0),
+        )
+        lines = [line for line in str(value or '').splitlines() if line]
+        for index, name in enumerate(fields):
+            text(name, lines[index] if index < len(lines) else '')
+
+    for _, name, _ in checkboxes:
+        set_checkbox(name, False)
+
+    text('Text7', c['name'])
+    text('Clase y Nivel', f"{c['cls']} {c['nivel']}")
+    text('Trasfondo', c['bg'])
+    text('Raza', c['species'])
+    text('Alineamiento', c['align'])
+    text('Puntos de Experiencia', '')
+    text('Text52', c['name'])
+    text('Competencia', sg(c['prof']))
+    text('Text18', c['ca'])
+    text('Iniciativa', c['init'])
+    text('Text27', c['speed'])
+    text('Text21', c['pg'])
+    text('Text22', c['pg'])
+    text('Text23', f"{c['nivel']}d{c['dg']}")
+
+    scores = dict(zip(ABS, c['stats']))
+    saves = {'FUE': ('CheckFue', 'SalFue'), 'DES': ('CheckDes', 'SalDes'),
+             'CON': ('CheckCon', 'SalCon'), 'INT': ('CheckInt', 'SalInt'),
+             'SAB': ('CheckSab', 'SalSab'), 'CAR': ('CheckCar', 'SalCar')}
+    for ability in ABS:
+        score_field, mod_field = {
+            'FUE': ('Fuerza', 'FueMod'), 'DES': ('Destreza', 'DesMod'),
+            'CON': ('Constitucion', 'ConMod'), 'INT': ('Inteligencia', 'IntMod'),
+            'SAB': ('Sabiduria', 'SabMod'), 'CAR': ('Carisma', 'CarMod'),
+        }[ability]
+        text(score_field, scores[ability])
+        text(mod_field, sg(mod(scores[ability])))
+        check_field, save_field = saves[ability]
+        proficient = ability in c['saves']
+        set_checkbox(check_field, proficient)
+        text(save_field, sg(mod(scores[ability]) + (c['prof'] if proficient else 0)))
+
+    for skill, (check_field, bonus_field) in SK_FORM_2014.items():
+        ability = SK_2014[skill][1]
+        proficient = skill in c['skills']
+        bonus = mod(scores[ability]) + c['prof'] * (
+            int(proficient) + int(skill in c.get('expertise', [])))
+        set_checkbox(check_field, proficient)
+        text(bonus_field, sg(bonus))
+    perception = mod(scores['SAB']) + c['prof'] * (
+        int('Percepción' in c['skills']) + int('Percepción' in c.get('expertise', [])))
+    text('SabPass', 10 + perception)
+
+    for index, (name, bonus, damage, _) in enumerate(c['attacks'][:3], 1):
+        text(f'Ataque {index}', name)
+        text(f'Bonif ataq {index}', bonus)
+        text(f'Tipo daño {index}', damage)
+
+    set_lines('Text48.', c['class_txt'])
+    set_lines('Text49.', c['inv'])
+    set_lines('Text51.', '\n'.join(x for x in (c['weapons'], c['tools']) if x))
+    for prefix, value in (('Text31.', ''), ('Text35.', c.get('ideal', '')),
+                          ('Text38.', c.get('bond', '')), ('Text41.', c.get('flaw', ''))):
+        set_lines(prefix, value)
+    set_lines('Text55.', '\n'.join(x for x in (c['sp_txt'], c['feat_txt']) if x),
+              lambda rect: 355 <= rect.y0 <= 580)
+
+    sp = c.get('spells') or {}
+    text('Text63', c['cls'] if sp else '')
+    text('Salva de Conj', sg(sp['dc']) if sp else '')
+    text('Text62', sg(sp['atk']) if sp else '')
+    ability_names = {'FUE': 'FUERZA', 'DES': 'DESTREZA', 'CON': 'CONSTITUCION',
+                     'INT': 'INTELIGENCIA', 'SAB': 'SABIDURIA', 'CAR': 'CARISMA'}
+    text('Caradeconj', ability_names[sp['ability']] if sp else '')
+
+    spells_by_level = {}
+    for level, name, _ in sp.get('list', []):
+        spells_by_level.setdefault(level, []).append(name)
+    for index in range(1, 9):
+        text(f'Truco{index}', (spells_by_level.get(0) or [])[index - 1]
+             if index <= len(spells_by_level.get(0, [])) else '')
+
+    slots_fields = [
+        ('Text65.0.0', 'Text76.0.0'), ('Text65.0.1', 'Text76.0.1'),
+        ('Text65.1.1.0', 'Text76.1.1.0'), ('Text65.1.0.0', 'Text76.1.0.0'),
+        ('Text65.1.0.1', 'Text76.1.0.1'), ('Text65.1.1.1.0', 'Text76.1.1.1.0'),
+        ('Text65.1.1.1.1.0', 'Text76.1.1.1.1.0'),
+        ('Text65.1.1.1.1.1.0', 'Text76.1.1.1.1.1.0'),
+        ('Text65.1.1.1.1.1.1', 'Text76.1.1.1.1.1.1'),
+    ]
+    capacities = (13, 13, 13, 13, 9, 9, 9, 7, 7)
+    spell_checkboxes = [(name, rect) for page_number, name, rect in checkboxes if page_number == 2]
+    for level, ((total_field, spent_field), capacity) in enumerate(zip(slots_fields, capacities), 1):
+        level_spells = spells_by_level.get(level, [])
+        text(total_field, (sp.get('slots', {}).get(level)
+                           or sp.get('slots', {}).get(str(level)) or '') if sp else '')
+        text(spent_field, '')
+        for index in range(1, capacity + 1):
+            field_name = f'Conj{level}-{index}'
+            text(field_name, level_spells[index - 1] if index <= len(level_spells) else '')
+            spell_rect = widget_rects[field_name]
+            center_y = (spell_rect.y0 + spell_rect.y1) / 2
+            checkboxes_misma_columna = [
+                (name, rect) for name, rect in spell_checkboxes
+                if abs(rect.x1 - spell_rect.x0) < 3
+            ]
+            if not checkboxes_misma_columna:
+                raise ValueError(f'No se encontró la casilla del conjuro {level}-{index}.')
+            checkbox_name, _ = min(checkboxes_misma_columna, key=lambda item: abs(
+                (item[1].y0 + item[1].y1) / 2 - center_y
+            ))
+            if index <= len(level_spells):
+                set_checkbox(checkbox_name, True)
+
+    salida = Path(salida)
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    doc.save(str(salida), garbage=4, deflate=True)
     return str(salida)

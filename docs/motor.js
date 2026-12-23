@@ -144,7 +144,7 @@ export function generar(datos, f, rng) {
     sub = cl.subclases[subNombre];
   }
 
-  const habs = [...bg.habilidades, ...(esp.habilidades || [])];
+  const habs = [...new Set([...bg.habilidades, ...(esp.habilidades || [])])];
   const pool = cl.habilidades.opciones.filter((h) => !habs.includes(h));
   habs.push(...rng.sample(pool, cl.habilidades.n));
   const pericia = cl.pericia_n ? rng.sample(habs, cl.pericia_n) : [];
@@ -171,7 +171,7 @@ export function generar(datos, f, rng) {
 
   let spells = null;
   const atqConj = [];
-  const cj = cl.conjuros;
+  const cj = cl.conjuros || sub.conjuros;
   if (cj) {
     const mc = mod(sd[cj.car]);
     const espacios = cj.espacios[nivel];
@@ -186,7 +186,7 @@ export function generar(datos, f, rng) {
     for (let lv = 1; lv <= maxLv; lv++) for (const x of (cj.lista[lv] || [])) cand.push([lv, nom(x)]);
     for (const [lv, n] of rng.sample(cand, cj.preparados[nivel])) lista.push([lv, n, '']);
     lista.sort((a, b) => a[0] - b[0]);
-    spells = { mod: mc, dc: 8 + prof + mc, atk: prof + mc, slots: espacios, list: lista };
+    spells = { mod: mc, dc: 8 + prof + mc, atk: prof + mc, ability: cj.car, slots: espacios, list: lista };
   }
 
   const ataques = cl.ataques.map((a) => {
@@ -204,7 +204,10 @@ export function generar(datos, f, rng) {
   const name = `${rng.choice(NOMBRES)} ${rng.choice(APELLIDOS)}`;
   const equipo = [...cl.equipo, ...(bg.equipo || []), 'Mochila'];
   const herr = [cl.herramientas, bg.herramienta, (esp.herramientas || []).join(', ')].filter(Boolean).join(', ');
-  const pers = `Ideal: ${rng.choice(IDEALES)}.\nVínculo: ${rng.choice(VINCULOS)}.\nDefecto: ${rng.choice(DEFECTOS)}.`;
+  const ideal = rng.choice(IDEALES);
+  const bond = rng.choice(VINCULOS);
+  const flaw = rng.choice(DEFECTOS);
+  const pers = `Ideal: ${ideal}.\nVínculo: ${bond}.\nDefecto: ${flaw}.`;
 
   return {
     name, bg: bg.nombre, cls: cl.nombre, species: esp.nombre, sub: subNombre,
@@ -214,6 +217,6 @@ export function generar(datos, f, rng) {
     armor: ['ligera', 'media', 'pesada', 'escudo'].map((x) => (cl.armaduras.includes(x) ? 1 : 0)),
     attacks: ataques, class_txt: bullets(lineas), sp_txt: bullets(sp), feat_txt: bullets([bg.dote || bg.rasgo || '']),
     weapons: cl.armas, tools: herr, spells,
-    align: rng.choice(ALINEAMIENTOS), pers, inv: bullets(equipo), _clase: ck,
+    align: rng.choice(ALINEAMIENTOS), pers, ideal, bond, flaw, inv: bullets(equipo), _clase: ck,
   };
 }

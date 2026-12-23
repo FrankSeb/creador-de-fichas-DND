@@ -20,7 +20,311 @@ const SK = {
 const SUFIJOS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '11', '22', '33', '44', '55', '66', '77', '88',
   '99', '00', '111', '222', '333', '444', '555', '666', '777', '888', '999', '000'];
 
-export async function crearPDF(PDFLib, plantilla, c) {
+const SKILL_2014 = {
+  Acrobacias: ['acrobacias', 'DES'], Atletismo: ['atletismo', 'FUE'], Arcana: ['arcana', 'INT'],
+  Engaño: ['engano', 'CAR'], Historia: ['historia', 'INT'], Interpretación: ['interpretacion', 'CAR'],
+  Intimidación: ['intimidacion', 'CAR'], Investigación: ['investigacion', 'INT'],
+  'Juego de Manos': ['juego_manos', 'DES'], Medicina: ['medicina', 'SAB'], Naturaleza: ['naturaleza', 'INT'],
+  Percepción: ['percepcion', 'SAB'], Perspicacia: ['perspicacia', 'SAB'], Persuasión: ['persuasion', 'CAR'],
+  Religión: ['religion', 'INT'], Sigilo: ['sigilo', 'DES'], Supervivencia: ['supervivencia', 'SAB'],
+  'Trato con Animales': ['animales', 'SAB'],
+};
+
+async function crearPDF2014Antigua(PDFLib, plantilla, c) {
+  const { PDFDocument, StandardFonts } = PDFLib;
+  const doc = await PDFDocument.load(plantilla, { ignoreEncryption: true });
+  const form = doc.getForm();
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const texto = (nombre, valor) => form.getTextField(nombre).setText(String(valor ?? ''));
+  const marcar = (nombre) => form.getCheckBox(nombre).check();
+  const scores = Object.fromEntries(ABS.map((a, i) => [a, c.stats[i]]));
+  const bonosHabilidad = {};
+
+  texto('personaje', c.name);
+  texto('personaje_p2', c.name);
+  texto('clase_nivel', `${c.cls} ${c.nivel}`);
+  texto('clase_lanzadora', c.spells ? c.cls : '');
+  texto('trasfondo', c.bg);
+  texto('raza', c.species);
+  texto('alineamiento', c.align);
+  texto('experiencia', '');
+  texto('bonificador_competencia', sg(c.prof));
+  texto('ca', c.ca);
+  texto('iniciativa', c.init);
+  texto('velocidad', c.speed);
+  texto('pg_maximos', c.pg);
+  texto('pg_actuales', c.pg);
+  texto('pg_temporales', '');
+  texto('dados_golpe_total', `${c.nivel}d${c.dg}`);
+  texto('dados_golpe_restantes', '');
+
+  for (const habilidad of ABS) {
+    texto(`${habilidad.toLowerCase()}_score`, scores[habilidad]);
+    texto(`${habilidad.toLowerCase()}_mod`, sg(mod(scores[habilidad])));
+    const bonoTS = mod(scores[habilidad]) + (c.saves.includes(habilidad) ? c.prof : 0);
+    texto(`salvacion_${habilidad.toLowerCase()}_bono`, sg(bonoTS));
+    if (c.saves.includes(habilidad)) marcar(`salvacion_${habilidad.toLowerCase()}`);
+  }
+
+  for (const [nombre, [clave, atributo]] of Object.entries(SKILL_2014)) {
+    let bono = mod(scores[atributo]);
+    if (c.skills.includes(nombre)) bono += c.prof;
+    if ((c.expertise || []).includes(nombre)) bono += c.prof;
+    bonosHabilidad[nombre] = bono;
+    texto(`habilidad_${clave}_bono`, sg(bono));
+    if (c.skills.includes(nombre)) marcar(`habilidad_${clave}`);
+  }
+  texto('percepcion_pasiva', 10 + bonosHabilidad['Percepción']);
+
+  const ataques = c.attacks.slice(0, 6);
+  ataques.forEach(([nombre, bono, dano], i) => {
+    const fila = i + 1;
+    texto(`ataque_${fila}_nombre`, nombre);
+    texto(`ataque_${fila}_bono`, bono);
+    texto(`ataque_${fila}_dano`, dano);
+  });
+  texto('equipo', c.inv);
+  texto('competencias_idiomas', [c.weapons, c.tools].filter(Boolean).join('\n'));
+  texto('rasgos_clase', c.class_txt);
+  texto('rasgos_adicionales', [c.sp_txt, c.feat_txt].filter(Boolean).join('\n'));
+  texto('ideales', c.ideal || '');
+  texto('vinculos', c.bond || '');
+  texto('defectos', c.flaw || '');
+
+  if (c.spells) {
+    const sp = c.spells;
+    texto('aptitud_magica', sp.ability);
+    texto('cd_conjuros', sp.dc);
+    texto('ataque_conjuros', sg(sp.atk));
+    const cantrips = sp.list.filter(([nivel]) => nivel === 0);
+    cantrips.forEach(([, nombre], i) => texto(`truco_${i + 1}`, nombre));
+    const filasNivel = { 1: 11, 2: 11, 3: 9, 4: 11, 5: 11, 6: 9, 7: 11, 8: 4, 9: 7 };
+    for (let nivel = 1; nivel <= 9; nivel++) {
+      const espacios = sp.slots[nivel] || sp.slots[String(nivel)] || 0;
+      texto(`conjuros_nivel_${nivel}_espacios_totales`, espacios || '');
+      texto(`conjuros_nivel_${nivel}_espacios_gastados`, '');
+      const conjuros = sp.list.filter(([nivelConjuro]) => nivelConjuro === nivel).slice(0, filasNivel[nivel]);
+      conjuros.forEach(([, nombre], i) => {
+        marcar(`conjuros_nivel_${nivel}_${i + 1}_preparado`);
+        texto(`conjuros_nivel_${nivel}_${i + 1}_nombre`, nombre);
+      });
+    }
+  }
+
+  form.updateFieldAppearances(font);
+  return doc;
+}
+
+const CAMPOS_2014 = {
+  caracteristicas: { FUE: ['Fuerza', 'FueMod'], DES: ['Destreza', 'DesMod'], CON: ['Constitucion', 'ConMod'],
+    INT: ['Inteligencia', 'IntMod'], SAB: ['Sabiduria', 'SabMod'], CAR: ['Carisma', 'CarMod'] },
+  salvaciones: { FUE: ['CheckFue', 'SalFue'], DES: ['CheckDes', 'SalDes'], CON: ['CheckCon', 'SalCon'],
+    INT: ['CheckInt', 'SalInt'], SAB: ['CheckSab', 'SalSab'], CAR: ['CheckCar', 'SalCar'] },
+  habilidades: {
+    'Acrobacias': ['CheckAcrobacias', 'AcroMod'], 'Arcana': ['Check Arcano', 'ArcaMod'],
+    'Atletismo': ['CheckAtletismo', 'AtleMod'], 'Engaño': ['Check Engaño', 'EngMod'],
+    'Historia': ['Check Historia', 'HisMod'], 'Interpretación': ['Check Interpretacion', 'InterMod'],
+    'Intimidación': ['Check Intimidacion', 'IntiMod'], 'Investigación': ['Check Investigacion', 'InveMod'],
+    'Juego de Manos': ['Check Juego de Manos', 'JdMMod'], 'Medicina': ['Check Medicina', 'MediMod'],
+    'Naturaleza': ['Check Naturaleza', 'NatuMod'], 'Percepción': ['Check Percepcion', 'PercMod'],
+    'Perspicacia': ['Check Perspicacia', 'PersMod'], 'Persuasión': ['Check Persuacion', 'PersuMod'],
+    'Religión': ['Check Religion', 'ReliMod'], 'Sigilo': ['Check Sigilo', 'SigMod'],
+    'Supervivencia': ['Check Supervivencia', 'SuperMod'],
+    'Trato con Animales': ['Check Trato con Animales', 'TcAMod'],
+  },
+  espacios: [
+    ['Text65.0.0', 'Text76.0.0'], ['Text65.0.1', 'Text76.0.1'],
+    ['Text65.1.1.0', 'Text76.1.1.0'], ['Text65.1.0.0', 'Text76.1.0.0'],
+    ['Text65.1.0.1', 'Text76.1.0.1'], ['Text65.1.1.1.0', 'Text76.1.1.1.0'],
+    ['Text65.1.1.1.1.0', 'Text76.1.1.1.1.0'],
+    ['Text65.1.1.1.1.1.0', 'Text76.1.1.1.1.1.0'],
+    ['Text65.1.1.1.1.1.1', 'Text76.1.1.1.1.1.1'],
+  ],
+};
+const FILAS_CONJUROS_2014 = [0, 13, 13, 13, 13, 9, 9, 9, 7, 7];
+const ATRIBUTOS_CONJURO_2014 = { FUE: 'FUERZA', DES: 'DESTREZA', CON: 'CONSTITUCION',
+  INT: 'INTELIGENCIA', SAB: 'SABIDURIA', CAR: 'CARISMA' };
+
+async function crearPDF2014Nueva(PDFLib, plantilla, c) {
+  const { PDFDocument, PDFName, PDFString, PDFHexString, StandardFonts, PDFCheckBox } = PDFLib;
+  const doc = await PDFDocument.load(plantilla, { ignoreEncryption: true });
+  const form = doc.getForm();
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const fields = form.getFields();
+  const widthOf = (text, size) => font.widthOfTextAtSize(text, size);
+
+  function escribirApariencia(field, text, size) {
+    const multiline = (typeof field.isMultiline === 'function' && field.isMultiline()) || text.includes('\n');
+    for (const widget of field.acroField.getWidgets()) {
+      const { width, height } = widget.getRectangle();
+      const lines = text.split('\n');
+      let fontSize = Math.min(size, height - 3);
+      if (!multiline) {
+        while (fontSize > 5 && widthOf(lines[0], fontSize) > width - 4) fontSize -= 0.5;
+      }
+      const alignment = typeof field.getAlignment === 'function' ? field.getAlignment() : 0;
+      const leading = fontSize * 1.2;
+      const y = multiline ? height - 3 - fontSize * 0.92 : (height - fontSize) / 2 + fontSize * 0.22;
+      const operators = ['/Tx BMC', 'q', 'BT', `/Helv ${fontSize} Tf`, '0 g'];
+      lines.forEach((line, index) => {
+        const textWidth = widthOf(line, fontSize);
+        const x = multiline ? 4 : alignment === 1 ? (width - textWidth) / 2 : alignment === 2 ? width - 2 - textWidth : 2;
+        operators.push(index === 0 ? `${x.toFixed(2)} ${y.toFixed(2)} Td` : `0 ${(-leading).toFixed(2)} Td`);
+        const bytes = [...line].map((char) => char === '•' ? 0x95 : char.charCodeAt(0) < 256 ? char.charCodeAt(0) : 0x3f);
+        const escaped = bytes.map((byte) => byte === 0x28 || byte === 0x29 || byte === 0x5c ? `\\${String.fromCharCode(byte)}` : String.fromCharCode(byte)).join('');
+        operators.push(`(${escaped}) Tj`);
+      });
+      operators.push('ET', 'Q', 'EMC');
+      const stream = doc.context.stream(Uint8Array.from([...operators.join('\n')].map((char) => char.charCodeAt(0))), {
+        Type: 'XObject', Subtype: 'Form', BBox: [0, 0, width, height], Resources: { Font: { Helv: font.ref } },
+      });
+      widget.dict.set(PDFName.of('AP'), doc.context.obj({ N: doc.context.register(stream) }));
+    }
+    field.acroField.dict.set(PDFName.of('DA'), PDFString.of(`/Helv ${size} Tf 0 g`));
+  }
+
+  function texto(name, value, size = 8) {
+    const field = form.getTextField(name);
+    const text = String(value ?? '');
+    field.acroField.setValue(PDFHexString.fromText(text));
+    escribirApariencia(field, text, size);
+  }
+
+  function listaTexto(prefix, value, filter = () => true) {
+    const list = fields.filter((field) => field.getName().startsWith(prefix) && filter(field))
+      .sort((a, b) => {
+        const ra = a.acroField.getWidgets()[0].getRectangle();
+        const rb = b.acroField.getWidgets()[0].getRectangle();
+        return rb.y - ra.y || ra.x - rb.x;
+      });
+    const lines = String(value || '').split('\n').filter(Boolean);
+    list.forEach((field, index) => texto(field.getName(), lines[index] || '', 7));
+  }
+
+  function casilla(name, checked) {
+    const field = form.getCheckBox(name);
+    if (checked) field.check();
+    else field.uncheck();
+  }
+
+  function marcarConjuro(level, index) {
+    const selector = form.getDropdown(`Conj${level}-${index}`);
+    const target = selector.acroField.getWidgets()[0].getRectangle();
+    const candidates = fields.filter((field) => field instanceof PDFCheckBox).flatMap((field) => (
+      field.acroField.getWidgets().map((widget) => ({ field, rect: widget.getRectangle() }))
+    )).filter(({ rect }) => Math.abs(rect.x + rect.width - target.x) < 3);
+    const checkbox = candidates.sort((a, b) => {
+      const ay = Math.abs(a.rect.y + a.rect.height / 2 - (target.y + target.height / 2));
+      const by = Math.abs(b.rect.y + b.rect.height / 2 - (target.y + target.height / 2));
+      return ay - by;
+    })[0];
+    if (!checkbox) throw new Error(`No se encontró la casilla del conjuro ${level}-${index}.`);
+    checkbox.field.check();
+  }
+
+  function desplegable(name, value) {
+    const field = form.getDropdown(name);
+    field.clear();
+    if (value) {
+      const normalize = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const option = field.getOptions().find((candidate) => normalize(candidate) === normalize(value));
+      if (option) field.select(option);
+      else {
+        field.acroField.dict.set(PDFName.of('V'), PDFHexString.fromText(value));
+        field.acroField.dict.delete(PDFName.of('I'));
+      }
+    }
+    escribirApariencia(field, value || '', 7);
+  }
+
+  for (const field of fields) {
+    if (field instanceof PDFCheckBox) field.uncheck();
+  }
+
+  texto('Text7', c.name, 10);
+  texto('Clase y Nivel', `${c.cls} ${c.nivel}`, 8);
+  texto('Trasfondo', c.bg, 8);
+  texto('Raza', c.species, 8);
+  texto('Alineamiento', c.align, 8);
+  texto('Puntos de Experiencia', '');
+  texto('Text52', c.name, 10);
+  texto('Competencia', sg(c.prof), 10);
+  texto('Text18', c.ca, 15);
+  texto('Iniciativa', c.init, 11);
+  texto('Text27', c.speed, 11);
+  texto('Text21', c.pg, 8);
+  texto('Text22', c.pg, 8);
+  texto('Text23', `${c.nivel}d${c.dg}`, 8);
+
+  const scores = Object.fromEntries(ABS.map((ability, index) => [ability, c.stats[index]]));
+  for (const ability of ABS) {
+    const [scoreField, modField] = CAMPOS_2014.caracteristicas[ability];
+    texto(scoreField, scores[ability], 8);
+    texto(modField, sg(mod(scores[ability])), 12);
+    const [checkField, saveField] = CAMPOS_2014.salvaciones[ability];
+    const proficient = c.saves.includes(ability);
+    casilla(checkField, proficient);
+    texto(saveField, sg(mod(scores[ability]) + (proficient ? c.prof : 0)), 7);
+  }
+  for (const [skill, [checkField, bonusField]] of Object.entries(CAMPOS_2014.habilidades)) {
+    let bonus = mod(scores[SKILL_2014[skill][1]]);
+    if (c.skills.includes(skill)) bonus += c.prof;
+    if ((c.expertise || []).includes(skill)) bonus += c.prof;
+    casilla(checkField, c.skills.includes(skill));
+    texto(bonusField, sg(bonus), 7);
+  }
+  const perception = mod(scores.SAB) + (c.skills.includes('Percepción') ? c.prof : 0)
+    + ((c.expertise || []).includes('Percepción') ? c.prof : 0);
+  texto('SabPass', 10 + perception, 10);
+
+  c.attacks.slice(0, 3).forEach(([name, bonus, damage], index) => {
+    const row = index + 1;
+    texto(`Ataque ${row}`, name, 7);
+    texto(`Bonif ataq ${row}`, bonus, 7);
+    texto(`Tipo daño ${row}`, damage, 7);
+  });
+  listaTexto('Text48.', c.class_txt);
+  listaTexto('Text49.', c.inv);
+  listaTexto('Text51.', [c.weapons, c.tools].filter(Boolean).join('\n'));
+  for (const [prefix, value] of [['Text31.', ''], ['Text35.', c.ideal], ['Text38.', c.bond], ['Text41.', c.flaw]]) {
+    listaTexto(prefix, value);
+  }
+  listaTexto('Text55.', [c.sp_txt, c.feat_txt].filter(Boolean).join('\n'), (field) => {
+    const rect = field.acroField.getWidgets()[0].getRectangle();
+    return rect.y > 200 && rect.y < 430;
+  });
+
+  const sp = c.spells;
+  texto('Text63', sp ? c.cls : '', 9);
+  desplegable('Caradeconj', sp ? ATRIBUTOS_CONJURO_2014[sp.ability] : '');
+  texto('Salva de Conj', sp ? sg(sp.dc) : '', 11);
+  texto('Text62', sp ? sg(sp.atk) : '', 11);
+  const trucos = sp ? sp.list.filter(([level]) => level === 0) : [];
+  for (let index = 0; index < 8; index++) desplegable(`Truco${index + 1}`, trucos[index]?.[1] || '');
+  for (let level = 1; level <= 9; level++) {
+    const spells = sp ? sp.list.filter(([spellLevel]) => spellLevel === level) : [];
+    for (let index = 0; index < FILAS_CONJUROS_2014[level]; index++) {
+      desplegable(`Conj${level}-${index + 1}`, spells[index]?.[1] || '');
+      if (spells[index]) marcarConjuro(level, index + 1);
+    }
+    const [totales, gastados] = CAMPOS_2014.espacios[level - 1];
+    const slots = sp?.slots[level] || sp?.slots[String(level)] || 0;
+    texto(gastados, '');
+    texto(totales, slots || '');
+  }
+
+  return doc;
+}
+
+async function crearPDF2014(PDFLib, plantilla, c) {
+  const doc = await PDFLib.PDFDocument.load(plantilla, { ignoreEncryption: true });
+  const names = new Set(doc.getForm().getFields().map((field) => field.getName()));
+  if (names.has('Text7') && names.has('Caradeconj')) return crearPDF2014Nueva(PDFLib, plantilla, c);
+  return crearPDF2014Antigua(PDFLib, plantilla, c);
+}
+
+export async function crearPDF(PDFLib, plantilla, c, edicion = '2024') {
+  if (edicion === '2014') return crearPDF2014(PDFLib, plantilla, c);
   const { PDFDocument, StandardFonts, PDFCheckBox, PDFRadioGroup, PDFName, PDFHexString } = PDFLib;
   const doc = await PDFDocument.load(plantilla, { ignoreEncryption: true });
   const font = await doc.embedFont(StandardFonts.Helvetica);

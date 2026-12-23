@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from generar import resolver_niveles
+import generar
+from generar import MAX_PERSONAJES, resolver_niveles
 from fichas import motor
 from fichas.pdf import mod
 
@@ -73,6 +74,26 @@ def test_rechaza_lista_de_niveles_invalida():
         except SystemExit:
             continue
         raise AssertionError(f'debería rechazar {filtros}')
+
+
+def test_rechaza_mas_de_20_personajes_por_lote():
+    try:
+        resolver_niveles({'nivel': 3}, MAX_PERSONAJES + 1)
+    except SystemExit as error:
+        assert str(error) == 'La cantidad máxima permitida es 20 personajes por lote.'
+        return
+    raise AssertionError('debería rechazar más de 20 personajes')
+
+
+def test_resuelve_plantilla_2014_segun_bandera(monkeypatch, tmp_path):
+    monkeypatch.setattr(generar, 'RAIZ', tmp_path)
+    nombre = 'DND2014_FICHA_EDITABLE.pdf'
+    monkeypatch.setattr(generar, 'USAR_PLANTILLA_2014_DEL_REPO', False)
+    assert generar.resolver_plantilla('2014') == tmp_path / 'salida' / nombre
+    monkeypatch.setattr(generar, 'USAR_PLANTILLA_2014_DEL_REPO', True)
+    assert generar.resolver_plantilla('2014') == tmp_path / 'plantilla' / nombre
+    personalizada = tmp_path / 'mi_plantilla.pdf'
+    assert generar.resolver_plantilla('2014', personalizada) == personalizada
 
 
 def test_niveles_por_personaje_en_ambas_ediciones():

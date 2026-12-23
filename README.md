@@ -1,6 +1,6 @@
 # Creador de fichas D&D
 
-Genera personajes de D&D 5.5 (reglas 2024) en una **ficha editable** en PDF. Incluye también datos y motor para las clases base de 2014; esa edición aún no está habilitada en la web porque su plantilla PDF no está integrada. Sin IA ni servidores: las reglas viven en archivos YAML y todo el cálculo es determinista.
+Genera personajes de D&D 5e (2014) y 5.5 (2024) en **fichas editables** en PDF. Ambas ediciones funcionan en la web y en el CLI. La ficha 2014 requiere una copia editable personal de la plantilla original; no se distribuye desde este repositorio.
 
 Hay dos formas de usarlo, con los mismos datos:
 
@@ -11,7 +11,7 @@ Hay dos formas de usarlo, con los mismos datos:
 
 | | |
 |---|---|
-| Edición | 2024 (5.5) disponible; datos y motor base 2014 en preparación |
+| Edición | 2014 y 2024 (5.5) |
 | Niveles | 1 a 20 |
 | Clases | Guerrero, Bárbaro, Pícaro, Monje, Mago, Hechicero, Clérigo, Druida, Bardo, Paladín, Explorador, Brujo, Artífice |
 | Especies | Humano, Aasimar, Dragonborn, Enano, Goliath, Orco, Tiefling, Mediano, Elfo, Gnomo |
@@ -21,21 +21,21 @@ Hay dos formas de usarlo, con los mismos datos:
 
 1. En GitHub: **Settings → Pages → Build and deployment**, rama `main`, carpeta `/docs`.
 2. Abre la URL que te da GitHub (`https://<usuario>.github.io/creador-de-fichas-DND/`).
-3. Usa la plantilla incluida en `docs/` o carga otra plantilla compatible. En cada ficha puedes elegir clase, raza/especie y especialidad, o dejar cualquiera en aleatorio; el nivel común también es el predeterminado y se puede cambiar por personaje.
+3. En 2024, usa la plantilla incluida o carga otra compatible. Para 2014, selecciona esa edición y carga tu copia editable personal (la hoja rellenable de 8 páginas se usa directamente); se guarda solo en este navegador. En cada ficha puedes elegir clase, raza/especie y especialidad, o dejar cualquiera en aleatorio; el nivel común también es el predeterminado y se puede cambiar por personaje.
 4. Descarga cada PDF, un ZIP con todos (editables) o un único PDF aplanado para imprimir.
 
 Para probarla en local: `python -m http.server -d docs` y abre <http://localhost:8000>. No funciona abriendo `index.html` con doble clic porque el navegador bloquea la carga de los datos.
 
 ### Copia editable personal de la ficha 2014
 
-La ficha 2014 original y su copia rellenable no se distribuyen desde este repositorio. Si tienes el PDF original y sus condiciones permiten su uso personal, puedes crear una copia rellenable localmente:
+La ficha 2014 y las copias personales no se distribuyen desde este repositorio. Si ya tienes una hoja rellenable de 8 páginas, cárgala directamente en la web o pásala al CLI con `--plantilla`. También se admite la copia de 3 páginas creada con la herramienta de abajo. Si solo tienes una hoja no rellenable y sus condiciones permiten crear una copia personal, puedes añadirle campos localmente:
 
 ```bash
 python -m pip install pymupdf
 python tools/crear_plantilla_editable_2014.py ruta/al/dnd_blankcharactersheet_es.pdf salida/DND2014_FICHA_EDITABLE.pdf
 ```
 
-La carpeta `salida/` está excluida de Git; no subas la plantilla original ni la copia generada.
+Para usarla localmente con el CLI, guarda la copia personal en `salida/DND2014_FICHA_EDITABLE.pdf`, excluida de Git, o pásala con `--plantilla`. Si existe una plantilla 2014 redistribuible en `plantilla/DND2014_FICHA_EDITABLE.pdf`, cambia `USAR_PLANTILLA_2014_DEL_REPO` a `True` en `generar.py` para seleccionarla; `--plantilla` siempre tiene prioridad. No subas la plantilla original ni una copia de uso personal. Para generar fichas 2014 desde el CLI también necesitas PyMuPDF: `python -m pip install pymupdf`.
 
 ## Línea de comandos
 
@@ -43,11 +43,12 @@ La carpeta `salida/` está excluida de Git; no subas la plantilla original ni la
 pip install -r requirements.txt
 python generar.py --cantidad 8 --nivel 3 --unir
 python generar.py --cantidad 3 --niveles 1,5,10
+python generar.py --edicion 2014 --cantidad 3 --niveles 1,5,10
 python generar.py --clase guerrero --clase mago --especie enano --semilla 42
 python generar.py --config config/filtros.ejemplo.yaml
 ```
 
-Filtros disponibles: `--nivel` (común) o `--niveles` (lista separada por comas con un nivel por personaje), `--cantidad`, `--clase`, `--especie`, `--trasfondo` (repetibles), `--estilo` (`cuerpo`, `distancia`, `lanzador`), `--metodo` (`arreglo_estandar`, `tirada_4d6`) y `--semilla`. En la web, “Todos al mismo nivel” es la opción predeterminada; también se puede elegir un nivel para cada personaje. En un archivo de configuración, `niveles` acepta una lista que debe tener exactamente `cantidad` elementos. Las claves de clase, especie y trasfondo son las del YAML (`guerrero`, `enano`, `soldado`...).
+Filtros disponibles: `--nivel` (común) o `--niveles` (lista separada por comas con un nivel por personaje), `--cantidad` (máximo 20 por lote), `--clase`, `--especie`, `--trasfondo` (repetibles), `--estilo` (`cuerpo`, `distancia`, `lanzador`), `--metodo` (`arreglo_estandar`, `tirada_4d6`) y `--semilla`. Para 2014, pasa una plantilla con `--plantilla`; por defecto el CLI usa la copia local en `salida/`, o la del repositorio en `plantilla/` cuando `USAR_PLANTILLA_2014_DEL_REPO` está activada. En la web, “Todos al mismo nivel” es la opción predeterminada; también se puede elegir un nivel, clase, especie y subclase por personaje, dejando opciones en aleatorio. En un archivo de configuración, `niveles` acepta una lista que debe tener exactamente `cantidad` elementos. Las claves de clase, especie y trasfondo son las del YAML de la edición elegida.
 
 ## Estructura
 
@@ -76,6 +77,8 @@ python tests/test_motor.py                                  # motor Python
 node tests/probar_js.mjs plantilla/DND2024_FICHA_EDITABLE.pdf /tmp/js_out   # motor y PDF en Node
 python tests/probar_web.py plantilla/DND2024_FICHA_EDITABLE.pdf             # página en Chromium (requiere playwright)
 ```
+
+Para probar también la plantilla 2014, define `DND2014_TEMPLATE` con la ruta a tu copia editable antes de ejecutar `tests/probar_js.mjs`; la prueba valida una hoja de 8 páginas.
 
 ## Derechos y límites
 

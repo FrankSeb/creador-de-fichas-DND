@@ -79,7 +79,6 @@ def crear(origen, destino):
         ('vinculos', 277, 322), ('defectos', 330, 383),
     ):
         texto(p, nombre, (420, superior, 586, inferior), 8, True)
-    texto(p, 'ataques', (224, 400, 410, 580), 8, True)
     texto(p, 'equipo', (224, 600, 410, 771), 8, True)
     texto(p, 'competencias_idiomas', (37, 631, 210, 771), 8, True)
     texto(p, 'rasgos_clase', (420, 393, 586, 771), 8, True)

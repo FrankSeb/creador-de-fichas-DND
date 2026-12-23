@@ -21,6 +21,29 @@ for (const [edicion, reglas] of [['2014', datos2014], ['2024', datos]]) {
   assert.equal(ficha.species, reglas.especies[especie].nombre);
   assert.equal(ficha.sub, especialidad);
 }
+if (process.env.DND2014_TEMPLATE) {
+  const clase = 'mago';
+  const datosClase = datos2014.clases[clase];
+  const especialidad = Object.keys(datosClase.subclases).sort()[0];
+  const ficha = generar(datos2014, {
+    nivel: 5, clase, especie: 'enano_colina', subclase: especialidad,
+  }, crearRng('prueba-2014-pdf'));
+  const plantilla2014 = fs.readFileSync(process.env.DND2014_TEMPLATE);
+  const pdf2014 = await crearPDF(PDFLib, plantilla2014, ficha, '2014');
+  assert.equal(pdf2014.getPageCount(), 8);
+  const form2014 = pdf2014.getForm();
+  const modFuerza = Math.floor((ficha.stats[0] - 10) / 2);
+  assert.equal(form2014.getTextField('Text7').getText(), ficha.name);
+  assert.equal(form2014.getTextField('Clase y Nivel').getText(), `${ficha.cls} ${ficha.nivel}`);
+  assert.equal(form2014.getTextField('FueMod').getText(), `${modFuerza >= 0 ? '+' : ''}${modFuerza}`);
+  assert.equal(form2014.getCheckBox('CheckInt').isChecked(), true);
+  assert.equal(form2014.getTextField('Salva de Conj').getText(), `+${ficha.spells.dc}`);
+  const bytes2014 = await pdf2014.save({ updateFieldAppearances: false, useObjectStreams: false });
+  fs.writeFileSync(`${salida}/prueba_2014.pdf`, bytes2014);
+  const guardado = await PDFLib.PDFDocument.load(bytes2014);
+  assert.equal(guardado.getForm().getTextField('Text7').getText(), ficha.name);
+  assert.equal(guardado.getForm().getTextField('Text65.0.0').getText(), String(ficha.spells.slots[1]));
+}
 const rng = crearRng('semilla-prueba');
 const docs = [];
 for (let i = 1; i <= 6; i++) {

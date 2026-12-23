@@ -18,6 +18,8 @@ import yaml
 from fichas import motor, pdf, union
 
 RAIZ = Path(__file__).resolve().parent
+MAX_PERSONAJES = 20
+USAR_PLANTILLA_2014_DEL_REPO = True  # True: plantilla/; False: copia local en salida/
 
 
 def slug(s):
@@ -26,6 +28,8 @@ def slug(s):
 
 
 def resolver_niveles(filtros, cantidad):
+    if cantidad > MAX_PERSONAJES:
+        raise SystemExit(f'La cantidad máxima permitida es {MAX_PERSONAJES} personajes por lote.')
     niveles = filtros.get('niveles')
     if niveles is None:
         valores = [filtros.get('nivel', 3)] * cantidad
@@ -46,10 +50,19 @@ def resolver_niveles(filtros, cantidad):
     return resueltos
 
 
+def resolver_plantilla(edicion, plantilla_personal=None):
+    if plantilla_personal:
+        return Path(plantilla_personal)
+    if edicion == '2014':
+        directorio = 'plantilla' if USAR_PLANTILLA_2014_DEL_REPO else 'salida'
+        return RAIZ / directorio / 'DND2014_FICHA_EDITABLE.pdf'
+    return RAIZ / 'plantilla' / 'DND2024_FICHA_EDITABLE.pdf'
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--config', help='archivo YAML de filtros')
-    ap.add_argument('--edicion', default=None)
+    ap.add_argument('--edicion', choices=['2014', '2024'], default=None)
     nivel = ap.add_mutually_exclusive_group()
     nivel.add_argument('--nivel', type=int, help='nivel común para todos los personajes')
     nivel.add_argument('--niveles', help='niveles por personaje separados por comas (ej. 1,3,5)')
@@ -60,7 +73,7 @@ def main():
     ap.add_argument('--estilo', choices=['cualquiera', 'cuerpo', 'distancia', 'lanzador'])
     ap.add_argument('--metodo', choices=['arreglo_estandar', 'tirada_4d6'])
     ap.add_argument('--semilla', type=int)
-    ap.add_argument('--plantilla', default=str(RAIZ / 'plantilla' / 'DND2024_FICHA_EDITABLE.pdf'))
+    ap.add_argument('--plantilla', help='PDF editable; por defecto se elige según la edición')
     ap.add_argument('--salida', default=str(RAIZ / 'salida'))
     ap.add_argument('--unir', action='store_true', help='además, un único PDF con todos')
     a = ap.parse_args()
@@ -88,8 +101,10 @@ def main():
     f['cantidad'] = cantidad
     niveles = resolver_niveles(f, cantidad)
 
-    plantilla = Path(a.plantilla)
+    plantilla = resolver_plantilla(f['edicion'], a.plantilla)
     if not plantilla.exists():
+        if f['edicion'] == '2014':
+            raise SystemExit(f'Falta la plantilla editable 2014 en {plantilla}. Pasa una hoja personal compatible con --plantilla; si tu original no es rellenable, puedes crear una copia con tools/crear_plantilla_editable_2014.py.')
         raise SystemExit(f'Falta la plantilla: copia la ficha editable en {plantilla}')
     salida = Path(a.salida)
     salida.mkdir(parents=True, exist_ok=True)
@@ -100,7 +115,10 @@ def main():
     for i, nivel in enumerate(niveles, start=1):
         c = motor.generar(datos, {**f, 'nivel': nivel}, rng)
         destino = salida / f"{i:02d}_{slug(c['name'])}.pdf"
-        pdf.build(c, plantilla, destino)
+        if f['edicion'] == '2014':
+            pdf.build_2014(c, plantilla, destino)
+        else:
+            pdf.build(c, plantilla, destino)
         hechos.append(destino)
         print(f"{destino.name}: {c['cls']} nivel {c['nivel']} {c['species']} ({c['sub']}) — CA {c['ca']}, PG {c['pg']}")
     if a.unir and len(hechos) > 1:
