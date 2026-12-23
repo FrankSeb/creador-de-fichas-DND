@@ -192,7 +192,19 @@ async function iniciar() {
     construirLista('#lista-trasfondos', estado.datos.trasfondos, '#cont-trasfondos');
   }
   const guardada = await leerPlantilla();
-  if (guardada) { estado.plantilla = guardada.bytes; estado.nombrePlantilla = guardada.nombre; }
+  if (guardada) {
+    estado.plantilla = guardada.bytes;
+    estado.nombrePlantilla = guardada.nombre;
+  } else {
+    try {
+      const r = await fetch('DND2024_FICHA_EDITABLE.pdf');
+      if (!r.ok) throw new Error(`No se pudo cargar la plantilla incluida (${r.status}).`);
+      estado.plantilla = new Uint8Array(await r.arrayBuffer());
+      estado.nombrePlantilla = 'DND2024_FICHA_EDITABLE.pdf';
+    } catch (e) {
+      aviso(e.message);
+    }
+  }
   mostrarPlantilla();
 
   $('#archivo').addEventListener('change', (e) => { if (e.target.files[0]) cargarArchivo(e.target.files[0]); });

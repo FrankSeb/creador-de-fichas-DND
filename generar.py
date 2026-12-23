@@ -51,6 +51,14 @@ def main():
         if v is not None:
             f[k] = v
 
+    try:
+        cantidad = int(f['cantidad'])
+    except (KeyError, TypeError, ValueError):
+        raise SystemExit('La cantidad debe ser un número entero mayor que cero.')
+    if cantidad < 1:
+        raise SystemExit('La cantidad debe ser un número entero mayor que cero.')
+    f['cantidad'] = cantidad
+
     plantilla = Path(a.plantilla)
     if not plantilla.exists():
         raise SystemExit(f'Falta la plantilla: copia la ficha editable en {plantilla}')

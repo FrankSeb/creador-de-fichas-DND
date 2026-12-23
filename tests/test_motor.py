@@ -44,12 +44,19 @@ def test_espacios_nivel3():
     assert c['spells']['slots'] == {1: 4, 2: 2}
 
 
-def test_solo_hasta_nivel_3():
+def test_todas_las_clases_nivel_20():
+    for clave in DATOS['clases']:
+        c = ficha(clases=[clave], nivel=20)
+        assert c['nivel'] == 20
+        assert c['prof'] == 6
+
+
+def test_rechaza_nivel_21():
     try:
-        ficha(nivel=4)
+        ficha(nivel=21)
     except SystemExit:
         return
-    raise AssertionError('debería rechazar el nivel 4')
+    raise AssertionError('debería rechazar el nivel 21')
 
 
 if __name__ == '__main__':

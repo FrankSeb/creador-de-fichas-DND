@@ -2,7 +2,7 @@
 // Sin dependencias ni acceso a la red: todo ocurre en tu navegador.
 
 export const ABS = ['FUE', 'DES', 'CON', 'INT', 'SAB', 'CAR'];
-export const MAX_NIVEL = 3;
+export const MAX_NIVEL = 20;
 
 const NOMBRES = ['Aldo', 'Brenna', 'Caelan', 'Dara', 'Eryk', 'Fenna', 'Garrick', 'Helka', 'Iván', 'Jora',
   'Kael', 'Lira', 'Maro', 'Nerea', 'Orin', 'Pilar', 'Quillan', 'Rosalind', 'Sorin', 'Talia',
@@ -76,7 +76,13 @@ function asignar(rng, prioridad, bg, metodo) {
   return ABS.map((a) => st[a]);
 }
 
-const fmt = (txt, ctx) => txt.replace(/\{(\w+)\}/g, (_, k) => (k in ctx ? ctx[k] : ''));
+const fmt = (txt, ctx) => {
+  if (typeof txt !== 'string') {
+    if (txt && typeof txt === 'object') txt = Object.entries(txt).map(([k, v]) => `${k}: ${v}`).join(', ');
+    else txt = String(txt);
+  }
+  return txt.replace(/\{(\w+)\}/g, (_, k) => (k in ctx ? ctx[k] : ''));
+};
 const bullets = (items) => items.map((i) => `• ${i}`).join('\n');
 
 function elecciones(rng, lista, nivel) {
@@ -99,7 +105,7 @@ const dano = (dado, m, tipo) => `${dado}${m === 0 ? '' : sg(m)} ${tipo}`;
 // f: {nivel, estilo, metodo, clases[], especies[], trasfondos[]}
 export function generar(datos, f, rng) {
   const nivel = Number(f.nivel || 3);
-  if (nivel < 1 || nivel > MAX_NIVEL) throw new Error(`Solo hay datos para niveles 1 a ${MAX_NIVEL}.`);
+  if (!Number.isInteger(nivel) || nivel < 1 || nivel > MAX_NIVEL) throw new Error(`El nivel debe estar entre 1 y ${MAX_NIVEL}.`);
   const prof = 2 + Math.floor((nivel - 1) / 4);
   const estilo = f.estilo || 'cualquiera';
   const ok = (k, l) => !l || l.length === 0 || l.includes(k);

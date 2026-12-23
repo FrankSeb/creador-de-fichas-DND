@@ -12,7 +12,7 @@ import yaml
 from .pdf import ABS, mod, sg
 
 DATOS = Path(__file__).resolve().parent.parent / 'datos'
-MAX_NIVEL = 3  # nivel máximo con datos cargados
+MAX_NIVEL = 20
 
 NOMBRES = ['Aldo', 'Brenna', 'Caelan', 'Dara', 'Eryk', 'Fenna', 'Garrick', 'Helka', 'Iván', 'Jora',
            'Kael', 'Lira', 'Maro', 'Nerea', 'Orin', 'Pilar', 'Quillan', 'Rosalind', 'Sorin', 'Talia',
@@ -68,6 +68,11 @@ def _elegir_opciones(rng, elecciones, nivel, ctx):
 
 
 def _fmt(txt, ctx):
+    if not isinstance(txt, str):
+        if isinstance(txt, dict):
+            txt = ', '.join(f'{k}: {v}' for k, v in txt.items())
+        else:
+            txt = str(txt)
     return txt.format_map(defaultdict(str, ctx))
 
 
@@ -89,7 +94,10 @@ def _ca(spec, stats, bonus=0):
 
 def generar(datos, f, rng):
     """Crea una ficha. `f` son los filtros ya resueltos (ver config/filtros.ejemplo.yaml)."""
-    nivel = int(f.get('nivel', 3))
+    try:
+        nivel = int(f.get('nivel', 3))
+    except (TypeError, ValueError):
+        raise SystemExit('El nivel debe ser un número entero entre 1 y 20.')
     if not 1 <= nivel <= MAX_NIVEL:
         raise SystemExit(f'Solo hay datos para niveles 1 a {MAX_NIVEL} (pediste {nivel}).')
     prof = 2 + (nivel - 1) // 4

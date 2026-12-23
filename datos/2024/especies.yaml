@@ -51,3 +51,10 @@ elfo:
   velocidad: 30
   tamano: Mediano
   rasgos: ['Visión en la oscuridad 60 pies', 'Ascendencia feérica: ventaja contra hechizado', 'Trance: 4 horas de descanso consciente', 'Sentidos agudos: competencia en Percepción, Perspicacia o Supervivencia']
+gnomo:
+  nombre: Gnomo
+  velocidad: 30
+  tamano: Pequeño
+  elecciones:
+    - {titulo: Linaje gnómico, n: 1, opciones: [Gnomo de las rocas, Gnomo de los bosques]}
+  rasgos: ['Visión en la oscuridad 60 pies', 'Astucia gnómica: ventaja contra encantado, asustado y engañado por magia', 'Linaje gnómico']

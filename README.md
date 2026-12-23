@@ -12,18 +12,16 @@ Hay dos formas de usarlo, con los mismos datos:
 | | |
 |---|---|
 | Edición | 2024 (5.5). La carpeta `datos/2014/` está reservada para la 5e |
-| Niveles | 1 a 3 |
-| Clases | Guerrero, Bárbaro, Pícaro, Monje, Mago, Hechicero |
-| Especies | Humano, Aasimar, Dragonborn, Enano, Goliath, Orco, Tiefling, Mediano, Elfo |
+| Niveles | 1 a 20 |
+| Clases | Guerrero, Bárbaro, Pícaro, Monje, Mago, Hechicero, Clérigo, Druida, Bardo, Paladín, Explorador, Brujo, Artífice |
+| Especies | Humano, Aasimar, Dragonborn, Enano, Goliath, Orco, Tiefling, Mediano, Elfo, Gnomo |
 | Trasfondos | Soldado, Acólito, Criminal, Sabio, Guía, Artista |
-
-Faltan clases (Clérigo, Druida, Bardo, Paladín, Explorador, Brujo, Artífice), el gnomo y los niveles 4 en adelante. Se añaden editando los YAML (ver más abajo).
 
 ## Página web (GitHub Pages)
 
 1. En GitHub: **Settings → Pages → Build and deployment**, rama `main`, carpeta `/docs`.
 2. Abre la URL que te da GitHub (`https://<usuario>.github.io/creador-de-fichas-DND/`).
-3. Carga tu `DND2024_FICHA_EDITABLE.pdf` (se guarda solo en tu navegador), elige filtros y pulsa **Generar**.
+3. Usa la plantilla incluida en `docs/` o carga otra plantilla compatible, elige filtros y pulsa **Generar**.
 4. Descarga cada PDF, un ZIP con todos (editables) o un único PDF aplanado para imprimir.
 
 Para probarla en local: `python -m http.server -d docs` y abre <http://localhost:8000>. No funciona abriendo `index.html` con doble clic porque el navegador bloquea la carga de los datos.
@@ -32,8 +30,6 @@ Para probarla en local: `python -m http.server -d docs` y abre <http://localhost
 
 ```bash
 pip install -r requirements.txt
-cp /ruta/a/DND2024_FICHA_EDITABLE.pdf plantilla/
-
 python generar.py --cantidad 8 --nivel 3 --unir
 python generar.py --clase guerrero --clase mago --especie enano --semilla 42
 python generar.py --config config/filtros.ejemplo.yaml
@@ -70,7 +66,7 @@ python tests/probar_web.py plantilla/DND2024_FICHA_EDITABLE.pdf             # p�
 
 ## Derechos y límites
 
-- **La ficha en blanco no está incluida.** Es de u/Beaoudix y solo permite fotocopia para uso personal, así que `plantilla/*.pdf` está en `.gitignore`. Cada persona carga la suya.
+- La ficha en blanco incluida es de u/Beaoudix y solo permite fotocopia para uso personal.
 - Los datos de `datos/` son **resúmenes mecánicos propios**, no el texto de los libros. Compruébalos contra tus libros: algunos rasgos de subclase están escritos de memoria. Si añades contenido que no esté en el SRD 5.2 (CC-BY 4.0), considera mantener el repositorio privado.
 - Los nombres, ideales, vínculos y defectos son aleatorios y genéricos.
 - Las semillas son reproducibles dentro de cada motor, pero Python y JavaScript no generan los mismos personajes con la misma semilla.
