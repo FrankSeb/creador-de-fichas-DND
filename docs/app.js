@@ -64,9 +64,9 @@ function ocupado(si) {
 }
 function actualizarBotones() {
   const hay = !!estado.plantilla;
-  $('#generar').enable = !hay || !estado.datos;
+  $('#generar').disabled = !hay || !estado.datos;
   $('#quitar-plantilla').hidden = !hay;
-  const hayFichas = estado.fichas.length > 0 || hay;
+  const hayFichas = estado.fichas.length > 0 && hay;
   $('#descargar-zip').disabled = !hayFichas;
   $('#descargar-unico').disabled = !hayFichas;
 }
