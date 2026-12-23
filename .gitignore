@@ -2,4 +2,3 @@ __pycache__/
 *.pyc
 salida/*
 !salida/.gitkeep
-/plantilla/DND2014_FICHA_EDITABLE.pdf
