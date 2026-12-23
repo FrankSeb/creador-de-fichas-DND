@@ -82,27 +82,30 @@ function mostrarPlantilla() {
     el.className = 'estado';
   }
   $('#ayuda-plantilla').textContent = estado.edicion === '2014'
-    ? 'Carga tu copia editable 2014 directamente; se guarda solo en este navegador. La hoja personal de 8 páginas funciona sin prepararla.'
+    ? 'En local se busca plantilla/DND2014_FICHA_EDITABLE.pdf; en GitHub Pages carga tu copia editable, que se guarda solo en este navegador.'
     : 'La plantilla 2024 incluida se carga automáticamente. Si cargas otra, se guarda solo en este navegador para no tener que subirla cada vez.';
   actualizarBotones();
+}
+async function validarPlantilla(bytes, edicion) {
+  const doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+  const campos = doc.getForm().getFields().map((campo) => campo.getName());
+  if (edicion === '2014') {
+    const anterior = doc.getPageCount() === 3 && campos.length >= 300
+      && ['personaje', 'fue_score', 'conjuros_nivel_9_1_nombre'].every((n) => campos.includes(n));
+    const nueva = doc.getPageCount() === 8
+      && ['Text7', 'Fuerza', 'FueMod', 'CheckFue', 'Caradeconj', 'Conj9-7', 'DescConj9-7'].every((n) => campos.includes(n));
+    if (!anterior && !nueva) {
+      throw new Error('No parece una plantilla editable 2014 compatible (se admite la hoja de 8 páginas o la plantilla anterior).');
+    }
+  } else if (doc.getPageCount() < 2 || campos.length < 100 || !['NOMBRE', 'NIVEL'].every((n) => campos.includes(n))) {
+    throw new Error('No parece la ficha editable de D&D 2024 (faltan páginas o campos).');
+  }
 }
 async function cargarArchivo(file) {
   const edicion = estado.edicion;
   const bytes = new Uint8Array(await file.arrayBuffer());
   try {
-    const doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
-    const campos = doc.getForm().getFields().map((campo) => campo.getName());
-    if (edicion === '2014') {
-      const anterior = doc.getPageCount() === 3 && campos.length >= 300
-        && ['personaje', 'fue_score', 'conjuros_nivel_9_1_nombre'].every((n) => campos.includes(n));
-      const nueva = doc.getPageCount() === 8
-        && ['Text7', 'Fuerza', 'FueMod', 'CheckFue', 'Caradeconj', 'Conj9-7', 'DescConj9-7'].every((n) => campos.includes(n));
-      if (!anterior && !nueva) {
-        throw new Error('No parece una plantilla editable 2014 compatible (se admite la hoja de 8 páginas o la plantilla anterior).');
-      }
-    } else if (doc.getPageCount() < 2 || campos.length < 100 || !['NOMBRE', 'NIVEL'].every((n) => campos.includes(n))) {
-      throw new Error('No parece la ficha editable de D&D 2024 (faltan páginas o campos).');
-    }
+    await validarPlantilla(bytes, edicion);
   } catch (e) {
     aviso(`Ese PDF no sirve como plantilla: ${e.message}`);
     $('#archivo').value = '';
@@ -361,6 +364,17 @@ async function cargarEdicion(edicion) {
       estado.nombrePlantilla = 'DND2024_FICHA_EDITABLE.pdf';
     } catch (e) {
       aviso(e.message);
+    }
+  } else if (edicion === '2014' && ['localhost', '127.0.0.1', '::1'].includes(location.hostname)) {
+    try {
+      const r = await fetch('../plantilla/DND2014_FICHA_EDITABLE.pdf');
+      if (!r.ok) throw new Error(`No se pudo cargar la plantilla local (${r.status}).`);
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      await validarPlantilla(bytes, edicion);
+      estado.plantilla = bytes;
+      estado.nombrePlantilla = 'DND2014_FICHA_EDITABLE.pdf';
+    } catch (e) {
+      aviso(`${e.message} Puedes cargar tu copia editable con el selector de archivos.`);
     }
   }
   $('#edicion').disabled = false;
