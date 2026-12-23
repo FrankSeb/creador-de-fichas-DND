@@ -66,7 +66,7 @@ function actualizarBotones() {
   const hay = !!estado.plantilla;
   $('#generar').disabled = !hay || !estado.datos;
   $('#quitar-plantilla').hidden = !hay;
-  const hayFichas = estado.fichas.length > 0 && hay;
+  const hayFichas = estado.fichas.length > 0 || hay;
   $('#descargar-zip').disabled = !hayFichas;
   $('#descargar-unico').disabled = !hayFichas;
 }
