@@ -9,8 +9,9 @@
 </head>
 <body>
 <header class="cabecera">
+  <p class="marca">✦ Archivo de aventuras ✦</p>
   <h1>Creador de fichas D&amp;D</h1>
-  <p>Genera personajes en la ficha oficial editable. Todo ocurre en tu navegador: no se sube nada a ningún servidor.</p>
+  <p>Prepara tu próxima aventura con personajes listos para jugar. Todo ocurre en tu navegador: no se sube nada a ningún servidor.</p>
 </header>
 
 <main>
@@ -25,12 +26,18 @@
   </section>
 
   <section class="panel" id="paso-filtros">
-    <h2><span class="num">2</span> Filtros</h2>
+    <h2><span class="num">2</span> Prepara tu grupo</h2>
     <div class="rejilla">
       <label>Edición de reglas
         <select id="edicion"><option value="2024" selected>2024 (5.5)</option><option value="2014" disabled>2014 (5e) — próximamente</option></select>
       </label>
-      <label>Nivel
+      <label>Niveles de personajes
+        <select id="modo-nivel">
+          <option value="mismo" selected>Todos al mismo nivel</option>
+          <option value="individual">Elegir nivel por personaje</option>
+        </select>
+      </label>
+      <label id="nivel-comun">Nivel
         <select id="nivel"></select>
       </label>
       <label>Cantidad
@@ -55,16 +62,27 @@
       </label>
     </div>
 
-    <details>
-      <summary>Clases permitidas <span class="contador" id="cont-clases"></span></summary>
-      <div class="opciones" id="lista-clases"></div>
-    </details>
-    <details>
-      <summary>Especies permitidas <span class="contador" id="cont-especies"></span></summary>
-      <div class="opciones" id="lista-especies"></div>
-    </details>
-    <details>
-      <summary>Trasfondos permitidos <span class="contador" id="cont-trasfondos"></span></summary>
+    <section class="config-grupo" aria-labelledby="titulo-grupo">
+      <div class="encabezado-grupo">
+        <div>
+          <h3 id="titulo-grupo">Tu grupo de aventureros</h3>
+          <p>Elige clase, raza y especialidad para cada ficha, o deja «Aleatorio» y te sorprenderemos.</p>
+        </div>
+        <span class="sello-grupo">A tu medida</span>
+      </div>
+      <section id="editor-niveles" class="editor-niveles" aria-labelledby="titulo-niveles" hidden>
+        <div>
+          <h4 id="titulo-niveles">Nivel por personaje</h4>
+          <p>Elige el nivel de cada integrante. Al volver al nivel común, este editor se oculta.</p>
+        </div>
+        <div id="niveles-individuales" class="rejilla niveles-individuales"></div>
+      </section>
+      <div id="lista-personajes" class="lista-personajes"></div>
+    </section>
+
+    <details class="opciones-avanzadas">
+      <summary>Más opciones · trasfondos <span class="contador" id="cont-trasfondos"></span></summary>
+      <p class="ayuda">Limita los trasfondos que pueden salir cuando se eligen al azar.</p>
       <div class="opciones" id="lista-trasfondos"></div>
     </details>
 

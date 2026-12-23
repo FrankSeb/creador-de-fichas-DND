@@ -1,0 +1,79 @@
+# Trasfondos del Manual del Jugador 2014, con competencias y rasgo resumido.
+acolito:
+  nombre: Acolito
+  habilidades: [Perspicacia, Religión]
+  herramienta: ''
+  rasgo: Refugio de los fieles
+  equipo: [Simbolo sagrado, Libro de oraciones, 5 varillas de incienso, Vestiduras, Ropa comun, Bolsa con 15 po]
+charlatan:
+  nombre: Charlatan
+  habilidades: [Engaño, Juego de Manos]
+  herramienta: Kit de disfraz
+  rasgo: Identidad falsa
+  equipo: [Ropa fina, Kit de disfraz, Herramientas de estafa, Bolsa con 15 po]
+criminal:
+  nombre: Criminal
+  habilidades: [Engaño, Sigilo]
+  herramienta: Herramientas de ladron
+  rasgo: Contacto criminal
+  equipo: [Palanca, Ropa oscura comun, Bolsa con 15 po]
+artista:
+  nombre: Artista
+  habilidades: [Acrobacias, Interpretación]
+  herramienta: Un instrumento musical
+  rasgo: A peticion popular
+  equipo: [Instrumento musical, Favor de un admirador, Vestuario, Bolsa con 15 po]
+heroe_popular:
+  nombre: Heroe del pueblo
+  habilidades: [Trato con Animales, Supervivencia]
+  herramienta: Herramientas de artesano
+  rasgo: Hospitalidad rustica
+  equipo: [Herramientas de artesano, Pala, Olla de hierro, Ropa comun, Bolsa con 10 po]
+artesano_gremio:
+  nombre: Artesano gremial
+  habilidades: [Perspicacia, Persuasión]
+  herramienta: Herramientas de artesano
+  rasgo: Membresia gremial
+  equipo: [Herramientas de artesano, Carta de presentacion, Ropa de viajero, Bolsa con 15 po]
+ermitanio:
+  nombre: Ermitano
+  habilidades: [Medicina, Religión]
+  herramienta: Kit de herborista
+  rasgo: Descubrimiento
+  equipo: [Estuche de pergaminos, Manta de invierno, Ropa comun, Kit de herborista, Bolsa con 5 po]
+noble:
+  nombre: Noble
+  habilidades: [Historia, Persuasión]
+  herramienta: Un juego
+  rasgo: Posicion privilegiada
+  equipo: [Ropa fina, Anillo de sello, Pergamino de linaje, Bolsa con 25 po]
+forastero:
+  nombre: Forastero
+  habilidades: [Atletismo, Supervivencia]
+  herramienta: Un instrumento musical
+  rasgo: Vagabundo
+  equipo: [Baston, Trampa de caza, Trofeo de caza, Ropa de viajero, Bolsa con 10 po]
+sabio:
+  nombre: Sabio
+  habilidades: [Arcana, Historia]
+  herramienta: ''
+  rasgo: Investigador
+  equipo: [Tintero, Pluma, Cuchillo pequeño, Carta sin responder, Ropa comun, Bolsa con 10 po]
+marinero:
+  nombre: Marinero
+  habilidades: [Atletismo, Percepción]
+  herramienta: Herramientas de navegante
+  rasgo: Pasaje en barco
+  equipo: [Clavija de amarre, Cuerda de seda, Amuleto de la suerte, Ropa comun, Bolsa con 10 po]
+soldado:
+  nombre: Soldado
+  habilidades: [Atletismo, Intimidación]
+  herramienta: Un juego
+  rasgo: Rango militar
+  equipo: [Insignia de rango, Trofeo de enemigo, Juego de huesos, Ropa comun, Bolsa con 10 po]
+granuja:
+  nombre: Granuja
+  habilidades: [Juego de Manos, Sigilo]
+  herramienta: Herramientas de ladron
+  rasgo: Secretos de la ciudad
+  equipo: [Cuchillo pequeño, Mapa de la ciudad, Raton domestico, Recuerdo de padres, Ropa comun, Bolsa con 10 po]

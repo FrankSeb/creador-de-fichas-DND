@@ -66,13 +66,16 @@ function tirada4d6(rng) {
   return v.sort((a, b) => b - a);
 }
 
-function asignar(rng, prioridad, bg, metodo) {
+function asignar(rng, prioridad, bg, metodo, especie = {}) {
   const vals = metodo === 'tirada_4d6' ? tirada4d6(rng) : [15, 14, 13, 12, 10, 8];
   const orden = [...prioridad.slice(0, 4), ...rng.sample(prioridad.slice(4), 2)];
   const st = {};
   orden.forEach((a, i) => { st[a] = vals[i]; });
-  const pref = prioridad.filter((a) => bg.caracteristicas.includes(a));
-  [2, 1].forEach((b, i) => { if (pref[i]) st[pref[i]] = Math.min(20, st[pref[i]] + b); });
+  if (bg.caracteristicas) {
+    const pref = prioridad.filter((a) => bg.caracteristicas.includes(a));
+    [2, 1].forEach((b, i) => { if (pref[i]) st[pref[i]] = Math.min(20, st[pref[i]] + b); });
+  }
+  for (const [a, b] of Object.entries(especie.bonos || {})) st[a] = Math.min(20, st[a] + b);
   return ABS.map((a) => st[a]);
 }
 
@@ -84,6 +87,11 @@ const fmt = (txt, ctx) => {
   return txt.replace(/\{(\w+)\}/g, (_, k) => (k in ctx ? ctx[k] : ''));
 };
 const bullets = (items) => items.map((i) => `• ${i}`).join('\n');
+function rasgos(obj, nivel) {
+  const items = obj.rasgos || [];
+  if (Array.isArray(items)) return items;
+  return Object.entries(items).filter(([lv]) => Number(lv) <= nivel).flatMap(([, rs]) => rs);
+}
 
 function elecciones(rng, lista, nivel) {
   return (lista || []).filter((e) => nivel >= (e.nivel || 1))
@@ -110,25 +118,33 @@ export function generar(datos, f, rng) {
   const estilo = f.estilo || 'cualquiera';
   const ok = (k, l) => !l || l.length === 0 || l.includes(k);
   const filtrar = (obj, l, extra = () => true) => Object.entries(obj).filter(([k, v]) => ok(k, l) && extra(v));
-  const clases = filtrar(datos.clases, f.clases, (v) => estilo === 'cualquiera' || (v.estilo || []).includes(estilo));
-  const especies = filtrar(datos.especies, f.especies);
+  const clases = filtrar(datos.clases, f.clase ? [f.clase] : f.clases, (v) => estilo === 'cualquiera' || (v.estilo || []).includes(estilo));
+  const especies = filtrar(datos.especies, f.especie ? [f.especie] : f.especies);
   const trasfondos = filtrar(datos.trasfondos, f.trasfondos);
   if (!clases.length || !especies.length || !trasfondos.length) throw new Error('Los filtros no dejan ninguna opción disponible.');
 
   const [ck, cl] = rng.choice(clases);
   const esp = rng.choice(especies)[1];
   const bg = rng.choice(trasfondos)[1];
-  const stats = asignar(rng, cl.prioridad, bg, f.metodo || 'arreglo_estandar');
+  const stats = asignar(rng, cl.prioridad, bg, f.metodo || 'arreglo_estandar', esp);
   const sd = Object.fromEntries(ABS.map((a, i) => [a, stats[i]]));
 
   let subNombre = '—';
   let sub = {};
-  if (nivel >= 3 && cl.subclases) {
+  const nivelSubclase = cl.nivel_subclase || 3;
+  if (f.subclase) {
+    if (!f.clase || !cl.subclases || !Object.prototype.hasOwnProperty.call(cl.subclases, f.subclase)) {
+      throw new Error('La especialidad debe pertenecer a la clase seleccionada.');
+    }
+    if (nivel < nivelSubclase) throw new Error(`Esta clase elige especialidad a partir del nivel ${nivelSubclase}.`);
+    subNombre = f.subclase;
+    sub = cl.subclases[subNombre];
+  } else if (nivel >= nivelSubclase && cl.subclases) {
     subNombre = rng.choice(Object.keys(cl.subclases));
     sub = cl.subclases[subNombre];
   }
 
-  const habs = [...bg.habilidades];
+  const habs = [...bg.habilidades, ...(esp.habilidades || [])];
   const pool = cl.habilidades.opciones.filter((h) => !habs.includes(h));
   habs.push(...rng.sample(pool, cl.habilidades.n));
   const pericia = cl.pericia_n ? rng.sample(habs, cl.pericia_n) : [];
@@ -149,7 +165,7 @@ export function generar(datos, f, rng) {
   const lineas = [];
   for (let lv = 1; lv <= nivel; lv++) lineas.push(...((cl.rasgos[lv] || []).map((t) => fmt(t, ctx))));
   lineas.push(...elecciones(rng, cl.elecciones, nivel));
-  lineas.push(...(sub.rasgos || []).map((t) => fmt(t, ctx)));
+  lineas.push(...rasgos(sub, nivel).map((t) => fmt(t, ctx)));
   lineas.push(...elecciones(rng, sub.elecciones, nivel));
   const sp = [...esp.rasgos, ...elecciones(rng, esp.elecciones, nivel)];
 
@@ -187,7 +203,7 @@ export function generar(datos, f, rng) {
 
   const name = `${rng.choice(NOMBRES)} ${rng.choice(APELLIDOS)}`;
   const equipo = [...cl.equipo, ...(bg.equipo || []), 'Mochila'];
-  const herr = [cl.herramientas, bg.herramienta].filter(Boolean).join(', ');
+  const herr = [cl.herramientas, bg.herramienta, (esp.herramientas || []).join(', ')].filter(Boolean).join(', ');
   const pers = `Ideal: ${rng.choice(IDEALES)}.\nVínculo: ${rng.choice(VINCULOS)}.\nDefecto: ${rng.choice(DEFECTOS)}.`;
 
   return {
@@ -196,7 +212,7 @@ export function generar(datos, f, rng) {
     ca, pg, init: sg(mod(sd.DES)), speed: `${vel} pies`, size: esp.tamano,
     shield_ca: !!spec.escudo,
     armor: ['ligera', 'media', 'pesada', 'escudo'].map((x) => (cl.armaduras.includes(x) ? 1 : 0)),
-    attacks: ataques, class_txt: bullets(lineas), sp_txt: bullets(sp), feat_txt: bullets([bg.dote]),
+    attacks: ataques, class_txt: bullets(lineas), sp_txt: bullets(sp), feat_txt: bullets([bg.dote || bg.rasgo || '']),
     weapons: cl.armas, tools: herr, spells,
     align: rng.choice(ALINEAMIENTOS), pers, inv: bullets(equipo), _clase: ck,
   };

@@ -47,13 +47,16 @@ def _tirada_4d6(rng):
     return sorted(vals, reverse=True)
 
 
-def asignar_caracteristicas(rng, prioridad, trasfondo, metodo):
-    """Asigna valores por orden de prioridad (las dos últimas se barajan) y aplica +2/+1 del trasfondo."""
+def asignar_caracteristicas(rng, prioridad, trasfondo, metodo, especie=None):
+    """Asigna características y aplica las bonificaciones de la edición seleccionada."""
     vals = _tirada_4d6(rng) if metodo == 'tirada_4d6' else [15, 14, 13, 12, 10, 8]
     orden = list(prioridad[:4]) + rng.sample(list(prioridad[4:]), 2)
     stats = dict(zip(orden, vals))
-    pref = [a for a in prioridad if a in trasfondo['caracteristicas']]
-    for a, b in zip(pref[:2], (2, 1)):
+    if trasfondo.get('caracteristicas'):
+        pref = [a for a in prioridad if a in trasfondo['caracteristicas']]
+        for a, b in zip(pref[:2], (2, 1)):
+            stats[a] = min(20, stats[a] + b)
+    for a, b in (especie or {}).get('bonos', {}).items():
         stats[a] = min(20, stats[a] + b)
     return [stats[a] for a in ABS]
 
@@ -74,6 +77,13 @@ def _fmt(txt, ctx):
         else:
             txt = str(txt)
     return txt.format_map(defaultdict(str, ctx))
+
+
+def _rasgos(obj, nivel):
+    rasgos = obj.get('rasgos', [])
+    if isinstance(rasgos, dict):
+        return [texto for lv, items in rasgos.items() if int(lv) <= nivel for texto in items]
+    return rasgos
 
 
 def _dano(dado, m, tipo):
@@ -107,8 +117,10 @@ def generar(datos, f, rng):
         return not lista or clave in lista
 
     clases = {k: v for k, v in datos['clases'].items()
-              if permitido(k, f.get('clases')) and (estilo == 'cualquiera' or estilo in v.get('estilo', []))}
-    especies = {k: v for k, v in datos['especies'].items() if permitido(k, f.get('especies'))}
+              if permitido(k, [f['clase']] if f.get('clase') else f.get('clases'))
+              and (estilo == 'cualquiera' or estilo in v.get('estilo', []))}
+    especies = {k: v for k, v in datos['especies'].items()
+                if permitido(k, [f['especie']] if f.get('especie') else f.get('especies'))}
     trasfondos = {k: v for k, v in datos['trasfondos'].items() if permitido(k, f.get('trasfondos'))}
     if not (clases and especies and trasfondos):
         raise SystemExit('Los filtros no dejan ninguna opción disponible.')
@@ -118,17 +130,25 @@ def generar(datos, f, rng):
     esp = especies[rng.choice(sorted(especies))]
     bg = trasfondos[rng.choice(sorted(trasfondos))]
 
-    stats = asignar_caracteristicas(rng, cl['prioridad'], bg, f.get('metodo', 'arreglo_estandar'))
+    stats = asignar_caracteristicas(rng, cl['prioridad'], bg, f.get('metodo', 'arreglo_estandar'), esp)
     sd = dict(zip(ABS, stats))
 
     # subclase (desde nivel 3)
     sub_nombre, sub = '—', {}
-    if nivel >= 3 and cl.get('subclases'):
+    nivel_subclase = cl.get('nivel_subclase', 3)
+    if f.get('subclase'):
+        if not f.get('clase') or f['subclase'] not in cl.get('subclases', {}):
+            raise SystemExit('La especialidad debe pertenecer a la clase seleccionada.')
+        if nivel < nivel_subclase:
+            raise SystemExit(f'Esta clase elige especialidad a partir del nivel {nivel_subclase}.')
+        sub_nombre = f['subclase']
+        sub = cl['subclases'][sub_nombre]
+    elif nivel >= nivel_subclase and cl.get('subclases'):
         sub_nombre = rng.choice(sorted(cl['subclases']))
         sub = cl['subclases'][sub_nombre]
 
     # habilidades
-    habs = list(bg['habilidades'])
+    habs = list(bg['habilidades']) + list(esp.get('habilidades', []))
     pool = [h for h in cl['habilidades']['opciones'] if h not in habs]
     habs += rng.sample(pool, cl['habilidades']['n'])
     pericia = []
@@ -160,7 +180,7 @@ def generar(datos, f, rng):
     for lv in range(1, nivel + 1):
         lineas += [_fmt(t, ctx) for t in cl['rasgos'].get(lv, [])]
     lineas += _elegir_opciones(rng, cl.get('elecciones'), nivel, ctx)
-    lineas += [_fmt(t, ctx) for t in sub.get('rasgos', [])]
+    lineas += [_fmt(t, ctx) for t in _rasgos(sub, nivel)]
     lineas += _elegir_opciones(rng, sub.get('elecciones'), nivel, ctx)
     B = lambda items: '\n'.join('• ' + i for i in items)
 
@@ -205,7 +225,8 @@ def generar(datos, f, rng):
 
     nombre_pj = f'{rng.choice(NOMBRES)} {rng.choice(APELLIDOS)}'
     equipo = list(cl['equipo']) + list(bg.get('equipo', []))
-    herr = ', '.join(x for x in (cl.get('herramientas'), bg['herramienta']) if x)
+    herr = ', '.join(x for x in (cl.get('herramientas'), bg.get('herramienta'),
+                                 ', '.join(esp.get('herramientas', []))) if x)
     pers = (f"Ideal: {rng.choice(IDEALES)}.\nVínculo: {rng.choice(VINCULOS)}.\n"
             f"Defecto: {rng.choice(DEFECTOS)}.")
 
@@ -216,7 +237,7 @@ def generar(datos, f, rng):
         ca=ca, pg=pg, init=sg(mod(sd['DES'])), speed=f'{vel} pies', size=esp['tamano'],
         shield_ca=escudo,
         armor=tuple(int(x in cl['armaduras']) for x in ('ligera', 'media', 'pesada', 'escudo')),
-        attacks=ataques, class_txt=B(lineas), sp_txt=B(sp), feat_txt=B([bg['dote']]),
+        attacks=ataques, class_txt=B(lineas), sp_txt=B(sp), feat_txt=B([bg.get('dote', bg.get('rasgo', ''))]),
         weapons=cl['armas'], tools=herr, spells=spells,
         align=rng.choice(ALINEAMIENTOS), pers=pers, inv=B(equipo + ['Mochila']),
         _clase=ck)

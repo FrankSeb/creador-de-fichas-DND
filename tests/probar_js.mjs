@@ -1,14 +1,26 @@
 // Prueba en Node: genera fichas con el mismo código que usa la página.
 import fs from 'node:fs';
+import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { crearRng, generar } from '../docs/motor.js';
 import { crearPDF, unirAplanados } from '../docs/pdf.js';
 const require = createRequire(import.meta.url);
 const PDFLib = require('../docs/vendor/pdf-lib.min.js');
 const datos = JSON.parse(fs.readFileSync(new URL('../docs/datos/2024.json', import.meta.url)));
+const datos2014 = JSON.parse(fs.readFileSync(new URL('../docs/datos/2014.json', import.meta.url)));
 const plantilla = fs.readFileSync(process.argv[2]);
 const salida = process.argv[3] || 'salida';
 fs.mkdirSync(salida, { recursive: true });
+for (const [edicion, reglas] of [['2014', datos2014], ['2024', datos]]) {
+  const [clase, datosClase] = Object.entries(reglas.clases).find(([, c]) => c.subclases);
+  const especialidad = Object.keys(datosClase.subclases).sort()[0];
+  const especie = Object.keys(reglas.especies)[0];
+  const nivel = datosClase.nivel_subclase || 3;
+  const ficha = generar(reglas, { nivel, clase, especie, subclase: especialidad }, crearRng(edicion));
+  assert.equal(ficha._clase, clase);
+  assert.equal(ficha.species, reglas.especies[especie].nombre);
+  assert.equal(ficha.sub, especialidad);
+}
 const rng = crearRng('semilla-prueba');
 const docs = [];
 for (let i = 1; i <= 6; i++) {

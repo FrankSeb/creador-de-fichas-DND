@@ -1,0 +1,110 @@
+# Razas del Manual del Jugador 2014, separadas por subraza donde corresponde.
+# Bonos expresados por característica; rasgos descritos de forma resumida.
+
+humano:
+  nombre: Humano
+  velocidad: 30
+  tamano: Mediano
+  bonos: {FUE: 1, DES: 1, CON: 1, INT: 1, SAB: 1, CAR: 1}
+  rasgos: [Versatilidad humana]
+
+enano_colina:
+  nombre: Enano de las colinas
+  velocidad: 25
+  tamano: Mediano
+  bonos: {CON: 2, SAB: 1}
+  herramientas: [Herramientas de artesano]
+  rasgos: [Vision en la oscuridad, Resistencia enana, Entrenamiento enano con armas, Dureza enana]
+
+enano_montana:
+  nombre: Enano de las montanas
+  velocidad: 25
+  tamano: Mediano
+  bonos: {CON: 2, FUE: 2}
+  herramientas: [Herramientas de artesano]
+  rasgos: [Vision en la oscuridad, Resistencia enana, Entrenamiento enano con armas, Entrenamiento con armadura enana]
+
+elfo_alto:
+  nombre: Elfo alto
+  velocidad: 30
+  tamano: Mediano
+  bonos: {DES: 2, INT: 1}
+  habilidades: [Percepción]
+  rasgos: [Vision en la oscuridad, Sentidos agudos, Ascendencia feerica, Trance, Truco adicional]
+
+elfo_bosque:
+  nombre: Elfo del bosque
+  velocidad: 35
+  tamano: Mediano
+  bonos: {DES: 2, SAB: 1}
+  habilidades: [Percepción]
+  rasgos: [Vision en la oscuridad, Sentidos agudos, Ascendencia feerica, Trance, Mascara de lo salvaje]
+
+elfo_drow:
+  nombre: Elfo oscuro (drow)
+  velocidad: 30
+  tamano: Mediano
+  bonos: {DES: 2, CAR: 1}
+  habilidades: [Percepción]
+  rasgos: [Vision en la oscuridad superior, Sentidos agudos, Ascendencia feerica, Trance, Sensibilidad a la luz solar]
+
+mediano_piesligeros:
+  nombre: Mediano piesligeros
+  velocidad: 25
+  tamano: Pequeño
+  bonos: {DES: 2, CAR: 1}
+  rasgos: [Suerte, Valiente, Agilidad de los medianos, Sigiloso por naturaleza]
+
+mediano_fornido:
+  nombre: Mediano fornido
+  velocidad: 25
+  tamano: Pequeño
+  bonos: {DES: 2, CON: 1}
+  rasgos: [Suerte, Valiente, Agilidad de los medianos, Resistencia de los fornidos]
+
+dragonborn:
+  nombre: Dragonido
+  velocidad: 30
+  tamano: Mediano
+  bonos: {FUE: 2, CAR: 1}
+  elecciones:
+    - {titulo: Ascendencia draconica, n: 1, opciones: [Azul (relampago), Blanco (frio), Bronce (relampago), Cobre (acido), Negro (acido), Oro (fuego), Plata (frio), Rojo (fuego), Verde (veneno)]}
+  rasgos: [Ascendencia draconica, Aliento de dragon, Resistencia al dano de ascendencia]
+
+gnomo_bosque:
+  nombre: Gnomo del bosque
+  velocidad: 25
+  tamano: Pequeno
+  bonos: {INT: 2, DES: 1}
+  rasgos: [Vision en la oscuridad, Astucia gnoma, Ilusion menor, Hablar con bestias pequenas]
+
+gnomo_rocas:
+  nombre: Gnomo de las rocas
+  velocidad: 25
+  tamano: Pequeno
+  bonos: {INT: 2, CON: 1}
+  herramientas: [Herramientas de manitas]
+  rasgos: [Vision en la oscuridad, Astucia gnoma, Conocimiento de artificiero, Manitas]
+
+semielfo:
+  nombre: Semielfo
+  velocidad: 30
+  tamano: Mediano
+  bonos: {CAR: 2}
+  habilidades: [Persuasión, Percepción]
+  rasgos: [Vision en la oscuridad, Ascendencia feerica, Versatilidad en habilidades]
+
+semiorco:
+  nombre: Semiorco
+  velocidad: 30
+  tamano: Mediano
+  bonos: {FUE: 2, CON: 1}
+  habilidades: [Intimidación]
+  rasgos: [Vision en la oscuridad, Amenazador, Resistencia incansable, Ataques salvajes]
+
+tiefling:
+  nombre: Tiefling
+  velocidad: 30
+  tamano: Mediano
+  bonos: {CAR: 2, INT: 1}
+  rasgos: [Vision en la oscuridad, Resistencia infernal, Legado infernal]

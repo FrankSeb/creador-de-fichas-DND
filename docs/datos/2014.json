@@ -1,0 +1,4284 @@
+{
+ "clases": {
+  "mago": {
+   "nombre": "Mago",
+   "estilo": [
+    "lanzador"
+   ],
+   "dg": 6,
+   "salvaciones": [
+    "INT",
+    "SAB"
+   ],
+   "armaduras": [],
+   "armas": "Armas simples",
+   "herramientas": "",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Arcana",
+     "Historia",
+     "Perspicacia",
+     "Investigación",
+     "Medicina",
+     "Religión"
+    ]
+   },
+   "prioridad": [
+    "INT",
+    "DES",
+    "CON",
+    "SAB",
+    "CAR",
+    "FUE"
+   ],
+   "ca": {
+    "tipo": "sin_armadura",
+    "extra": null
+   },
+   "ataques": [
+    {
+     "n": "Daga",
+     "dado": "1d4",
+     "tipo": "perforante",
+     "prop": "sutil"
+    }
+   ],
+   "equipo": [
+    "Libro de conjuros",
+    "Daga",
+    "Foco arcano",
+    "Mochila de erudito"
+   ],
+   "nivel_subclase": 2,
+   "rasgos": {
+    "1": [
+     "Lanzamiento de conjuros",
+     "Recuperacion arcana"
+    ],
+    "2": [
+     "Tradicion arcana"
+    ],
+    "3": [
+     "Conjuros de nivel 2"
+    ],
+    "4": [
+     "Mejora de caracteristica"
+    ],
+    "5": [
+     "Conjuros de nivel 3"
+    ],
+    "6": [
+     "Rasgo de tradicion arcana"
+    ],
+    "7": [
+     "Conjuros de nivel 4"
+    ],
+    "8": [
+     "Mejora de caracteristica"
+    ],
+    "9": [
+     "Conjuros de nivel 5"
+    ],
+    "10": [
+     "Rasgo de tradicion arcana"
+    ],
+    "11": [
+     "Conjuros de nivel 6"
+    ],
+    "12": [
+     "Mejora de caracteristica"
+    ],
+    "13": [
+     "Conjuros de nivel 7"
+    ],
+    "14": [
+     "Rasgo de tradicion arcana"
+    ],
+    "15": [
+     "Conjuros de nivel 8"
+    ],
+    "16": [
+     "Mejora de caracteristica"
+    ],
+    "17": [
+     "Conjuros de nivel 9"
+    ],
+    "18": [
+     "Dominio de conjuros"
+    ],
+    "19": [
+     "Mejora de caracteristica"
+    ],
+    "20": [
+     "Conjuros distintivos"
+    ]
+   },
+   "subclases": {
+    "Escuela de Evocacion": {
+     "rasgos": {
+      "2": [
+       "Evocacion erudita",
+       "Esculpir conjuros"
+      ],
+      "6": [
+       "Truco potente"
+      ],
+      "10": [
+       "Evocacion mejorada"
+      ],
+      "14": [
+       "Sobrecarga"
+      ]
+     }
+    },
+    "Escuela de Adivinacion": {
+     "rasgos": {
+      "2": [
+       "Adivinacion erudita",
+       "Portento"
+      ],
+      "6": [
+       "Adivinacion experta"
+      ],
+      "10": [
+       "Tercer ojo"
+      ],
+      "14": [
+       "Gran portento"
+      ]
+     }
+    },
+    "Escuela de Abjuracion": {
+     "rasgos": {
+      "2": [
+       "Abjuracion erudita",
+       "Resguardo arcano"
+      ],
+      "6": [
+       "Resguardo proyectado"
+      ],
+      "10": [
+       "Abjuracion mejorada"
+      ],
+      "14": [
+       "Resistencia a conjuros"
+      ]
+     }
+    },
+    "Escuela de Ilusion": {
+     "rasgos": {
+      "2": [
+       "Ilusion erudita",
+       "Ilusion menor mejorada"
+      ],
+      "6": [
+       "Ilusiones maleables"
+      ],
+      "10": [
+       "Ser ilusorio"
+      ],
+      "14": [
+       "Realidad ilusoria"
+      ]
+     }
+    }
+   },
+   "conjuros": {
+    "car": "INT",
+    "trucos": {
+     "1": 3,
+     "2": 3,
+     "3": 3,
+     "4": 4,
+     "5": 4,
+     "6": 4,
+     "7": 4,
+     "8": 4,
+     "9": 4,
+     "10": 5,
+     "11": 5,
+     "12": 5,
+     "13": 5,
+     "14": 5,
+     "15": 5,
+     "16": 5,
+     "17": 5,
+     "18": 5,
+     "19": 5,
+     "20": 5
+    },
+    "preparados": {
+     "1": 6,
+     "2": 7,
+     "3": 8,
+     "4": 9,
+     "5": 10,
+     "6": 11,
+     "7": 12,
+     "8": 13,
+     "9": 14,
+     "10": 15,
+     "11": 16,
+     "12": 17,
+     "13": 18,
+     "14": 19,
+     "15": 20,
+     "16": 21,
+     "17": 22,
+     "18": 23,
+     "19": 24,
+     "20": 25
+    },
+    "espacios": {
+     "1": {
+      "1": 2
+     },
+     "2": {
+      "1": 3
+     },
+     "3": {
+      "1": 4,
+      "2": 2
+     },
+     "4": {
+      "1": 4,
+      "2": 3
+     },
+     "5": {
+      "1": 4,
+      "2": 3,
+      "3": 2
+     },
+     "6": {
+      "1": 4,
+      "2": 3,
+      "3": 3
+     },
+     "7": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 1
+     },
+     "8": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "9": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 1
+     },
+     "10": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     },
+     "11": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1
+     },
+     "12": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1
+     },
+     "13": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1
+     },
+     "14": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1
+     },
+     "15": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1
+     },
+     "16": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1
+     },
+     "17": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "18": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "19": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "20": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2,
+      "7": 2,
+      "8": 1,
+      "9": 1
+     }
+    },
+    "lista": {
+     "0": [
+      {
+       "n": "Rayo de fuego",
+       "atk": "1d10 fuego"
+      },
+      {
+       "n": "Descarga electrica",
+       "atk": "1d8 relampago"
+      },
+      "Luz",
+      "Mano de mago",
+      "Prestidigitacion"
+     ],
+     "1": [
+      "Armadura de mago",
+      "Proyectil magico",
+      "Escudo",
+      "Dormir",
+      "Detectar magia",
+      "Hechizar persona"
+     ],
+     "2": [
+      "Paso brumoso",
+      "Imagen multiple",
+      "Esfera flamigera",
+      "Invisibilidad",
+      "Telarana"
+     ],
+     "3": [
+      "Bola de fuego",
+      "Contraconjuro",
+      "Volar"
+     ],
+     "4": [
+      "Invisibilidad mayor",
+      "Piel de piedra"
+     ],
+     "5": [
+      "Cono de frio",
+      "Muro de fuerza"
+     ],
+     "6": [
+      "Desintegrar",
+      "Globo de invulnerabilidad"
+     ],
+     "7": [
+      "Invertir gravedad",
+      "Teletransporte"
+     ],
+     "8": [
+      "Dominar monstruo",
+      "Laberinto"
+     ],
+     "9": [
+      "Deseo",
+      "Parar el tiempo"
+     ]
+    }
+   }
+  },
+  "clerigo": {
+   "nombre": "Clerigo",
+   "estilo": [
+    "cuerpo",
+    "lanzador"
+   ],
+   "dg": 8,
+   "salvaciones": [
+    "SAB",
+    "CAR"
+   ],
+   "armaduras": [
+    "ligera",
+    "media",
+    "escudo"
+   ],
+   "armas": "Armas simples",
+   "herramientas": "",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Historia",
+     "Perspicacia",
+     "Medicina",
+     "Persuasión",
+     "Religión"
+    ]
+   },
+   "prioridad": [
+    "SAB",
+    "CON",
+    "FUE",
+    "DES",
+    "CAR",
+    "INT"
+   ],
+   "ca": {
+    "tipo": "armadura",
+    "base": 14,
+    "max_des": 2,
+    "escudo": true,
+    "extra": 0
+   },
+   "ataques": [
+    {
+     "n": "Maza",
+     "dado": "1d6",
+     "tipo": "contundente"
+    }
+   ],
+   "equipo": [
+    "Armadura de escamas",
+    "Escudo",
+    "Maza",
+    "Simbolo sagrado"
+   ],
+   "nivel_subclase": 1,
+   "rasgos": {
+    "1": [
+     "Lanzamiento de conjuros",
+     "Dominio divino"
+    ],
+    "2": [
+     "Canalizar divinidad"
+    ],
+    "3": [
+     "Conjuros de nivel 2"
+    ],
+    "4": [
+     "Mejora de caracteristica"
+    ],
+    "5": [
+     "Destruir no muertos",
+     "Conjuros de nivel 3"
+    ],
+    "6": [
+     "Rasgo de dominio"
+    ],
+    "7": [
+     "Conjuros de nivel 4"
+    ],
+    "8": [
+     "Mejora de caracteristica",
+     "Destruir no muertos mejorado"
+    ],
+    "9": [
+     "Conjuros de nivel 5"
+    ],
+    "10": [
+     "Intervencion divina"
+    ],
+    "11": [
+     "Destruir no muertos (VD 2)"
+    ],
+    "12": [
+     "Mejora de caracteristica"
+    ],
+    "13": [
+     "Conjuros de nivel 7"
+    ],
+    "14": [
+     "Destruir no muertos (VD 3)"
+    ],
+    "15": [
+     "Conjuros de nivel 8"
+    ],
+    "16": [
+     "Mejora de caracteristica"
+    ],
+    "17": [
+     "Rasgo de dominio",
+     "Destruir no muertos (VD 4)"
+    ],
+    "18": [
+     "Canalizar divinidad (3 usos)"
+    ],
+    "19": [
+     "Mejora de caracteristica"
+    ],
+    "20": [
+     "Intervencion divina mejorada"
+    ]
+   },
+   "subclases": {
+    "Dominio de la Vida": {
+     "rasgos": {
+      "1": [
+       "Competencia adicional",
+       "Discípulo de la vida"
+      ],
+      "2": [
+       "Preservar la vida"
+      ],
+      "6": [
+       "Sanador bendecido"
+      ],
+      "8": [
+       "Golpe divino"
+      ],
+      "17": [
+       "Sanacion suprema"
+      ]
+     }
+    },
+    "Dominio de la Luz": {
+     "rasgos": {
+      "1": [
+       "Luz protectora"
+      ],
+      "2": [
+       "Resplandor del alba"
+      ],
+      "6": [
+       "Luz protectora mejorada"
+      ],
+      "8": [
+       "Lanzamiento potente"
+      ],
+      "17": [
+       "Corona de luz"
+      ]
+     }
+    },
+    "Dominio de la Guerra": {
+     "rasgos": {
+      "1": [
+       "Competencia adicional",
+       "Sacerdote guerrero"
+      ],
+      "2": [
+       "Golpe guiado"
+      ],
+      "6": [
+       "Bendicion del dios de la guerra"
+      ],
+      "8": [
+       "Golpe divino"
+      ],
+      "17": [
+       "Encarnacion de la batalla"
+      ]
+     }
+    },
+    "Dominio del Engano": {
+     "rasgos": {
+      "1": [
+       "Bendicion del embaucador"
+      ],
+      "2": [
+       "Invocar duplicidad"
+      ],
+      "6": [
+       "Manto de sombras"
+      ],
+      "8": [
+       "Golpe divino"
+      ],
+      "17": [
+       "Duplicidad mejorada"
+      ]
+     }
+    }
+   },
+   "conjuros": {
+    "car": "SAB",
+    "trucos": {
+     "1": 3,
+     "2": 3,
+     "3": 3,
+     "4": 4,
+     "5": 4,
+     "6": 4,
+     "7": 4,
+     "8": 4,
+     "9": 4,
+     "10": 5,
+     "11": 5,
+     "12": 5,
+     "13": 5,
+     "14": 5,
+     "15": 5,
+     "16": 5,
+     "17": 5,
+     "18": 5,
+     "19": 5,
+     "20": 5
+    },
+    "preparados": {
+     "1": 4,
+     "2": 5,
+     "3": 6,
+     "4": 7,
+     "5": 8,
+     "6": 9,
+     "7": 10,
+     "8": 11,
+     "9": 12,
+     "10": 13,
+     "11": 14,
+     "12": 15,
+     "13": 16,
+     "14": 17,
+     "15": 18,
+     "16": 19,
+     "17": 20,
+     "18": 21,
+     "19": 22,
+     "20": 23
+    },
+    "espacios": {
+     "1": {
+      "1": 2
+     },
+     "2": {
+      "1": 3
+     },
+     "3": {
+      "1": 4,
+      "2": 2
+     },
+     "4": {
+      "1": 4,
+      "2": 3
+     },
+     "5": {
+      "1": 4,
+      "2": 3,
+      "3": 2
+     },
+     "6": {
+      "1": 4,
+      "2": 3,
+      "3": 3
+     },
+     "7": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 1
+     },
+     "8": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "9": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 1
+     },
+     "10": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     },
+     "11": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1
+     },
+     "12": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1
+     },
+     "13": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1
+     },
+     "14": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1
+     },
+     "15": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1
+     },
+     "16": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1
+     },
+     "17": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "18": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "19": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "20": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2,
+      "7": 2,
+      "8": 1,
+      "9": 1
+     }
+    },
+    "lista": {
+     "0": [
+      "Luz",
+      "Llama sagrada",
+      "Orientacion"
+     ],
+     "1": [
+      "Bendicion",
+      "Palabra curativa",
+      "Escudo de la fe"
+     ],
+     "2": [
+      "Arma espiritual",
+      "Restablecimiento menor"
+     ],
+     "3": [
+      "Disipar magia",
+      "Revivir"
+     ],
+     "4": [
+      "Guardián de la fe",
+      "Libertad de movimiento"
+     ],
+     "5": [
+      "Alzar a los muertos",
+      "Curar heridas en masa"
+     ],
+     "6": [
+      "Curar"
+     ],
+     "7": [
+      "Resurreccion"
+     ],
+     "8": [
+      "Terremoto"
+     ],
+     "9": [
+      "Portal"
+     ]
+    }
+   }
+  },
+  "druida": {
+   "nombre": "Druida",
+   "estilo": [
+    "lanzador"
+   ],
+   "dg": 8,
+   "salvaciones": [
+    "INT",
+    "SAB"
+   ],
+   "armaduras": [
+    "ligera",
+    "media",
+    "escudo"
+   ],
+   "armas": "Armas simples",
+   "herramientas": "Utensilios de herborista",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Arcana",
+     "Trato con Animales",
+     "Perspicacia",
+     "Medicina",
+     "Naturaleza",
+     "Percepción",
+     "Religión",
+     "Supervivencia"
+    ]
+   },
+   "prioridad": [
+    "SAB",
+    "CON",
+    "DES",
+    "FUE",
+    "INT",
+    "CAR"
+   ],
+   "ca": {
+    "tipo": "armadura",
+    "base": 11,
+    "max_des": null,
+    "escudo": false,
+    "extra": 0
+   },
+   "ataques": [
+    {
+     "n": "Cimitarra",
+     "dado": "1d6",
+     "tipo": "cortante"
+    }
+   ],
+   "equipo": [
+    "Armadura de cuero",
+    "Escudo de madera",
+    "Cimitarra",
+    "Foco druídico"
+   ],
+   "nivel_subclase": 2,
+   "rasgos": {
+    "1": [
+     "Druidico",
+     "Lanzamiento de conjuros"
+    ],
+    "2": [
+     "Forma salvaje",
+     "Circulo druídico"
+    ],
+    "3": [
+     "Conjuros de nivel 2"
+    ],
+    "4": [
+     "Mejora de caracteristica",
+     "Forma salvaje mejorada"
+    ],
+    "5": [
+     "Conjuros de nivel 3"
+    ],
+    "6": [
+     "Rasgo de circulo"
+    ],
+    "7": [
+     "Conjuros de nivel 4"
+    ],
+    "8": [
+     "Mejora de caracteristica",
+     "Forma salvaje mejorada"
+    ],
+    "9": [
+     "Conjuros de nivel 5"
+    ],
+    "10": [
+     "Rasgo de circulo"
+    ],
+    "11": [
+     "Conjuros de nivel 6"
+    ],
+    "12": [
+     "Mejora de caracteristica"
+    ],
+    "13": [
+     "Conjuros de nivel 7"
+    ],
+    "14": [
+     "Rasgo de circulo"
+    ],
+    "15": [
+     "Conjuros de nivel 8"
+    ],
+    "16": [
+     "Mejora de caracteristica"
+    ],
+    "17": [
+     "Conjuros de nivel 9"
+    ],
+    "18": [
+     "Cuerpo eterno",
+     "Conjuros de bestia"
+    ],
+    "19": [
+     "Mejora de caracteristica"
+    ],
+    "20": [
+     "Archidruida"
+    ]
+   },
+   "subclases": {
+    "Circulo de la Tierra": {
+     "rasgos": {
+      "2": [
+       "Recuperacion natural"
+      ],
+      "6": [
+       "Rasgo de tierra"
+      ],
+      "10": [
+       "Proteccion natural"
+      ],
+      "14": [
+       "Santuario natural"
+      ]
+     }
+    },
+    "Circulo de la Luna": {
+     "rasgos": {
+      "2": [
+       "Forma de combate"
+      ],
+      "6": [
+       "Golpe primigenio"
+      ],
+      "10": [
+       "Forma elemental"
+      ],
+      "14": [
+       "Mil formas"
+      ]
+     }
+    }
+   },
+   "conjuros": {
+    "car": "SAB",
+    "trucos": {
+     "1": 2,
+     "2": 2,
+     "3": 2,
+     "4": 3,
+     "5": 3,
+     "6": 3,
+     "7": 3,
+     "8": 3,
+     "9": 3,
+     "10": 4,
+     "11": 4,
+     "12": 4,
+     "13": 4,
+     "14": 4,
+     "15": 4,
+     "16": 4,
+     "17": 4,
+     "18": 4,
+     "19": 4,
+     "20": 4
+    },
+    "preparados": {
+     "1": 4,
+     "2": 5,
+     "3": 6,
+     "4": 7,
+     "5": 8,
+     "6": 9,
+     "7": 10,
+     "8": 11,
+     "9": 12,
+     "10": 13,
+     "11": 14,
+     "12": 15,
+     "13": 16,
+     "14": 17,
+     "15": 18,
+     "16": 19,
+     "17": 20,
+     "18": 21,
+     "19": 22,
+     "20": 23
+    },
+    "espacios": {
+     "1": {
+      "1": 2
+     },
+     "2": {
+      "1": 3
+     },
+     "3": {
+      "1": 4,
+      "2": 2
+     },
+     "4": {
+      "1": 4,
+      "2": 3
+     },
+     "5": {
+      "1": 4,
+      "2": 3,
+      "3": 2
+     },
+     "6": {
+      "1": 4,
+      "2": 3,
+      "3": 3
+     },
+     "7": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 1
+     },
+     "8": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "9": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 1
+     },
+     "10": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     },
+     "11": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1
+     },
+     "12": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1
+     },
+     "13": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1
+     },
+     "14": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1
+     },
+     "15": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1
+     },
+     "16": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1
+     },
+     "17": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "18": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "19": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "20": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2,
+      "7": 2,
+      "8": 1,
+      "9": 1
+     }
+    },
+    "lista": {
+     "0": [
+      "Druidcraft",
+      "Llama",
+      "Zarcillo"
+     ],
+     "1": [
+      "Curar heridas",
+      "Hechizar animal",
+      "Palabra curativa"
+     ],
+     "2": [
+      "Crecimiento espinoso",
+      "Piel de corteza"
+     ],
+     "3": [
+      "Invocar relampagos",
+      "Crecimiento vegetal"
+     ],
+     "4": [
+      "Enredadera",
+      "Libertad de movimiento"
+     ],
+     "5": [
+      "Plaga de insectos",
+      "Reencarnacion"
+     ],
+     "6": [
+      "Rayo solar"
+     ],
+     "7": [
+      "Cambio de plano"
+     ],
+     "8": [
+      "Controlar clima"
+     ],
+     "9": [
+      "Tormenta de venganza"
+     ]
+    }
+   }
+  },
+  "bardo": {
+   "nombre": "Bardo",
+   "estilo": [
+    "lanzador"
+   ],
+   "dg": 8,
+   "salvaciones": [
+    "DES",
+    "CAR"
+   ],
+   "armaduras": [
+    "ligera"
+   ],
+   "armas": "Armas simples",
+   "herramientas": "3 instrumentos musicales",
+   "habilidades": {
+    "n": 3,
+    "opciones": [
+     "Acrobacias",
+     "Arcana",
+     "Atletismo",
+     "Engaño",
+     "Historia",
+     "Interpretación",
+     "Intimidación",
+     "Investigación",
+     "Juego de Manos",
+     "Medicina",
+     "Naturaleza",
+     "Percepción",
+     "Perspicacia",
+     "Persuasión",
+     "Religión",
+     "Sigilo",
+     "Supervivencia",
+     "Trato con Animales"
+    ]
+   },
+   "prioridad": [
+    "CAR",
+    "DES",
+    "CON",
+    "SAB",
+    "FUE",
+    "INT"
+   ],
+   "ca": {
+    "tipo": "armadura",
+    "base": 11,
+    "max_des": null,
+    "escudo": false,
+    "extra": 0
+   },
+   "ataques": [
+    {
+     "n": "Estoque",
+     "dado": "1d8",
+     "tipo": "perforante",
+     "prop": "sutil"
+    }
+   ],
+   "equipo": [
+    "Armadura de cuero",
+    "Estoque",
+    "Instrumento musical"
+   ],
+   "nivel_subclase": 3,
+   "rasgos": {
+    "1": [
+     "Inspiracion bardica (d6)",
+     "Lanzamiento de conjuros"
+    ],
+    "2": [
+     "Pericia universal",
+     "Cancion de descanso"
+    ],
+    "3": [
+     "Colegio bardico",
+     "Pericia"
+    ],
+    "4": [
+     "Mejora de caracteristica"
+    ],
+    "5": [
+     "Inspiracion bardica (d8)"
+    ],
+    "6": [
+     "Contrafascinar"
+    ],
+    "7": [
+     "Conjuros de nivel 4"
+    ],
+    "8": [
+     "Mejora de caracteristica"
+    ],
+    "9": [
+     "Cancion de descanso (d8)"
+    ],
+    "10": [
+     "Inspiracion bardica (d10)",
+     "Pericia",
+     "Secretos magicos"
+    ],
+    "11": [
+     "Conjuros de nivel 6"
+    ],
+    "12": [
+     "Mejora de caracteristica"
+    ],
+    "13": [
+     "Cancion de descanso (d10)"
+    ],
+    "14": [
+     "Secretos magicos",
+     "Rasgo de colegio"
+    ],
+    "15": [
+     "Inspiracion bardica (d12)"
+    ],
+    "16": [
+     "Mejora de caracteristica"
+    ],
+    "17": [
+     "Cancion de descanso (d12)"
+    ],
+    "18": [
+     "Secretos magicos"
+    ],
+    "19": [
+     "Mejora de caracteristica"
+    ],
+    "20": [
+     "Inspiracion superior"
+    ]
+   },
+   "subclases": {
+    "Colegio del Conocimiento": {
+     "rasgos": {
+      "3": [
+       "Competencias adicionales",
+       "Palabras cortantes"
+      ],
+      "6": [
+       "Secretos magicos adicionales"
+      ],
+      "14": [
+       "Pericia incomparable"
+      ]
+     }
+    },
+    "Colegio del Valor": {
+     "rasgos": {
+      "3": [
+       "Competencias marciales",
+       "Inspiracion de combate"
+      ],
+      "6": [
+       "Ataque adicional"
+      ],
+      "14": [
+       "Magia de batalla"
+      ]
+     }
+    },
+    "Colegio de la Espada": {
+     "rasgos": {
+      "3": [
+       "Competencias adicionales",
+       "Estilo de combate",
+       "Flourish"
+      ],
+      "6": [
+       "Ataque adicional"
+      ],
+      "14": [
+       "Flourish magistral"
+      ]
+     }
+    }
+   },
+   "conjuros": {
+    "car": "CAR",
+    "trucos": {
+     "1": 2,
+     "2": 2,
+     "3": 2,
+     "4": 3,
+     "5": 3,
+     "6": 3,
+     "7": 3,
+     "8": 3,
+     "9": 3,
+     "10": 4,
+     "11": 4,
+     "12": 4,
+     "13": 4,
+     "14": 4,
+     "15": 4,
+     "16": 4,
+     "17": 4,
+     "18": 4,
+     "19": 4,
+     "20": 4
+    },
+    "preparados": {
+     "1": 4,
+     "2": 5,
+     "3": 6,
+     "4": 7,
+     "5": 8,
+     "6": 9,
+     "7": 10,
+     "8": 11,
+     "9": 12,
+     "10": 14,
+     "11": 15,
+     "12": 15,
+     "13": 16,
+     "14": 18,
+     "15": 19,
+     "16": 19,
+     "17": 20,
+     "18": 22,
+     "19": 22,
+     "20": 22
+    },
+    "espacios": {
+     "1": {
+      "1": 2
+     },
+     "2": {
+      "1": 3
+     },
+     "3": {
+      "1": 4,
+      "2": 2
+     },
+     "4": {
+      "1": 4,
+      "2": 3
+     },
+     "5": {
+      "1": 4,
+      "2": 3,
+      "3": 2
+     },
+     "6": {
+      "1": 4,
+      "2": 3,
+      "3": 3
+     },
+     "7": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 1
+     },
+     "8": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "9": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 1
+     },
+     "10": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     },
+     "11": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1
+     },
+     "12": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1
+     },
+     "13": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1
+     },
+     "14": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1
+     },
+     "15": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1
+     },
+     "16": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1
+     },
+     "17": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "18": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "19": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "20": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2,
+      "7": 2,
+      "8": 1,
+      "9": 1
+     }
+    },
+    "lista": {
+     "0": [
+      "Ilusion menor",
+      "Luz",
+      "Prestidigitacion"
+     ],
+     "1": [
+      "Curar heridas",
+      "Hechizar persona"
+     ],
+     "2": [
+      "Calmar emociones",
+      "Sugestion"
+     ],
+     "3": [
+      "Disipar magia",
+      "Hipnotizar"
+     ],
+     "4": [
+      "Libertad de movimiento"
+     ],
+     "5": [
+      "Restablecimiento mayor",
+      "Sueno"
+     ],
+     "6": [
+      "Sugestion en masa"
+     ],
+     "7": [
+      "Regeneracion"
+     ],
+     "8": [
+      "Dominar monstruo"
+     ],
+     "9": [
+      "Presagiar"
+     ]
+    }
+   }
+  },
+  "hechicero": {
+   "nombre": "Hechicero",
+   "estilo": [
+    "lanzador"
+   ],
+   "dg": 6,
+   "salvaciones": [
+    "CON",
+    "CAR"
+   ],
+   "armaduras": [],
+   "armas": "Armas simples",
+   "herramientas": "",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Arcana",
+     "Engaño",
+     "Intimidación",
+     "Perspicacia",
+     "Persuasión",
+     "Religión"
+    ]
+   },
+   "prioridad": [
+    "CAR",
+    "CON",
+    "DES",
+    "SAB",
+    "INT",
+    "FUE"
+   ],
+   "ca": {
+    "tipo": "sin_armadura",
+    "extra": null
+   },
+   "ataques": [
+    {
+     "n": "Daga",
+     "dado": "1d4",
+     "tipo": "perforante",
+     "prop": "sutil"
+    }
+   ],
+   "equipo": [
+    "Daga",
+    "Foco arcano",
+    "Mochila de explorador"
+   ],
+   "nivel_subclase": 1,
+   "rasgos": {
+    "1": [
+     "Origen de hechiceria",
+     "Lanzamiento de conjuros"
+    ],
+    "2": [
+     "Fuente de magia"
+    ],
+    "3": [
+     "Metamagia"
+    ],
+    "4": [
+     "Mejora de caracteristica"
+    ],
+    "5": [
+     "Conjuros de nivel 3"
+    ],
+    "6": [
+     "Rasgo de origen"
+    ],
+    "7": [
+     "Conjuros de nivel 4"
+    ],
+    "8": [
+     "Mejora de caracteristica"
+    ],
+    "9": [
+     "Conjuros de nivel 5"
+    ],
+    "10": [
+     "Metamagia adicional"
+    ],
+    "11": [
+     "Conjuros de nivel 6"
+    ],
+    "12": [
+     "Mejora de caracteristica"
+    ],
+    "13": [
+     "Conjuros de nivel 7"
+    ],
+    "14": [
+     "Rasgo de origen"
+    ],
+    "15": [
+     "Conjuros de nivel 8"
+    ],
+    "16": [
+     "Mejora de caracteristica"
+    ],
+    "17": [
+     "Metamagia adicional",
+     "Conjuros de nivel 9"
+    ],
+    "18": [
+     "Rasgo de origen"
+    ],
+    "19": [
+     "Mejora de caracteristica"
+    ],
+    "20": [
+     "Restauracion de hechiceria"
+    ]
+   },
+   "subclases": {
+    "Linaje draconico": {
+     "rasgos": {
+      "1": [
+       "Ancestro draconico",
+       "Resistencia draconica"
+      ],
+      "6": [
+       "Afinidad elemental"
+      ],
+      "14": [
+       "Alas de dragon"
+      ],
+      "18": [
+       "Presencia draconica"
+      ]
+     }
+    },
+    "Magia salvaje": {
+     "rasgos": {
+      "1": [
+       "Oleada de magia salvaje",
+       "Mareas del caos"
+      ],
+      "6": [
+       "Doblegar la suerte"
+      ],
+      "14": [
+       "Caos controlado"
+      ],
+      "18": [
+       "Bombardeo de conjuros"
+      ]
+     }
+    }
+   },
+   "conjuros": {
+    "car": "CAR",
+    "trucos": {
+     "1": 4,
+     "2": 4,
+     "3": 4,
+     "4": 5,
+     "5": 5,
+     "6": 5,
+     "7": 5,
+     "8": 5,
+     "9": 5,
+     "10": 6,
+     "11": 6,
+     "12": 6,
+     "13": 6,
+     "14": 6,
+     "15": 6,
+     "16": 6,
+     "17": 6,
+     "18": 6,
+     "19": 6,
+     "20": 6
+    },
+    "preparados": {
+     "1": 2,
+     "2": 3,
+     "3": 4,
+     "4": 5,
+     "5": 6,
+     "6": 7,
+     "7": 8,
+     "8": 9,
+     "9": 10,
+     "10": 11,
+     "11": 12,
+     "12": 12,
+     "13": 13,
+     "14": 13,
+     "15": 14,
+     "16": 14,
+     "17": 15,
+     "18": 15,
+     "19": 15,
+     "20": 15
+    },
+    "espacios": {
+     "1": {
+      "1": 2
+     },
+     "2": {
+      "1": 3
+     },
+     "3": {
+      "1": 4,
+      "2": 2
+     },
+     "4": {
+      "1": 4,
+      "2": 3
+     },
+     "5": {
+      "1": 4,
+      "2": 3,
+      "3": 2
+     },
+     "6": {
+      "1": 4,
+      "2": 3,
+      "3": 3
+     },
+     "7": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 1
+     },
+     "8": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "9": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 1
+     },
+     "10": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     },
+     "11": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1
+     },
+     "12": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1
+     },
+     "13": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1
+     },
+     "14": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1
+     },
+     "15": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1
+     },
+     "16": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1
+     },
+     "17": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "18": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "19": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2,
+      "7": 1,
+      "8": 1,
+      "9": 1
+     },
+     "20": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2,
+      "7": 2,
+      "8": 1,
+      "9": 1
+     }
+    },
+    "lista": {
+     "0": [
+      {
+       "n": "Rayo de fuego",
+       "atk": "1d10 fuego"
+      },
+      {
+       "n": "Descarga electrica",
+       "atk": "1d8 relampago"
+      },
+      "Luz",
+      "Prestidigitacion"
+     ],
+     "1": [
+      "Escudo",
+      "Proyectil magico",
+      "Dormir",
+      "Hechizar persona"
+     ],
+     "2": [
+      "Paso brumoso",
+      "Imagen multiple",
+      "Sugestion"
+     ],
+     "3": [
+      "Bola de fuego",
+      "Contraconjuro",
+      "Volar"
+     ],
+     "4": [
+      "Invisibilidad mayor",
+      "Piel de piedra"
+     ],
+     "5": [
+      "Cono de frio",
+      "Muro de fuerza"
+     ],
+     "6": [
+      "Desintegrar"
+     ],
+     "7": [
+      "Teletransporte"
+     ],
+     "8": [
+      "Dominar monstruo"
+     ],
+     "9": [
+      "Deseo"
+     ]
+    }
+   }
+  },
+  "brujo": {
+   "nombre": "Brujo",
+   "estilo": [
+    "lanzador"
+   ],
+   "dg": 8,
+   "salvaciones": [
+    "SAB",
+    "CAR"
+   ],
+   "armaduras": [
+    "ligera"
+   ],
+   "armas": "Armas simples",
+   "herramientas": "",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Arcana",
+     "Engaño",
+     "Historia",
+     "Intimidación",
+     "Investigación",
+     "Naturaleza",
+     "Religión"
+    ]
+   },
+   "prioridad": [
+    "CAR",
+    "CON",
+    "DES",
+    "SAB",
+    "FUE",
+    "INT"
+   ],
+   "ca": {
+    "tipo": "armadura",
+    "base": 11,
+    "max_des": null,
+    "escudo": false,
+    "extra": 0
+   },
+   "ataques": [
+    {
+     "n": "Ballesta ligera",
+     "dado": "1d8",
+     "tipo": "perforante",
+     "prop": "distancia"
+    }
+   ],
+   "equipo": [
+    "Armadura de cuero",
+    "Ballesta ligera",
+    "Foco arcano"
+   ],
+   "nivel_subclase": 1,
+   "rasgos": {
+    "1": [
+     "Patron sobrenatural",
+     "Magia del pacto"
+    ],
+    "2": [
+     "Invocaciones sobrenaturales"
+    ],
+    "3": [
+     "Don del pacto"
+    ],
+    "4": [
+     "Mejora de caracteristica"
+    ],
+    "5": [
+     "Invocacion sobrenatural"
+    ],
+    "6": [
+     "Rasgo de patron"
+    ],
+    "7": [
+     "Invocacion sobrenatural"
+    ],
+    "8": [
+     "Mejora de caracteristica"
+    ],
+    "9": [
+     "Invocacion sobrenatural"
+    ],
+    "10": [
+     "Rasgo de patron"
+    ],
+    "11": [
+     "Arcanum mistico (nivel 6)"
+    ],
+    "12": [
+     "Mejora de caracteristica"
+    ],
+    "13": [
+     "Arcanum mistico (nivel 7)"
+    ],
+    "14": [
+     "Rasgo de patron"
+    ],
+    "15": [
+     "Arcanum mistico (nivel 8)"
+    ],
+    "16": [
+     "Mejora de caracteristica"
+    ],
+    "17": [
+     "Arcanum mistico (nivel 9)"
+    ],
+    "18": [
+     "Invocacion sobrenatural"
+    ],
+    "19": [
+     "Mejora de caracteristica"
+    ],
+    "20": [
+     "Maestro sobrenatural"
+    ]
+   },
+   "subclases": {
+    "El Infernal": {
+     "rasgos": {
+      "1": [
+       "Bendicion del oscuro"
+      ],
+      "6": [
+       "Suerte del oscuro"
+      ],
+      "10": [
+       "Resistencia infernal"
+      ],
+      "14": [
+       "Lanzar a traves del infierno"
+      ]
+     }
+    },
+    "El Archifeérico": {
+     "rasgos": {
+      "1": [
+       "Presencia feerica"
+      ],
+      "6": [
+       "Escapada brumosa"
+      ],
+      "10": [
+       "Defensas seductoras"
+      ],
+      "14": [
+       "Delirio oscuro"
+      ]
+     }
+    },
+    "El Gran Antiguo": {
+     "rasgos": {
+      "1": [
+       "Mente despierta"
+      ],
+      "6": [
+       "Resguardo entrópico"
+      ],
+      "10": [
+       "Escudo de pensamiento"
+      ],
+      "14": [
+       "Crear esclavo"
+      ]
+     }
+    }
+   },
+   "conjuros": {
+    "car": "CAR",
+    "trucos": {
+     "1": 2,
+     "2": 2,
+     "3": 2,
+     "4": 3,
+     "5": 3,
+     "6": 3,
+     "7": 3,
+     "8": 3,
+     "9": 3,
+     "10": 4,
+     "11": 4,
+     "12": 4,
+     "13": 4,
+     "14": 4,
+     "15": 4,
+     "16": 4,
+     "17": 4,
+     "18": 4,
+     "19": 4,
+     "20": 4
+    },
+    "preparados": {
+     "1": 2,
+     "2": 3,
+     "3": 4,
+     "4": 5,
+     "5": 6,
+     "6": 7,
+     "7": 8,
+     "8": 9,
+     "9": 10,
+     "10": 10,
+     "11": 11,
+     "12": 11,
+     "13": 12,
+     "14": 12,
+     "15": 13,
+     "16": 13,
+     "17": 14,
+     "18": 14,
+     "19": 15,
+     "20": 15
+    },
+    "espacios": {
+     "1": {
+      "1": 1
+     },
+     "2": {
+      "1": 2
+     },
+     "3": {
+      "2": 2
+     },
+     "4": {
+      "2": 2
+     },
+     "5": {
+      "3": 2
+     },
+     "6": {
+      "3": 2
+     },
+     "7": {
+      "4": 2
+     },
+     "8": {
+      "4": 2
+     },
+     "9": {
+      "5": 2
+     },
+     "10": {
+      "5": 2
+     },
+     "11": {
+      "5": 3
+     },
+     "12": {
+      "5": 3
+     },
+     "13": {
+      "5": 3
+     },
+     "14": {
+      "5": 3
+     },
+     "15": {
+      "5": 3
+     },
+     "16": {
+      "5": 3
+     },
+     "17": {
+      "5": 4
+     },
+     "18": {
+      "5": 4
+     },
+     "19": {
+      "5": 4
+     },
+     "20": {
+      "5": 4
+     }
+    },
+    "lista": {
+     "0": [
+      {
+       "n": "Descarga sobrenatural",
+       "atk": "1d10 fuerza"
+      },
+      "Ilusion menor",
+      "Prestidigitacion"
+     ],
+     "1": [
+      "Hechizar persona",
+      "Maleficio",
+      "Reprension infernal"
+     ],
+     "2": [
+      "Invisibilidad",
+      "Paso brumoso",
+      "Sugestion"
+     ],
+     "3": [
+      "Contraconjuro",
+      "Volar"
+     ],
+     "4": [
+      "Destierro",
+      "Puerta dimensional"
+     ],
+     "5": [
+      "Escudrinamiento"
+     ],
+     "6": [
+      "Circulo de muerte"
+     ],
+     "7": [
+      "Viaje entre planos"
+     ],
+     "8": [
+      "Dominar monstruo"
+     ],
+     "9": [
+      "Parar el tiempo"
+     ]
+    }
+   }
+  },
+  "paladin": {
+   "nombre": "Paladin",
+   "estilo": [
+    "cuerpo"
+   ],
+   "dg": 10,
+   "salvaciones": [
+    "SAB",
+    "CAR"
+   ],
+   "armaduras": [
+    "ligera",
+    "media",
+    "pesada",
+    "escudo"
+   ],
+   "armas": "Armas simples y marciales",
+   "herramientas": "",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Atletismo",
+     "Perspicacia",
+     "Intimidación",
+     "Medicina",
+     "Persuasión",
+     "Religión"
+    ]
+   },
+   "prioridad": [
+    "FUE",
+    "CAR",
+    "CON",
+    "SAB",
+    "DES",
+    "INT"
+   ],
+   "ca": {
+    "tipo": "armadura",
+    "base": 16,
+    "max_des": 0,
+    "escudo": true,
+    "extra": 0
+   },
+   "ataques": [
+    {
+     "n": "Espada larga",
+     "dado": "1d8",
+     "tipo": "cortante"
+    }
+   ],
+   "equipo": [
+    "Cota de malla",
+    "Escudo",
+    "Espada larga",
+    "Simbolo sagrado"
+   ],
+   "nivel_subclase": 3,
+   "rasgos": {
+    "1": [
+     "Sentido divino",
+     "Imposicion de manos"
+    ],
+    "2": [
+     "Estilo de combate",
+     "Lanzamiento de conjuros",
+     "Castigo divino"
+    ],
+    "3": [
+     "Salud divina",
+     "Juramento sagrado"
+    ],
+    "4": [
+     "Mejora de caracteristica"
+    ],
+    "5": [
+     "Ataque adicional"
+    ],
+    "6": [
+     "Aura de proteccion"
+    ],
+    "7": [
+     "Rasgo de juramento"
+    ],
+    "8": [
+     "Mejora de caracteristica"
+    ],
+    "9": [
+     "Conjuros de nivel 3"
+    ],
+    "10": [
+     "Aura de valor"
+    ],
+    "11": [
+     "Castigo divino mejorado"
+    ],
+    "12": [
+     "Mejora de caracteristica"
+    ],
+    "13": [
+     "Conjuros de nivel 4"
+    ],
+    "14": [
+     "Toque purificador"
+    ],
+    "15": [
+     "Rasgo de juramento"
+    ],
+    "16": [
+     "Mejora de caracteristica"
+    ],
+    "17": [
+     "Conjuros de nivel 5"
+    ],
+    "18": [
+     "Aura de proteccion ampliada"
+    ],
+    "19": [
+     "Mejora de caracteristica"
+    ],
+    "20": [
+     "Rasgo de juramento"
+    ]
+   },
+   "subclases": {
+    "Juramento de Devocion": {
+     "rasgos": {
+      "3": [
+       "Arma sagrada",
+       "Expulsar lo impio"
+      ],
+      "7": [
+       "Aura de devocion"
+      ],
+      "15": [
+       "Pureza de espiritu"
+      ],
+      "20": [
+       "Halo sagrado"
+      ]
+     }
+    },
+    "Juramento de los Ancestros": {
+     "rasgos": {
+      "3": [
+       "Ira de la naturaleza",
+       "Expulsar a los infieles"
+      ],
+      "7": [
+       "Aura de proteccion"
+      ],
+      "15": [
+       "Centinela inmortal"
+      ],
+      "20": [
+       "Campeon anciano"
+      ]
+     }
+    },
+    "Juramento de Venganza": {
+     "rasgos": {
+      "3": [
+       "Abjurar enemigo",
+       "Voto de enemistad"
+      ],
+      "7": [
+       "Vengador implacable"
+      ],
+      "15": [
+       "Alma de venganza"
+      ],
+      "20": [
+       "Angel vengador"
+      ]
+     }
+    }
+   },
+   "conjuros": {
+    "car": "CAR",
+    "trucos": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 0,
+     "10": 0,
+     "11": 0,
+     "12": 0,
+     "13": 0,
+     "14": 0,
+     "15": 0,
+     "16": 0,
+     "17": 0,
+     "18": 0,
+     "19": 0,
+     "20": 0
+    },
+    "preparados": {
+     "1": 0,
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": 5,
+     "6": 6,
+     "7": 7,
+     "8": 8,
+     "9": 9,
+     "10": 10,
+     "11": 11,
+     "12": 12,
+     "13": 13,
+     "14": 14,
+     "15": 15,
+     "16": 16,
+     "17": 17,
+     "18": 18,
+     "19": 19,
+     "20": 20
+    },
+    "espacios": {
+     "1": {
+      "1": 0
+     },
+     "2": {
+      "1": 2
+     },
+     "3": {
+      "1": 3
+     },
+     "4": {
+      "1": 3
+     },
+     "5": {
+      "1": 4,
+      "2": 2
+     },
+     "6": {
+      "1": 4,
+      "2": 2
+     },
+     "7": {
+      "1": 4,
+      "2": 3
+     },
+     "8": {
+      "1": 4,
+      "2": 3
+     },
+     "9": {
+      "1": 4,
+      "2": 3,
+      "3": 2
+     },
+     "10": {
+      "1": 4,
+      "2": 3,
+      "3": 2
+     },
+     "11": {
+      "1": 4,
+      "2": 3,
+      "3": 3
+     },
+     "12": {
+      "1": 4,
+      "2": 3,
+      "3": 3
+     },
+     "13": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 1
+     },
+     "14": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 1
+     },
+     "15": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "16": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "17": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 1
+     },
+     "18": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 1
+     },
+     "19": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     },
+     "20": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     }
+    },
+    "lista": {
+     "0": [],
+     "1": [
+      "Bendicion",
+      "Escudo de la fe",
+      "Heroismo"
+     ],
+     "2": [
+      "Arma magica",
+      "Restauracion menor"
+     ],
+     "3": [
+      "Aura de vitalidad",
+      "Revivir"
+     ],
+     "4": [
+      "Destierro"
+     ],
+     "5": [
+      "Alzar a los muertos"
+     ]
+    }
+   }
+  },
+  "ranger": {
+   "nombre": "Explorador",
+   "estilo": [
+    "distancia",
+    "cuerpo"
+   ],
+   "dg": 10,
+   "salvaciones": [
+    "FUE",
+    "DES"
+   ],
+   "armaduras": [
+    "ligera",
+    "media",
+    "escudo"
+   ],
+   "armas": "Armas simples y marciales",
+   "herramientas": "",
+   "habilidades": {
+    "n": 3,
+    "opciones": [
+     "Trato con Animales",
+     "Atletismo",
+     "Perspicacia",
+     "Investigación",
+     "Naturaleza",
+     "Percepción",
+     "Sigilo",
+     "Supervivencia"
+    ]
+   },
+   "prioridad": [
+    "DES",
+    "SAB",
+    "CON",
+    "FUE",
+    "INT",
+    "CAR"
+   ],
+   "ca": {
+    "tipo": "armadura",
+    "base": 12,
+    "max_des": null,
+    "escudo": true,
+    "extra": 0
+   },
+   "ataques": [
+    {
+     "n": "Arco largo",
+     "dado": "1d8",
+     "tipo": "perforante",
+     "prop": "distancia",
+     "nota": "Alcance 150/600"
+    },
+    {
+     "n": "Espada corta",
+     "dado": "1d6",
+     "tipo": "perforante",
+     "prop": "sutil"
+    }
+   ],
+   "equipo": [
+    "Armadura de escamas",
+    "Arco largo",
+    "20 flechas",
+    "Espada corta"
+   ],
+   "nivel_subclase": 3,
+   "rasgos": {
+    "1": [
+     "Enemigo predilecto",
+     "Explorador natural"
+    ],
+    "2": [
+     "Estilo de combate",
+     "Lanzamiento de conjuros"
+    ],
+    "3": [
+     "Arquetipo de explorador"
+    ],
+    "4": [
+     "Mejora de caracteristica"
+    ],
+    "5": [
+     "Ataque adicional"
+    ],
+    "6": [
+     "Enemigo predilecto adicional",
+     "Explorador natural mejorado"
+    ],
+    "7": [
+     "Rasgo de arquetipo"
+    ],
+    "8": [
+     "Paso de tierra"
+    ],
+    "9": [
+     "Conjuros de nivel 3"
+    ],
+    "10": [
+     "Ocultarse a plena vista"
+    ],
+    "11": [
+     "Rasgo de arquetipo"
+    ],
+    "12": [
+     "Mejora de caracteristica"
+    ],
+    "13": [
+     "Conjuros de nivel 4"
+    ],
+    "14": [
+     "Desvanecerse"
+    ],
+    "15": [
+     "Rasgo de arquetipo"
+    ],
+    "16": [
+     "Mejora de caracteristica"
+    ],
+    "17": [
+     "Conjuros de nivel 5"
+    ],
+    "18": [
+     "Sentidos ferales"
+    ],
+    "19": [
+     "Mejora de caracteristica"
+    ],
+    "20": [
+     "Asesino de enemigos"
+    ]
+   },
+   "subclases": {
+    "Cazador": {
+     "rasgos": {
+      "3": [
+       "Presas del cazador"
+      ],
+      "7": [
+       "Tactica defensiva"
+      ],
+      "11": [
+       "Multiataque"
+      ],
+      "15": [
+       "Defensa superior del cazador"
+      ]
+     }
+    },
+    "Maestro de bestias": {
+     "rasgos": {
+      "3": [
+       "Companero del explorador"
+      ],
+      "7": [
+       "Entrenamiento excepcional"
+      ],
+      "11": [
+       "Furia bestial"
+      ],
+      "15": [
+       "Compartir conjuros"
+      ]
+     }
+    }
+   },
+   "conjuros": {
+    "car": "SAB",
+    "trucos": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 0,
+     "10": 0,
+     "11": 0,
+     "12": 0,
+     "13": 0,
+     "14": 0,
+     "15": 0,
+     "16": 0,
+     "17": 0,
+     "18": 0,
+     "19": 0,
+     "20": 0
+    },
+    "preparados": {
+     "1": 0,
+     "2": 2,
+     "3": 3,
+     "4": 3,
+     "5": 4,
+     "6": 4,
+     "7": 5,
+     "8": 5,
+     "9": 6,
+     "10": 6,
+     "11": 7,
+     "12": 7,
+     "13": 8,
+     "14": 8,
+     "15": 9,
+     "16": 9,
+     "17": 10,
+     "18": 10,
+     "19": 11,
+     "20": 11
+    },
+    "espacios": {
+     "1": {
+      "1": 0
+     },
+     "2": {
+      "1": 2
+     },
+     "3": {
+      "1": 3
+     },
+     "4": {
+      "1": 3
+     },
+     "5": {
+      "1": 4,
+      "2": 2
+     },
+     "6": {
+      "1": 4,
+      "2": 2
+     },
+     "7": {
+      "1": 4,
+      "2": 3
+     },
+     "8": {
+      "1": 4,
+      "2": 3
+     },
+     "9": {
+      "1": 4,
+      "2": 3,
+      "3": 2
+     },
+     "10": {
+      "1": 4,
+      "2": 3,
+      "3": 2
+     },
+     "11": {
+      "1": 4,
+      "2": 3,
+      "3": 3
+     },
+     "12": {
+      "1": 4,
+      "2": 3,
+      "3": 3
+     },
+     "13": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 1
+     },
+     "14": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 1
+     },
+     "15": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "16": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "17": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 1
+     },
+     "18": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 1
+     },
+     "19": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     },
+     "20": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     }
+    },
+    "lista": {
+     "0": [],
+     "1": [
+      "Marca del cazador",
+      "Curar heridas"
+     ],
+     "2": [
+      "Paso sin rastro"
+     ],
+     "3": [
+      "Conjurar animales"
+     ],
+     "4": [
+      "Enredadera"
+     ],
+     "5": [
+      "Carcaj rapido"
+     ]
+    }
+   }
+  },
+  "guerrero": {
+   "nombre": "Guerrero",
+   "estilo": [
+    "cuerpo"
+   ],
+   "dg": 10,
+   "salvaciones": [
+    "FUE",
+    "CON"
+   ],
+   "armaduras": [
+    "ligera",
+    "media",
+    "pesada",
+    "escudo"
+   ],
+   "armas": "Armas simples y marciales",
+   "herramientas": "",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Acrobacias",
+     "Trato con Animales",
+     "Atletismo",
+     "Historia",
+     "Perspicacia",
+     "Intimidacion",
+     "Percepcion",
+     "Supervivencia"
+    ]
+   },
+   "prioridad": [
+    "FUE",
+    "CON",
+    "DES",
+    "SAB",
+    "CAR",
+    "INT"
+   ],
+   "ca": {
+    "tipo": "armadura",
+    "base": 16,
+    "max_des": 0,
+    "escudo": true,
+    "extra": 0
+   },
+   "ataques": [
+    {
+     "n": "Espada larga",
+     "dado": "1d8",
+     "tipo": "cortante"
+    },
+    {
+     "n": "Jabalina",
+     "dado": "1d6",
+     "tipo": "perforante",
+     "prop": "distancia"
+    }
+   ],
+   "equipo": [
+    "Cota de malla",
+    "Escudo",
+    "Espada larga",
+    "5 jabalinas"
+   ],
+   "nivel_subclase": 3,
+   "rasgos": {
+    "1": [
+     "Estilo de combate",
+     "Segundo aliento"
+    ],
+    "2": [
+     "Accion subir"
+    ],
+    "3": [
+     "Arquetipo marcial"
+    ],
+    "4": [
+     "Mejora de caracteristica"
+    ],
+    "5": [
+     "Ataque adicional"
+    ],
+    "6": [
+     "Mejora de caracteristica"
+    ],
+    "7": [
+     "Rasgo de arquetipo"
+    ],
+    "8": [
+     "Mejora de caracteristica"
+    ],
+    "9": [
+     "Indomable"
+    ],
+    "10": [
+     "Rasgo de arquetipo"
+    ],
+    "11": [
+     "Ataque adicional (2)"
+    ],
+    "12": [
+     "Mejora de caracteristica"
+    ],
+    "13": [
+     "Indomable (2 usos)"
+    ],
+    "14": [
+     "Mejora de caracteristica"
+    ],
+    "15": [
+     "Rasgo de arquetipo"
+    ],
+    "16": [
+     "Mejora de caracteristica"
+    ],
+    "17": [
+     "Accion subir y Indomable (2 usos)"
+    ],
+    "18": [
+     "Rasgo de arquetipo"
+    ],
+    "19": [
+     "Mejora de caracteristica"
+    ],
+    "20": [
+     "Ataque adicional (3)"
+    ]
+   },
+   "subclases": {
+    "Campeon": {
+     "rasgos": {
+      "3": [
+       "Critico mejorado",
+       "Atleta notable"
+      ],
+      "7": [
+       "Estilo de combate adicional"
+      ],
+      "10": [
+       "Critico superior"
+      ],
+      "15": [
+       "Superviviente"
+      ]
+     }
+    },
+    "Maestro de batalla": {
+     "rasgos": {
+      "3": [
+       "Superioridad en combate",
+       "Estudiante de guerra"
+      ],
+      "7": [
+       "Conoce a tu enemigo"
+      ],
+      "10": [
+       "Dados de superioridad d10"
+      ],
+      "15": [
+       "Implacable"
+      ],
+      "18": [
+       "Dados de superioridad d12"
+      ]
+     }
+    },
+    "Caballero arcano": {
+     "rasgos": {
+      "3": [
+       "Lanzamiento de conjuros",
+       "Vinculo de arma"
+      ],
+      "7": [
+       "Magia de guerra"
+      ],
+      "10": [
+       "Golpe arcano"
+      ],
+      "15": [
+       "Carga arcana"
+      ],
+      "18": [
+       "Magia de guerra mejorada"
+      ]
+     }
+    }
+   }
+  },
+  "barbaro": {
+   "nombre": "Barbaro",
+   "estilo": [
+    "cuerpo"
+   ],
+   "dg": 12,
+   "salvaciones": [
+    "FUE",
+    "CON"
+   ],
+   "armaduras": [
+    "ligera",
+    "media",
+    "escudo"
+   ],
+   "armas": "Armas simples y marciales",
+   "herramientas": "",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Trato con Animales",
+     "Atletismo",
+     "Intimidacion",
+     "Naturaleza",
+     "Percepcion",
+     "Supervivencia"
+    ]
+   },
+   "prioridad": [
+    "FUE",
+    "CON",
+    "DES",
+    "SAB",
+    "CAR",
+    "INT"
+   ],
+   "ca": {
+    "tipo": "sin_armadura",
+    "extra": "CON"
+   },
+   "ataques": [
+    {
+     "n": "Hacha grande",
+     "dado": "1d12",
+     "tipo": "cortante"
+    },
+    {
+     "n": "Hacha de mano",
+     "dado": "1d6",
+     "tipo": "cortante"
+    }
+   ],
+   "equipo": [
+    "Hacha grande",
+    "2 hachas de mano",
+    "Equipo de explorador"
+   ],
+   "nivel_subclase": 3,
+   "rasgos": {
+    "1": [
+     "Furia",
+     "Defensa sin armadura"
+    ],
+    "2": [
+     "Ataque temerario",
+     "Sentido del peligro"
+    ],
+    "3": [
+     "Camino primigenio"
+    ],
+    "4": [
+     "Mejora de caracteristica"
+    ],
+    "5": [
+     "Ataque adicional",
+     "Movimiento rapido"
+    ],
+    "6": [
+     "Rasgo de camino"
+    ],
+    "7": [
+     "Instinto salvaje"
+    ],
+    "8": [
+     "Mejora de caracteristica"
+    ],
+    "9": [
+     "Critico brutal"
+    ],
+    "10": [
+     "Rasgo de camino"
+    ],
+    "11": [
+     "Furia implacable"
+    ],
+    "12": [
+     "Mejora de caracteristica"
+    ],
+    "13": [
+     "Critico brutal (2 dados)"
+    ],
+    "14": [
+     "Rasgo de camino"
+    ],
+    "15": [
+     "Furia persistente"
+    ],
+    "16": [
+     "Mejora de caracteristica"
+    ],
+    "17": [
+     "Critico brutal (3 dados)"
+    ],
+    "18": [
+     "Fuerza indomable"
+    ],
+    "19": [
+     "Mejora de caracteristica"
+    ],
+    "20": [
+     "Campeon primigenio"
+    ]
+   },
+   "subclases": {
+    "Berserker": {
+     "rasgos": {
+      "3": [
+       "Frenesi"
+      ],
+      "6": [
+       "Furia sin sentido"
+      ],
+      "10": [
+       "Presencia intimidante"
+      ],
+      "14": [
+       "Represalia"
+      ]
+     }
+    },
+    "Guerrero totémico": {
+     "rasgos": {
+      "3": [
+       "Espiritu totemico"
+      ],
+      "6": [
+       "Aspecto de la bestia"
+      ],
+      "10": [
+       "Caminar con espiritus"
+      ],
+      "14": [
+       "Armonia totémica"
+      ]
+     }
+    }
+   }
+  },
+  "monje": {
+   "nombre": "Monje",
+   "estilo": [
+    "cuerpo"
+   ],
+   "dg": 8,
+   "salvaciones": [
+    "FUE",
+    "DES"
+   ],
+   "armaduras": [],
+   "armas": "Armas simples",
+   "herramientas": "",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Acrobacias",
+     "Atletismo",
+     "Historia",
+     "Perspicacia",
+     "Religión",
+     "Sigilo"
+    ]
+   },
+   "prioridad": [
+    "DES",
+    "SAB",
+    "CON",
+    "FUE",
+    "CAR",
+    "INT"
+   ],
+   "ca": {
+    "tipo": "sin_armadura",
+    "extra": "SAB"
+   },
+   "velocidad_extra": {
+    "2": 10
+   },
+   "ataques": [
+    {
+     "n": "Golpe sin armas",
+     "dado": "1d4",
+     "tipo": "contundente",
+     "prop": "sutil"
+    },
+    {
+     "n": "Dardo",
+     "dado": "1d4",
+     "tipo": "perforante",
+     "prop": "distancia"
+    }
+   ],
+   "equipo": [
+    "10 dardos",
+    "Herramientas de artesano o instrumento musical"
+   ],
+   "nivel_subclase": 3,
+   "rasgos": {
+    "1": [
+     "Defensa sin armadura",
+     "Artes marciales"
+    ],
+    "2": [
+     "Ki",
+     "Movimiento sin armadura"
+    ],
+    "3": [
+     "Tradicion monastica",
+     "Desviar proyectiles"
+    ],
+    "4": [
+     "Mejora de caracteristica",
+     "Caida lenta"
+    ],
+    "5": [
+     "Ataque adicional",
+     "Golpe aturdidor"
+    ],
+    "6": [
+     "Golpes potenciados por ki"
+    ],
+    "7": [
+     "Evasion",
+     "Quietud mental"
+    ],
+    "8": [
+     "Mejora de caracteristica"
+    ],
+    "9": [
+     "Movimiento sin armadura mejorado"
+    ],
+    "10": [
+     "Pureza corporal"
+    ],
+    "11": [
+     "Rasgo de tradicion"
+    ],
+    "12": [
+     "Mejora de caracteristica"
+    ],
+    "13": [
+     "Lengua del sol y la luna"
+    ],
+    "14": [
+     "Alma de diamante"
+    ],
+    "15": [
+     "Cuerpo imperecedero"
+    ],
+    "16": [
+     "Mejora de caracteristica"
+    ],
+    "17": [
+     "Rasgo de tradicion"
+    ],
+    "18": [
+     "Cuerpo vacio"
+    ],
+    "19": [
+     "Mejora de caracteristica"
+    ],
+    "20": [
+     "Perfeccion propia"
+    ]
+   },
+   "subclases": {
+    "Camino de la Mano Abierta": {
+     "rasgos": {
+      "3": [
+       "Tecnica de la mano abierta"
+      ],
+      "6": [
+       "Integridad corporal"
+      ],
+      "11": [
+       "Tranquilidad"
+      ],
+      "17": [
+       "Palma temblorosa"
+      ]
+     }
+    },
+    "Camino de la Sombra": {
+     "rasgos": {
+      "3": [
+       "Artes de las sombras"
+      ],
+      "6": [
+       "Paso sombrio"
+      ],
+      "11": [
+       "Manto de sombras"
+      ],
+      "17": [
+       "Oportunista"
+      ]
+     }
+    },
+    "Camino de los Cuatro Elementos": {
+     "rasgos": {
+      "3": [
+       "Discipulo de los elementos"
+      ],
+      "6": [
+       "Rasgo elemental"
+      ],
+      "11": [
+       "Rasgo elemental"
+      ],
+      "17": [
+       "Rasgo elemental"
+      ]
+     }
+    }
+   }
+  },
+  "picaro": {
+   "nombre": "Picaro",
+   "estilo": [
+    "cuerpo",
+    "distancia"
+   ],
+   "dg": 8,
+   "salvaciones": [
+    "DES",
+    "INT"
+   ],
+   "armaduras": [
+    "ligera"
+   ],
+   "armas": "Armas simples y marciales con propiedad Sutil o Ligera",
+   "herramientas": "Herramientas de ladron",
+   "habilidades": {
+    "n": 4,
+    "opciones": [
+     "Acrobacias",
+     "Atletismo",
+     "Engaño",
+     "Perspicacia",
+     "Intimidación",
+     "Investigación",
+     "Percepción",
+     "Interpretación",
+     "Persuasión",
+     "Juego de Manos",
+     "Sigilo"
+    ]
+   },
+   "pericia_n": 2,
+   "prioridad": [
+    "DES",
+    "CON",
+    "SAB",
+    "CAR",
+    "INT",
+    "FUE"
+   ],
+   "ca": {
+    "tipo": "armadura",
+    "base": 11,
+    "max_des": null,
+    "escudo": false,
+    "extra": 0
+   },
+   "ataques": [
+    {
+     "n": "Estoque",
+     "dado": "1d8",
+     "tipo": "perforante",
+     "prop": "sutil"
+    },
+    {
+     "n": "Daga",
+     "dado": "1d4",
+     "tipo": "perforante",
+     "prop": "sutil"
+    },
+    {
+     "n": "Arco corto",
+     "dado": "1d6",
+     "tipo": "perforante",
+     "prop": "distancia"
+    }
+   ],
+   "equipo": [
+    "Armadura de cuero",
+    "Estoque",
+    "2 dagas",
+    "Arco corto y 20 flechas",
+    "Herramientas de ladron"
+   ],
+   "nivel_subclase": 3,
+   "rasgos": {
+    "1": [
+     "Pericia",
+     "Ataque furtivo",
+     "Jerga de ladrones"
+    ],
+    "2": [
+     "Accion astuta"
+    ],
+    "3": [
+     "Arquetipo de picaro"
+    ],
+    "4": [
+     "Mejora de caracteristica"
+    ],
+    "5": [
+     "Esquiva asombrosa"
+    ],
+    "6": [
+     "Pericia adicional"
+    ],
+    "7": [
+     "Evasion"
+    ],
+    "8": [
+     "Mejora de caracteristica"
+    ],
+    "9": [
+     "Rasgo de arquetipo"
+    ],
+    "10": [
+     "Mejora de caracteristica"
+    ],
+    "11": [
+     "Talento fiable"
+    ],
+    "12": [
+     "Mejora de caracteristica"
+    ],
+    "13": [
+     "Rasgo de arquetipo"
+    ],
+    "14": [
+     "Sentido ciego"
+    ],
+    "15": [
+     "Mente resbaladiza"
+    ],
+    "16": [
+     "Mejora de caracteristica"
+    ],
+    "17": [
+     "Rasgo de arquetipo"
+    ],
+    "18": [
+     "Elusivo"
+    ],
+    "19": [
+     "Mejora de caracteristica"
+    ],
+    "20": [
+     "Golpe de suerte"
+    ]
+   },
+   "subclases": {
+    "Ladron": {
+     "rasgos": {
+      "3": [
+       "Manos rapidas",
+       "Trabajo de segundo piso"
+      ],
+      "9": [
+       "Sigilo supremo"
+      ],
+      "13": [
+       "Usar objeto magico"
+      ],
+      "17": [
+       "Reflejos de ladron"
+      ]
+     }
+    },
+    "Asesino": {
+     "rasgos": {
+      "3": [
+       "Competencias adicionales",
+       "Asesinar"
+      ],
+      "9": [
+       "Experto en infiltracion"
+      ],
+      "13": [
+       "Impostor"
+      ],
+      "17": [
+       "Golpe mortal"
+      ]
+     }
+    },
+    "Embaucador arcano": {
+     "rasgos": {
+      "3": [
+       "Lanzamiento de conjuros",
+       "Mano de mago legeremante"
+      ],
+      "9": [
+       "Emboscada magica"
+      ],
+      "13": [
+       "Embaucador versatil"
+      ],
+      "17": [
+       "Ladron de conjuros"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "especies": {
+  "humano": {
+   "nombre": "Humano",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "bonos": {
+    "FUE": 1,
+    "DES": 1,
+    "CON": 1,
+    "INT": 1,
+    "SAB": 1,
+    "CAR": 1
+   },
+   "rasgos": [
+    "Versatilidad humana"
+   ]
+  },
+  "enano_colina": {
+   "nombre": "Enano de las colinas",
+   "velocidad": 25,
+   "tamano": "Mediano",
+   "bonos": {
+    "CON": 2,
+    "SAB": 1
+   },
+   "herramientas": [
+    "Herramientas de artesano"
+   ],
+   "rasgos": [
+    "Vision en la oscuridad",
+    "Resistencia enana",
+    "Entrenamiento enano con armas",
+    "Dureza enana"
+   ]
+  },
+  "enano_montana": {
+   "nombre": "Enano de las montanas",
+   "velocidad": 25,
+   "tamano": "Mediano",
+   "bonos": {
+    "CON": 2,
+    "FUE": 2
+   },
+   "herramientas": [
+    "Herramientas de artesano"
+   ],
+   "rasgos": [
+    "Vision en la oscuridad",
+    "Resistencia enana",
+    "Entrenamiento enano con armas",
+    "Entrenamiento con armadura enana"
+   ]
+  },
+  "elfo_alto": {
+   "nombre": "Elfo alto",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "bonos": {
+    "DES": 2,
+    "INT": 1
+   },
+   "habilidades": [
+    "Percepción"
+   ],
+   "rasgos": [
+    "Vision en la oscuridad",
+    "Sentidos agudos",
+    "Ascendencia feerica",
+    "Trance",
+    "Truco adicional"
+   ]
+  },
+  "elfo_bosque": {
+   "nombre": "Elfo del bosque",
+   "velocidad": 35,
+   "tamano": "Mediano",
+   "bonos": {
+    "DES": 2,
+    "SAB": 1
+   },
+   "habilidades": [
+    "Percepción"
+   ],
+   "rasgos": [
+    "Vision en la oscuridad",
+    "Sentidos agudos",
+    "Ascendencia feerica",
+    "Trance",
+    "Mascara de lo salvaje"
+   ]
+  },
+  "elfo_drow": {
+   "nombre": "Elfo oscuro (drow)",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "bonos": {
+    "DES": 2,
+    "CAR": 1
+   },
+   "habilidades": [
+    "Percepción"
+   ],
+   "rasgos": [
+    "Vision en la oscuridad superior",
+    "Sentidos agudos",
+    "Ascendencia feerica",
+    "Trance",
+    "Sensibilidad a la luz solar"
+   ]
+  },
+  "mediano_piesligeros": {
+   "nombre": "Mediano piesligeros",
+   "velocidad": 25,
+   "tamano": "Pequeño",
+   "bonos": {
+    "DES": 2,
+    "CAR": 1
+   },
+   "rasgos": [
+    "Suerte",
+    "Valiente",
+    "Agilidad de los medianos",
+    "Sigiloso por naturaleza"
+   ]
+  },
+  "mediano_fornido": {
+   "nombre": "Mediano fornido",
+   "velocidad": 25,
+   "tamano": "Pequeño",
+   "bonos": {
+    "DES": 2,
+    "CON": 1
+   },
+   "rasgos": [
+    "Suerte",
+    "Valiente",
+    "Agilidad de los medianos",
+    "Resistencia de los fornidos"
+   ]
+  },
+  "dragonborn": {
+   "nombre": "Dragonido",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "bonos": {
+    "FUE": 2,
+    "CAR": 1
+   },
+   "elecciones": [
+    {
+     "titulo": "Ascendencia draconica",
+     "n": 1,
+     "opciones": [
+      "Azul (relampago)",
+      "Blanco (frio)",
+      "Bronce (relampago)",
+      "Cobre (acido)",
+      "Negro (acido)",
+      "Oro (fuego)",
+      "Plata (frio)",
+      "Rojo (fuego)",
+      "Verde (veneno)"
+     ]
+    }
+   ],
+   "rasgos": [
+    "Ascendencia draconica",
+    "Aliento de dragon",
+    "Resistencia al dano de ascendencia"
+   ]
+  },
+  "gnomo_bosque": {
+   "nombre": "Gnomo del bosque",
+   "velocidad": 25,
+   "tamano": "Pequeno",
+   "bonos": {
+    "INT": 2,
+    "DES": 1
+   },
+   "rasgos": [
+    "Vision en la oscuridad",
+    "Astucia gnoma",
+    "Ilusion menor",
+    "Hablar con bestias pequenas"
+   ]
+  },
+  "gnomo_rocas": {
+   "nombre": "Gnomo de las rocas",
+   "velocidad": 25,
+   "tamano": "Pequeno",
+   "bonos": {
+    "INT": 2,
+    "CON": 1
+   },
+   "herramientas": [
+    "Herramientas de manitas"
+   ],
+   "rasgos": [
+    "Vision en la oscuridad",
+    "Astucia gnoma",
+    "Conocimiento de artificiero",
+    "Manitas"
+   ]
+  },
+  "semielfo": {
+   "nombre": "Semielfo",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "bonos": {
+    "CAR": 2
+   },
+   "habilidades": [
+    "Persuasión",
+    "Percepción"
+   ],
+   "rasgos": [
+    "Vision en la oscuridad",
+    "Ascendencia feerica",
+    "Versatilidad en habilidades"
+   ]
+  },
+  "semiorco": {
+   "nombre": "Semiorco",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "bonos": {
+    "FUE": 2,
+    "CON": 1
+   },
+   "habilidades": [
+    "Intimidación"
+   ],
+   "rasgos": [
+    "Vision en la oscuridad",
+    "Amenazador",
+    "Resistencia incansable",
+    "Ataques salvajes"
+   ]
+  },
+  "tiefling": {
+   "nombre": "Tiefling",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "bonos": {
+    "CAR": 2,
+    "INT": 1
+   },
+   "rasgos": [
+    "Vision en la oscuridad",
+    "Resistencia infernal",
+    "Legado infernal"
+   ]
+  }
+ },
+ "trasfondos": {
+  "acolito": {
+   "nombre": "Acolito",
+   "habilidades": [
+    "Perspicacia",
+    "Religión"
+   ],
+   "herramienta": "",
+   "rasgo": "Refugio de los fieles",
+   "equipo": [
+    "Simbolo sagrado",
+    "Libro de oraciones",
+    "5 varillas de incienso",
+    "Vestiduras",
+    "Ropa comun",
+    "Bolsa con 15 po"
+   ]
+  },
+  "charlatan": {
+   "nombre": "Charlatan",
+   "habilidades": [
+    "Engaño",
+    "Juego de Manos"
+   ],
+   "herramienta": "Kit de disfraz",
+   "rasgo": "Identidad falsa",
+   "equipo": [
+    "Ropa fina",
+    "Kit de disfraz",
+    "Herramientas de estafa",
+    "Bolsa con 15 po"
+   ]
+  },
+  "criminal": {
+   "nombre": "Criminal",
+   "habilidades": [
+    "Engaño",
+    "Sigilo"
+   ],
+   "herramienta": "Herramientas de ladron",
+   "rasgo": "Contacto criminal",
+   "equipo": [
+    "Palanca",
+    "Ropa oscura comun",
+    "Bolsa con 15 po"
+   ]
+  },
+  "artista": {
+   "nombre": "Artista",
+   "habilidades": [
+    "Acrobacias",
+    "Interpretación"
+   ],
+   "herramienta": "Un instrumento musical",
+   "rasgo": "A peticion popular",
+   "equipo": [
+    "Instrumento musical",
+    "Favor de un admirador",
+    "Vestuario",
+    "Bolsa con 15 po"
+   ]
+  },
+  "heroe_popular": {
+   "nombre": "Heroe del pueblo",
+   "habilidades": [
+    "Trato con Animales",
+    "Supervivencia"
+   ],
+   "herramienta": "Herramientas de artesano",
+   "rasgo": "Hospitalidad rustica",
+   "equipo": [
+    "Herramientas de artesano",
+    "Pala",
+    "Olla de hierro",
+    "Ropa comun",
+    "Bolsa con 10 po"
+   ]
+  },
+  "artesano_gremio": {
+   "nombre": "Artesano gremial",
+   "habilidades": [
+    "Perspicacia",
+    "Persuasión"
+   ],
+   "herramienta": "Herramientas de artesano",
+   "rasgo": "Membresia gremial",
+   "equipo": [
+    "Herramientas de artesano",
+    "Carta de presentacion",
+    "Ropa de viajero",
+    "Bolsa con 15 po"
+   ]
+  },
+  "ermitanio": {
+   "nombre": "Ermitano",
+   "habilidades": [
+    "Medicina",
+    "Religión"
+   ],
+   "herramienta": "Kit de herborista",
+   "rasgo": "Descubrimiento",
+   "equipo": [
+    "Estuche de pergaminos",
+    "Manta de invierno",
+    "Ropa comun",
+    "Kit de herborista",
+    "Bolsa con 5 po"
+   ]
+  },
+  "noble": {
+   "nombre": "Noble",
+   "habilidades": [
+    "Historia",
+    "Persuasión"
+   ],
+   "herramienta": "Un juego",
+   "rasgo": "Posicion privilegiada",
+   "equipo": [
+    "Ropa fina",
+    "Anillo de sello",
+    "Pergamino de linaje",
+    "Bolsa con 25 po"
+   ]
+  },
+  "forastero": {
+   "nombre": "Forastero",
+   "habilidades": [
+    "Atletismo",
+    "Supervivencia"
+   ],
+   "herramienta": "Un instrumento musical",
+   "rasgo": "Vagabundo",
+   "equipo": [
+    "Baston",
+    "Trampa de caza",
+    "Trofeo de caza",
+    "Ropa de viajero",
+    "Bolsa con 10 po"
+   ]
+  },
+  "sabio": {
+   "nombre": "Sabio",
+   "habilidades": [
+    "Arcana",
+    "Historia"
+   ],
+   "herramienta": "",
+   "rasgo": "Investigador",
+   "equipo": [
+    "Tintero",
+    "Pluma",
+    "Cuchillo pequeño",
+    "Carta sin responder",
+    "Ropa comun",
+    "Bolsa con 10 po"
+   ]
+  },
+  "marinero": {
+   "nombre": "Marinero",
+   "habilidades": [
+    "Atletismo",
+    "Percepción"
+   ],
+   "herramienta": "Herramientas de navegante",
+   "rasgo": "Pasaje en barco",
+   "equipo": [
+    "Clavija de amarre",
+    "Cuerda de seda",
+    "Amuleto de la suerte",
+    "Ropa comun",
+    "Bolsa con 10 po"
+   ]
+  },
+  "soldado": {
+   "nombre": "Soldado",
+   "habilidades": [
+    "Atletismo",
+    "Intimidación"
+   ],
+   "herramienta": "Un juego",
+   "rasgo": "Rango militar",
+   "equipo": [
+    "Insignia de rango",
+    "Trofeo de enemigo",
+    "Juego de huesos",
+    "Ropa comun",
+    "Bolsa con 10 po"
+   ]
+  },
+  "granuja": {
+   "nombre": "Granuja",
+   "habilidades": [
+    "Juego de Manos",
+    "Sigilo"
+   ],
+   "herramienta": "Herramientas de ladron",
+   "rasgo": "Secretos de la ciudad",
+   "equipo": [
+    "Cuchillo pequeño",
+    "Mapa de la ciudad",
+    "Raton domestico",
+    "Recuerdo de padres",
+    "Ropa comun",
+    "Bolsa con 10 po"
+   ]
+  }
+ }
+}

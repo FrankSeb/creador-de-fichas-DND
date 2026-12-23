@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from generar import resolver_niveles
 from fichas import motor
 from fichas.pdf import mod
 
@@ -57,6 +58,55 @@ def test_rechaza_nivel_21():
     except SystemExit:
         return
     raise AssertionError('debería rechazar el nivel 21')
+
+def test_niveles_comunes_y_por_personaje():
+    assert resolver_niveles({'nivel': 7}, 3) == [7, 7, 7]
+    assert resolver_niveles({'niveles': [1, 5, 20]}, 3) == [1, 5, 20]
+    assert resolver_niveles({'niveles': '1,5,20'}, 3) == [1, 5, 20]
+
+
+def test_rechaza_lista_de_niveles_invalida():
+    for filtros, cantidad in (({'niveles': [1, 2]}, 3), ({'niveles': [0]}, 1),
+                              ({'niveles': [21]}, 1), ({'niveles': [2.5]}, 1)):
+        try:
+            resolver_niveles(filtros, cantidad)
+        except SystemExit:
+            continue
+        raise AssertionError(f'debería rechazar {filtros}')
+
+
+def test_niveles_por_personaje_en_ambas_ediciones():
+    for edicion in ('2014', '2024'):
+        datos = motor.cargar(edicion)
+        for i, clave in enumerate(datos['clases']):
+            nivel = (i % 20) + 1
+            c = motor.generar(datos, {'nivel': nivel, 'clases': [clave]}, random.Random(i))
+            assert c['nivel'] == nivel
+
+
+def test_seleccion_manual_de_clase_especie_y_especialidad():
+    for edicion in ('2014', '2024'):
+        datos = motor.cargar(edicion)
+        clave_clase = next(k for k, v in datos['clases'].items() if v.get('subclases'))
+        clase = datos['clases'][clave_clase]
+        especialidad = sorted(clase['subclases'])[0]
+        especie = next(iter(datos['especies']))
+        nivel = clase.get('nivel_subclase', 3)
+        c = motor.generar(datos, {
+            'nivel': nivel, 'clase': clave_clase, 'especie': especie, 'subclase': especialidad,
+        }, random.Random(7))
+        assert c['_clase'] == clave_clase
+        assert c['species'] == datos['especies'][especie]['nombre']
+        assert c['sub'] == especialidad
+
+
+def test_rechaza_especialidad_incompatible():
+    datos = motor.cargar('2024')
+    try:
+        motor.generar(datos, {'nivel': 20, 'clase': 'mago', 'subclase': 'no existe'}, random.Random(1))
+    except SystemExit:
+        return
+    raise AssertionError('debería rechazar una especialidad ajena a la clase')
 
 
 if __name__ == '__main__':

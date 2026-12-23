@@ -2,6 +2,7 @@
 edicion: '2024'
 nivel: 20                 # 1 a 20
 cantidad: 8
+# niveles: [1, 3, 5, 7, 9, 11, 13, 20]  # alternativa: un nivel por personaje, debe coincidir con cantidad
 estilo: cualquiera        # cualquiera | cuerpo | distancia | lanzador
 metodo: arreglo_estandar  # arreglo_estandar | tirada_4d6
 # semilla: 42             # misma semilla + mismos filtros = mismas fichas

@@ -3,7 +3,7 @@ import { ABS, MAX_NIVEL, crearRng, generar, mod, sg } from './motor.js';
 import { crearPDF, unirAplanados } from './pdf.js';
 
 const $ = (s) => document.querySelector(s);
-const estado = { datos: null, plantilla: null, nombrePlantilla: '', fichas: [], filtros: null, ocupado: false };
+const estado = { datos: null, plantilla: null, nombrePlantilla: '', fichas: [], filtros: null, personajes: [], ocupado: false };
 
 // ---------- almacenamiento local de la plantilla (IndexedDB) ----------
 const BD = 'fichas-dnd';
@@ -122,14 +122,126 @@ function contar(cont, contId) {
 function seleccion(id) {
   const cajas = [...document.querySelectorAll(`${id} input`)];
   const marcadas = cajas.filter((c) => c.checked).map((c) => c.value);
-  if (marcadas.length === 0) throw new Error('Marca al menos una opción en cada lista.');
+  if (marcadas.length === 0) throw new Error('Deja al menos un trasfondo disponible.');
   return marcadas.length === cajas.length ? [] : marcadas;   // [] = sin filtro
 }
 function leerFiltros() {
   return {
     nivel: Number($('#nivel').value), estilo: $('#estilo').value, metodo: $('#metodo').value,
-    clases: seleccion('#lista-clases'), especies: seleccion('#lista-especies'), trasfondos: seleccion('#lista-trasfondos'),
+    trasfondos: seleccion('#lista-trasfondos'),
   };
+}
+
+function crearCampoPersonaje(titulo, campo, opciones, anterior = '') {
+  const label = document.createElement('label');
+  label.append(document.createTextNode(titulo));
+  const select = document.createElement('select');
+  select.dataset.campo = campo;
+  for (const [valor, texto] of opciones) select.add(new Option(texto, valor));
+  select.value = opciones.some(([valor]) => valor === anterior) ? anterior : '';
+  label.append(select);
+  return select;
+}
+
+function nivelPersonaje(indice) {
+  return Number($('#modo-nivel').value === 'individual'
+    ? $('#niveles-individuales').querySelectorAll('select')[indice]?.value || $('#nivel').value
+    : $('#nivel').value);
+}
+
+function pintarNivelesIndividuales() {
+  const cont = $('#niveles-individuales');
+  const cantidad = Math.max(1, Math.min(20, Number($('#cantidad').value) || 1));
+  const anteriores = [...cont.querySelectorAll('select')].map((s) => s.value);
+  cont.innerHTML = '';
+  for (let i = 0; i < cantidad; i++) {
+    const label = document.createElement('label');
+    label.textContent = `Personaje ${String(i + 1).padStart(2, '0')} · nivel`;
+    const select = document.createElement('select');
+    for (let nivel = 1; nivel <= MAX_NIVEL; nivel++) {
+      select.add(new Option(`Nivel ${nivel}`, nivel));
+    }
+    select.value = anteriores[i] || $('#nivel').value;
+    select.addEventListener('change', pintarConfiguracionGrupo);
+    label.append(select);
+    cont.append(label);
+  }
+}
+
+function actualizarEspecialidades(select, clase, nivel, anterior = '') {
+  const datosClase = estado.datos.clases[clase];
+  const especialidades = Object.keys(datosClase?.subclases || {});
+  select.replaceChildren();
+  if (!datosClase) {
+    select.add(new Option('Elige primero una clase', ''));
+    select.disabled = true;
+  } else if (especialidades.length === 0) {
+    select.add(new Option('Sin especialidades disponibles', ''));
+    select.disabled = true;
+  } else {
+    const desde = Number(datosClase.nivel_subclase || 3);
+    if (nivel < desde) {
+      select.add(new Option(`Disponible desde nivel ${desde}`, ''));
+      select.disabled = true;
+    } else {
+      select.disabled = false;
+      select.add(new Option('Aleatoria', ''));
+      for (const nombre of especialidades) select.add(new Option(nombre, nombre));
+      select.value = especialidades.includes(anterior) ? anterior : '';
+    }
+  }
+}
+
+function pintarConfiguracionGrupo() {
+  const cont = $('#lista-personajes');
+  if (!estado.datos) return;
+  const cantidad = Math.max(1, Math.min(20, Number($('#cantidad').value) || 1));
+  const anteriores = [...cont.children].map((tarjeta) => Object.fromEntries(
+    [...tarjeta.querySelectorAll('select')].map((s) => [s.dataset.campo, s.value]),
+  ));
+  cont.innerHTML = '';
+  for (let i = 0; i < cantidad; i++) {
+    const anterior = anteriores[i] || {};
+    const nivel = nivelPersonaje(i);
+    const tarjeta = document.createElement('article');
+    tarjeta.className = 'config-personaje';
+    const titulo = document.createElement('h4');
+    titulo.textContent = `Personaje ${String(i + 1).padStart(2, '0')}`;
+    const campos = document.createElement('div');
+    campos.className = 'campos-personaje';
+
+    const clases = Object.entries(estado.datos.clases)
+      .filter(([, clase]) => $('#estilo').value === 'cualquiera' || (clase.estilo || []).includes($('#estilo').value))
+      .map(([clave, clase]) => [clave, clase.nombre]);
+    const especies = Object.entries(estado.datos.especies).map(([clave, especie]) => [clave, especie.nombre]);
+    const campoClase = crearCampoPersonaje('Clase', 'clase', [['', 'Aleatoria'], ...clases], anterior.clase || '');
+    const campoEspecie = crearCampoPersonaje('Raza / especie', 'especie', [['', 'Aleatoria'], ...especies], anterior.especie || '');
+    const campoEspecialidad = crearCampoPersonaje('Especialidad / subclase', 'subclase', [], anterior.subclase || '');
+    campos.append(campoClase.parentElement, campoEspecie.parentElement, campoEspecialidad.parentElement);
+    actualizarEspecialidades(campoEspecialidad, campoClase.value, nivel, anterior.subclase || '');
+    campoClase.addEventListener('change', () => actualizarEspecialidades(campoEspecialidad, campoClase.value, nivelPersonaje(i)));
+    tarjeta.append(titulo, campos);
+    cont.append(tarjeta);
+  }
+}
+
+function actualizarModoNivel() {
+  const individual = $('#modo-nivel').value === 'individual';
+  $('#nivel-comun').hidden = individual;
+  $('#editor-niveles').hidden = !individual;
+  pintarNivelesIndividuales();
+  pintarConfiguracionGrupo();
+}
+
+function leerPersonajes() {
+  return [...$('#lista-personajes').children].map((tarjeta, indice) => {
+    const cfg = { nivel: nivelPersonaje(indice) };
+    for (const campo of ['clase', 'especie', 'subclase']) {
+      const valor = tarjeta.querySelector(`[data-campo="${campo}"]`).value;
+      if (valor) cfg[campo] = valor;
+    }
+    return cfg;
+  });
 }
 
 // ---------- tarjetas ----------
@@ -156,8 +268,11 @@ function pintarTarjetas() {
     const mk = (txt, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.addEventListener('click', fn); acc.append(b); };
     mk('Descargar PDF', () => accion(async () => descargar(await blobFicha(c), `${String(i + 1).padStart(2, '0')}_${slug(c.name)}.pdf`)));
     mk('Abrir', () => accion(async () => { window.open(URL.createObjectURL(await blobFicha(c)), '_blank'); }));
-    mk('Cambiar', () => { estado.fichas[i] = generar(estado.datos, estado.filtros, crearRng('')); pintarTarjetas(); });
-    mk('Quitar', () => { estado.fichas.splice(i, 1); pintarTarjetas(); });
+    mk('Volver a sortear', () => {
+      estado.fichas[i] = generar(estado.datos, { ...estado.filtros, ...estado.personajes[i] }, crearRng(''));
+      pintarTarjetas();
+    });
+    mk('Quitar', () => { estado.fichas.splice(i, 1); estado.personajes.splice(i, 1); pintarTarjetas(); });
     t.append(nombre, linea, car, vit, acc);
     cont.append(t);
   });
@@ -187,8 +302,6 @@ async function iniciar() {
     aviso('No se pudieron cargar los datos de reglas. Abre la página desde GitHub Pages o con un servidor local (no con doble clic).');
   }
   if (estado.datos) {
-    construirLista('#lista-clases', estado.datos.clases, '#cont-clases');
-    construirLista('#lista-especies', estado.datos.especies, '#cont-especies');
     construirLista('#lista-trasfondos', estado.datos.trasfondos, '#cont-trasfondos');
   }
   const guardada = await leerPlantilla();
@@ -211,13 +324,28 @@ async function iniciar() {
   $('#quitar-plantilla').addEventListener('click', async () => {
     await borrarPlantilla(); estado.plantilla = null; estado.nombrePlantilla = ''; $('#archivo').value = ''; mostrarPlantilla();
   });
+  $('#modo-nivel').addEventListener('change', actualizarModoNivel);
+  $('#cantidad').addEventListener('input', () => {
+    pintarNivelesIndividuales();
+    pintarConfiguracionGrupo();
+  });
+  $('#estilo').addEventListener('change', pintarConfiguracionGrupo);
+  $('#nivel').addEventListener('change', () => {
+    if ($('#modo-nivel').value === 'mismo') {
+      $('#niveles-individuales').querySelectorAll('select').forEach((select) => { select.value = $('#nivel').value; });
+    }
+    pintarConfiguracionGrupo();
+  });
+  pintarNivelesIndividuales();
+  pintarConfiguracionGrupo();
+  actualizarModoNivel();
   $('#generar').addEventListener('click', () => {
     aviso('');
     try {
       estado.filtros = leerFiltros();
-      const cantidad = Math.max(1, Math.min(20, Number($('#cantidad').value) || 1));
       const rng = crearRng($('#semilla').value.trim());
-      estado.fichas = Array.from({ length: cantidad }, () => generar(estado.datos, estado.filtros, rng));
+      estado.personajes = leerPersonajes();
+      estado.fichas = estado.personajes.map((cfg) => generar(estado.datos, { ...estado.filtros, ...cfg }, rng));
       pintarTarjetas();
       $('#paso-resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (e) { aviso(e.message); }
