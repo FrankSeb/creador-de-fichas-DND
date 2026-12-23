@@ -1,0 +1,10 @@
+# Copia este archivo y ajústalo. Todo es opcional.
+edicion: '2024'
+nivel: 3                  # 1 a 3 (hay datos hasta nivel 3)
+cantidad: 8
+estilo: cualquiera        # cualquiera | cuerpo | distancia | lanzador
+metodo: arreglo_estandar  # arreglo_estandar | tirada_4d6
+# semilla: 42             # misma semilla + mismos filtros = mismas fichas
+# clases: [guerrero, mago]            # claves de datos/2024/clases.yaml
+# especies: [enano, elfo]
+# trasfondos: [soldado, sabio]

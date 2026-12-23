@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creador de fichas D&D</title>
+<meta name="description" content="Genera fichas de personaje de D&D 5.5 (2024) en la ficha oficial editable, directamente en tu navegador.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="cabecera">
+  <h1>Creador de fichas D&amp;D</h1>
+  <p>Genera personajes en la ficha oficial editable. Todo ocurre en tu navegador: no se sube nada a ningún servidor.</p>
+</header>
+
+<main>
+  <section class="panel" id="paso-plantilla">
+    <h2><span class="num">1</span> Ficha en blanco</h2>
+    <p class="ayuda">Carga el PDF <strong>DND2024_FICHA_EDITABLE.pdf</strong>. Se guarda solo en este navegador para que no tengas que subirlo cada vez.</p>
+    <div class="fila">
+      <input type="file" id="archivo" accept="application/pdf,.pdf">
+      <button type="button" id="quitar-plantilla" class="secundario" hidden>Quitar plantilla guardada</button>
+    </div>
+    <p id="estado-plantilla" class="estado" role="status">Aún no hay plantilla cargada.</p>
+  </section>
+
+  <section class="panel" id="paso-filtros">
+    <h2><span class="num">2</span> Filtros</h2>
+    <div class="rejilla">
+      <label>Edición de reglas
+        <select id="edicion"><option value="2024" selected>2024 (5.5)</option><option value="2014" disabled>2014 (5e) — próximamente</option></select>
+      </label>
+      <label>Nivel
+        <select id="nivel"></select>
+      </label>
+      <label>Cantidad
+        <input type="number" id="cantidad" min="1" max="20" value="4">
+      </label>
+      <label>Estilo
+        <select id="estilo">
+          <option value="cualquiera">Cualquiera</option>
+          <option value="cuerpo">Cuerpo a cuerpo</option>
+          <option value="distancia">A distancia</option>
+          <option value="lanzador">Lanzador de conjuros</option>
+        </select>
+      </label>
+      <label>Características
+        <select id="metodo">
+          <option value="arreglo_estandar">Arreglo estándar (15, 14, 13, 12, 10, 8)</option>
+          <option value="tirada_4d6">Tirada 4d6 (descarta el menor)</option>
+        </select>
+      </label>
+      <label>Semilla (opcional)
+        <input type="text" id="semilla" placeholder="misma semilla = mismas fichas" autocomplete="off">
+      </label>
+    </div>
+
+    <details>
+      <summary>Clases permitidas <span class="contador" id="cont-clases"></span></summary>
+      <div class="opciones" id="lista-clases"></div>
+    </details>
+    <details>
+      <summary>Especies permitidas <span class="contador" id="cont-especies"></span></summary>
+      <div class="opciones" id="lista-especies"></div>
+    </details>
+    <details>
+      <summary>Trasfondos permitidos <span class="contador" id="cont-trasfondos"></span></summary>
+      <div class="opciones" id="lista-trasfondos"></div>
+    </details>
+
+    <div class="fila">
+      <button type="button" id="generar" class="principal">Generar personajes</button>
+      <span id="aviso" class="aviso" role="alert"></span>
+    </div>
+  </section>
+
+  <section class="panel" id="paso-resultado" hidden>
+    <h2><span class="num">3</span> Personajes</h2>
+    <div class="fila acciones-globales">
+      <button type="button" id="descargar-zip">Descargar todos (ZIP, editables)</button>
+      <button type="button" id="descargar-unico">Todos en un PDF (para imprimir)</button>
+    </div>
+    <div id="tarjetas" class="tarjetas"></div>
+  </section>
+
+  <section class="panel notas">
+    <h2>Notas</h2>
+    <ul>
+      <li>Hay datos de reglas para niveles 1 a 3 y 6 clases de 2024 (Guerrero, Bárbaro, Pícaro, Monje, Mago, Hechicero). Se amplían editando los archivos YAML del repositorio.</li>
+      <li>Las fichas son un punto de partida: nombres, personalidad y equipo son aleatorios y los rasgos son resúmenes. Revisa siempre contra tus libros y habla con tu DM.</li>
+      <li>El PDF «todos en uno» sale aplanado (no editable) para imprimir. El ZIP trae un PDF editable por personaje.</li>
+      <li>La ficha en blanco es de u/Beaoudix y solo permite fotocopia personal, por eso no está en este repositorio.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="pie">
+  <a href="https://github.com/FrankSeb/creador-de-fichas-DND">Código en GitHub</a>
+</footer>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

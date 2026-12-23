@@ -1,0 +1,938 @@
+{
+ "clases": {
+  "guerrero": {
+   "nombre": "Guerrero",
+   "estilo": [
+    "cuerpo"
+   ],
+   "dg": 10,
+   "salvaciones": [
+    "FUE",
+    "CON"
+   ],
+   "armaduras": [
+    "ligera",
+    "media",
+    "pesada",
+    "escudo"
+   ],
+   "armas": "Armas simples y marciales",
+   "herramientas": "",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Acrobacias",
+     "Trato con Animales",
+     "Atletismo",
+     "Historia",
+     "Perspicacia",
+     "Intimidación",
+     "Percepción",
+     "Supervivencia"
+    ]
+   },
+   "prioridad": [
+    "FUE",
+    "CON",
+    "DES",
+    "SAB",
+    "CAR",
+    "INT"
+   ],
+   "ca": {
+    "tipo": "armadura",
+    "base": 16,
+    "max_des": 0,
+    "escudo": true,
+    "extra": 1
+   },
+   "ataques": [
+    {
+     "n": "Espada larga",
+     "dado": "1d8",
+     "tipo": "cortante",
+     "nota": "Versátil 1d10"
+    },
+    {
+     "n": "Jabalina",
+     "dado": "1d6",
+     "tipo": "perforante",
+     "nota": "Arrojadiza (30/120)"
+    }
+   ],
+   "equipo": [
+    "Cota de malla",
+    "Escudo",
+    "Espada larga",
+    "5 jabalinas",
+    "Equipo de explorador"
+   ],
+   "rasgos": {
+    "1": [
+     "Estilo de combate: Defensa (+1 CA)",
+     "Segundo aliento",
+     "Maestría con armas: Espada larga, Jabalina y otra arma"
+    ],
+    "2": [
+     "Acción súbita (1 uso por descanso corto o largo)",
+     "Mente táctica"
+    ],
+    "3": [
+     "Ataque adicional no disponible hasta nivel 5"
+    ]
+   },
+   "subclases": {
+    "Campeón": {
+     "rasgos": [
+      "Campeón: Crítico mejorado (crítico con 19-20)",
+      "Campeón: Atleta extraordinario (ventaja en iniciativa y Atletismo)"
+     ]
+    },
+    "Maestro de batalla": {
+     "rasgos": [
+      "Maestro de batalla: dados de superioridad d8 (4); CD de maniobras {cd_fue}"
+     ],
+     "elecciones": [
+      {
+       "titulo": "Maniobras",
+       "n": 3,
+       "opciones": [
+        "Ataque de derribo",
+        "Ataque de precisión",
+        "Riposta",
+        "Ataque de amenaza",
+        "Parada",
+        "Ataque de maniobra"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "barbaro": {
+   "nombre": "Bárbaro",
+   "estilo": [
+    "cuerpo"
+   ],
+   "dg": 12,
+   "salvaciones": [
+    "FUE",
+    "CON"
+   ],
+   "armaduras": [
+    "ligera",
+    "media",
+    "escudo"
+   ],
+   "armas": "Armas simples y marciales",
+   "herramientas": "",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Trato con Animales",
+     "Atletismo",
+     "Intimidación",
+     "Naturaleza",
+     "Percepción",
+     "Supervivencia"
+    ]
+   },
+   "prioridad": [
+    "FUE",
+    "CON",
+    "DES",
+    "SAB",
+    "CAR",
+    "INT"
+   ],
+   "ca": {
+    "tipo": "sin_armadura",
+    "extra": "CON"
+   },
+   "ataques": [
+    {
+     "n": "Hacha grande",
+     "dado": "1d12",
+     "tipo": "cortante",
+     "nota": "Furia: +2 al daño"
+    },
+    {
+     "n": "Hacha de mano",
+     "dado": "1d6",
+     "tipo": "cortante",
+     "nota": "Arrojadiza (20/60)"
+    }
+   ],
+   "equipo": [
+    "Hacha grande",
+    "2 hachas de mano",
+    "Equipo de explorador"
+   ],
+   "rasgos": {
+    "1": [
+     "Furia (2 usos; +2 al daño de Fuerza; resistencia a contundente, cortante y perforante)",
+     "Defensa sin armadura (CA 10 + DES + CON)",
+     "Maestría con armas: Hacha grande y Hacha de mano"
+    ],
+    "2": [
+     "Ataque temerario",
+     "Sentido del peligro"
+    ],
+    "3": [
+     "Furia: 3 usos",
+     "Conocimiento primigenio"
+    ]
+   },
+   "subclases": {
+    "Camino del Berserker": {
+     "rasgos": [
+      "Berserker: Frenesí (con Ataque temerario, el primer impacto causa 2d6 extra)"
+     ]
+    },
+    "Camino del Corazón Salvaje": {
+     "rasgos": [
+      "Corazón Salvaje: Hablar con animales y Rabia de lo salvaje (elige un animal al entrar en furia)"
+     ]
+    }
+   }
+  },
+  "picaro": {
+   "nombre": "Pícaro",
+   "estilo": [
+    "cuerpo",
+    "distancia"
+   ],
+   "dg": 8,
+   "salvaciones": [
+    "DES",
+    "INT"
+   ],
+   "armaduras": [
+    "ligera"
+   ],
+   "armas": "Armas simples y marciales con la propiedad Sutil o Ligera",
+   "herramientas": "Herramientas de ladrón",
+   "habilidades": {
+    "n": 4,
+    "opciones": [
+     "Acrobacias",
+     "Atletismo",
+     "Engaño",
+     "Perspicacia",
+     "Intimidación",
+     "Investigación",
+     "Percepción",
+     "Interpretación",
+     "Persuasión",
+     "Juego de Manos",
+     "Sigilo"
+    ]
+   },
+   "pericia_n": 2,
+   "prioridad": [
+    "DES",
+    "CON",
+    "SAB",
+    "CAR",
+    "INT",
+    "FUE"
+   ],
+   "ca": {
+    "tipo": "armadura",
+    "base": 11,
+    "max_des": null,
+    "escudo": false,
+    "extra": 0
+   },
+   "ataques": [
+    {
+     "n": "Estoque",
+     "dado": "1d8",
+     "tipo": "perforante",
+     "prop": "sutil",
+     "nota": "Sutil; furtivo"
+    },
+    {
+     "n": "Daga",
+     "dado": "1d4",
+     "tipo": "perforante",
+     "prop": "sutil",
+     "nota": "Sutil",
+     "arrojadiza": null
+    },
+    {
+     "n": "Arco corto",
+     "dado": "1d6",
+     "tipo": "perforante",
+     "prop": "distancia",
+     "nota": "Alcance 80/320"
+    }
+   ],
+   "equipo": [
+    "Armadura de cuero",
+    "Estoque",
+    "2 dagas",
+    "Arco corto y 20 flechas",
+    "Herramientas de ladrón"
+   ],
+   "rasgos": {
+    "1": [
+     "Pericia en dos habilidades",
+     "Ataque furtivo (1d6)",
+     "Jerga de ladrones",
+     "Maestría con armas: Estoque y Daga"
+    ],
+    "2": [
+     "Acción astuta (Correr, Retirarse o Esconderse como acción adicional)"
+    ],
+    "3": [
+     "Ataque furtivo aumenta a 2d6",
+     "Puntería firme"
+    ]
+   },
+   "subclases": {
+    "Ladrón": {
+     "rasgos": [
+      "Ladrón: Manos rápidas y Trabajo de segundo piso"
+     ]
+    },
+    "Asesino": {
+     "rasgos": [
+      "Asesino: Asesinar (ventaja en iniciativa y críticos contra criaturas que aún no actuaron)",
+      "Herramientas del asesino (disfraz y veneno)"
+     ]
+    }
+   }
+  },
+  "monje": {
+   "nombre": "Monje",
+   "estilo": [
+    "cuerpo"
+   ],
+   "dg": 8,
+   "salvaciones": [
+    "FUE",
+    "DES"
+   ],
+   "armaduras": [],
+   "armas": "Armas simples y marciales con la propiedad Ligera",
+   "herramientas": "",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Acrobacias",
+     "Atletismo",
+     "Historia",
+     "Perspicacia",
+     "Religión",
+     "Sigilo"
+    ]
+   },
+   "prioridad": [
+    "DES",
+    "SAB",
+    "CON",
+    "FUE",
+    "CAR",
+    "INT"
+   ],
+   "ca": {
+    "tipo": "sin_armadura",
+    "extra": "SAB"
+   },
+   "velocidad_extra": {
+    "2": 10
+   },
+   "ataques": [
+    {
+     "n": "Golpe sin armas",
+     "dado": "1d6",
+     "tipo": "contundente",
+     "prop": "sutil",
+     "nota": "Artes marciales"
+    },
+    {
+     "n": "Dardo",
+     "dado": "1d4",
+     "tipo": "perforante",
+     "prop": "sutil",
+     "nota": "Arrojadizo (20/60)"
+    }
+   ],
+   "equipo": [
+    "10 dardos",
+    "Ropa de viaje",
+    "Símbolo sagrado"
+   ],
+   "rasgos": {
+    "1": [
+     "Artes marciales (d6)",
+     "Defensa sin armadura (CA 10 + DES + SAB)"
+    ],
+    "2": [
+     "Puntos de enfoque: 2 (CD {cd_sab})",
+     "Ráfaga de golpes, Defensa paciente y Paso del viento",
+     "Movimiento sin armadura (+10 pies)"
+    ],
+    "3": [
+     "Puntos de enfoque: 3",
+     "Desviar ataques"
+    ]
+   },
+   "subclases": {
+    "Guerrero de la Mano Abierta": {
+     "rasgos": [
+      "Mano Abierta: Técnica de la Mano Abierta"
+     ]
+    },
+    "Guerrero de la Misericordia": {
+     "rasgos": [
+      "Misericordia: implementos de misericordia, Mano sanadora y Mano dañina"
+     ]
+    }
+   }
+  },
+  "mago": {
+   "nombre": "Mago",
+   "estilo": [
+    "lanzador"
+   ],
+   "dg": 6,
+   "salvaciones": [
+    "INT",
+    "SAB"
+   ],
+   "armaduras": [],
+   "armas": "Armas simples",
+   "herramientas": "",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Arcana",
+     "Historia",
+     "Perspicacia",
+     "Investigación",
+     "Medicina",
+     "Naturaleza",
+     "Religión"
+    ]
+   },
+   "prioridad": [
+    "INT",
+    "CON",
+    "DES",
+    "SAB",
+    "CAR",
+    "FUE"
+   ],
+   "ca": {
+    "tipo": "sin_armadura",
+    "extra": null
+   },
+   "ataques": [
+    {
+     "n": "Daga",
+     "dado": "1d4",
+     "tipo": "perforante",
+     "prop": "sutil",
+     "nota": "Sutil",
+     "arrojadiza": null
+    }
+   ],
+   "equipo": [
+    "Libro de conjuros",
+    "Daga",
+    "Foco arcano",
+    "Túnica",
+    "Tinta y pluma",
+    "Mochila de erudito"
+   ],
+   "rasgos": {
+    "1": [
+     "Lanzamiento de conjuros (INT) con libro de conjuros",
+     "Recuperación arcana"
+    ],
+    "2": [
+     "Erudito: pericia en una habilidad de conocimiento"
+    ],
+    "3": []
+   },
+   "subclases": {
+    "Evocador": {
+     "rasgos": [
+      "Evocador: Evocación experta y Esculpir conjuros"
+     ]
+    },
+    "Adivino": {
+     "rasgos": [
+      "Adivino: Experto en adivinación y Portento (2 dados d20 por descanso largo)"
+     ]
+    }
+   },
+   "conjuros": {
+    "car": "INT",
+    "trucos": {
+     "1": 3,
+     "2": 3,
+     "3": 3
+    },
+    "preparados": {
+     "1": 4,
+     "2": 5,
+     "3": 6
+    },
+    "espacios": {
+     "1": {
+      "1": 2
+     },
+     "2": {
+      "1": 3
+     },
+     "3": {
+      "1": 4,
+      "2": 2
+     }
+    },
+    "lista": {
+     "0": [
+      {
+       "n": "Rayo de fuego",
+       "atk": "1d10 fuego"
+      },
+      {
+       "n": "Rayo de escarcha",
+       "atk": "1d8 frío"
+      },
+      "Luz",
+      "Mano de mago",
+      "Prestidigitación",
+      "Ilusión menor"
+     ],
+     "1": [
+      "Armadura de mago",
+      "Proyectil mágico",
+      "Escudo",
+      "Dormir",
+      "Detectar magia",
+      "Hechizar persona",
+      "Identificar",
+      "Onda atronadora"
+     ],
+     "2": [
+      "Paso brumoso",
+      "Imagen múltiple",
+      "Esfera flamígera",
+      "Invisibilidad",
+      "Rayo abrasador",
+      "Telaraña"
+     ]
+    }
+   }
+  },
+  "hechicero": {
+   "nombre": "Hechicero",
+   "estilo": [
+    "lanzador"
+   ],
+   "dg": 6,
+   "salvaciones": [
+    "CON",
+    "CAR"
+   ],
+   "armaduras": [],
+   "armas": "Armas simples",
+   "herramientas": "",
+   "habilidades": {
+    "n": 2,
+    "opciones": [
+     "Arcana",
+     "Engaño",
+     "Perspicacia",
+     "Intimidación",
+     "Persuasión",
+     "Religión"
+    ]
+   },
+   "prioridad": [
+    "CAR",
+    "CON",
+    "DES",
+    "SAB",
+    "INT",
+    "FUE"
+   ],
+   "ca": {
+    "tipo": "sin_armadura",
+    "extra": null
+   },
+   "ataques": [
+    {
+     "n": "Daga",
+     "dado": "1d4",
+     "tipo": "perforante",
+     "prop": "sutil",
+     "nota": "Sutil",
+     "arrojadiza": null
+    }
+   ],
+   "equipo": [
+    "Daga",
+    "Foco arcano",
+    "Ropa de viaje",
+    "Equipo de explorador"
+   ],
+   "rasgos": {
+    "1": [
+     "Lanzamiento de conjuros (CAR)",
+     "Hechicería innata"
+    ],
+    "2": [
+     "Fuente de magia: puntos de hechicería 2",
+     "Metamagia (2 opciones)"
+    ],
+    "3": [
+     "Puntos de hechicería: 3"
+    ]
+   },
+   "elecciones": [
+    {
+     "nivel": 2,
+     "titulo": "Metamagia",
+     "n": 2,
+     "opciones": [
+      "Conjuro acelerado",
+      "Conjuro gemelo",
+      "Conjuro sutil",
+      "Conjuro potenciado",
+      "Conjuro cuidadoso",
+      "Conjuro distante"
+     ]
+    }
+   ],
+   "subclases": {
+    "Linaje dracónico": {
+     "pg_por_nivel": 1,
+     "ca": {
+      "tipo": "sin_armadura",
+      "extra": "CAR"
+     },
+     "rasgos": [
+      "Dracónico: Resiliencia dracónica (+1 PG por nivel; CA 10 + DES + CAR sin armadura)",
+      "Dracónico: afinidad elemental, idioma dracónico y conjuros de linaje"
+     ]
+    },
+    "Hechicería salvaje": {
+     "rasgos": [
+      "Salvaje: Oleadas de magia salvaje y Mareas del caos"
+     ]
+    }
+   },
+   "conjuros": {
+    "car": "CAR",
+    "trucos": {
+     "1": 4,
+     "2": 4,
+     "3": 4
+    },
+    "preparados": {
+     "1": 2,
+     "2": 4,
+     "3": 6
+    },
+    "espacios": {
+     "1": {
+      "1": 2
+     },
+     "2": {
+      "1": 3
+     },
+     "3": {
+      "1": 4,
+      "2": 2
+     }
+    },
+    "lista": {
+     "0": [
+      {
+       "n": "Rayo de fuego",
+       "atk": "1d10 fuego"
+      },
+      {
+       "n": "Rayo de escarcha",
+       "atk": "1d8 frío"
+      },
+      "Luz",
+      "Mano de mago",
+      "Prestidigitación",
+      "Contacto helado"
+     ],
+     "1": [
+      "Escudo",
+      "Proyectil mágico",
+      "Dormir",
+      "Detectar magia",
+      "Hechizar persona",
+      "Orbe cromático",
+      "Onda atronadora"
+     ],
+     "2": [
+      "Paso brumoso",
+      "Imagen múltiple",
+      "Esfera flamígera",
+      "Invisibilidad",
+      "Rayo abrasador",
+      "Sugestión"
+     ]
+    }
+   }
+  }
+ },
+ "especies": {
+  "humano": {
+   "nombre": "Humano",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "rasgos": [
+    "Ingenio: Inspiración heroica tras cada descanso largo",
+    "Hábil: competencia en una habilidad adicional",
+    "Versátil: una dote de origen adicional"
+   ]
+  },
+  "aasimar": {
+   "nombre": "Aasimar",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "rasgos": [
+    "Visión en la oscuridad 60 pies",
+    "Resistencias celestiales: necrótico y radiante",
+    "Manos curativas: una vez por descanso largo, cura d4 por cada punto de competencia",
+    "Luz portadora: conoce el truco Luz",
+    "Revelación celestial (nivel 3): acción adicional, 1 minuto, una vez por descanso largo"
+   ]
+  },
+  "dragonborn": {
+   "nombre": "Dragonborn",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "elecciones": [
+    {
+     "titulo": "Ascendencia dracónica",
+     "n": 1,
+     "opciones": [
+      "Azul (relámpago)",
+      "Rojo (fuego)",
+      "Verde (veneno)",
+      "Blanco (frío)",
+      "Negro (ácido)",
+      "Oro (fuego)",
+      "Plata (frío)",
+      "Bronce (relámpago)"
+     ]
+    }
+   ],
+   "rasgos": [
+    "Visión en la oscuridad 60 pies",
+    "Aliento de dragón: cono de 15 pies, salvación de DES, 1d10 (competencia veces por descanso largo)",
+    "Resistencia al tipo de daño de su ascendencia"
+   ]
+  },
+  "enano": {
+   "nombre": "Enano",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "pg_por_nivel": 1,
+   "rasgos": [
+    "Visión en la oscuridad 120 pies",
+    "Resistencia enana: resistencia al veneno y ventaja contra envenenamiento",
+    "Dureza enana: +1 PG por nivel (ya incluido)",
+    "Sentido de la piedra: sentido de la vibración 60 pies sobre piedra"
+   ]
+  },
+  "goliath": {
+   "nombre": "Goliath",
+   "velocidad": 35,
+   "tamano": "Mediano",
+   "elecciones": [
+    {
+     "titulo": "Ascendencia gigante",
+     "n": 1,
+     "opciones": [
+      "Gigante de piedra (Resistencia de piedra)",
+      "Gigante de fuego (Quemadura)",
+      "Gigante de escarcha (Escalofrío)",
+      "Gigante de las colinas (Tumbo)",
+      "Gigante de las nubes (Salto de las nubes)",
+      "Gigante de las tormentas (Trueno)"
+     ]
+    }
+   ],
+   "rasgos": [
+    "Ascendencia gigante: competencia veces por descanso largo",
+    "Forma grande (nivel 5)",
+    "Constitución poderosa"
+   ]
+  },
+  "orco": {
+   "nombre": "Orco",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "rasgos": [
+    "Visión en la oscuridad 120 pies",
+    "Oleada de adrenalina: Correr como acción adicional y PG temporales igual a la competencia (competencia veces por descanso largo)",
+    "Aguante implacable: una vez por descanso largo, al caer a 0 PG queda con 1 PG"
+   ]
+  },
+  "tiefling": {
+   "nombre": "Tiefling",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "elecciones": [
+    {
+     "titulo": "Legado ultraterreno",
+     "n": 1,
+     "opciones": [
+      "Abisal (resistencia al veneno)",
+      "Ínfero (resistencia al fuego)",
+      "Infernal (resistencia al fuego)"
+     ]
+    }
+   ],
+   "rasgos": [
+    "Visión en la oscuridad 60 pies",
+    "Presencia ultraterrena: conoce Taumaturgia"
+   ]
+  },
+  "mediano": {
+   "nombre": "Mediano (halfling)",
+   "velocidad": 30,
+   "tamano": "Pequeño",
+   "rasgos": [
+    "Afortunado: repite un 1 natural en un d20",
+    "Valiente: ventaja contra asustado",
+    "Agilidad mediana: atraviesa espacios de criaturas mayores",
+    "Sigilo natural"
+   ]
+  },
+  "elfo": {
+   "nombre": "Elfo",
+   "velocidad": 30,
+   "tamano": "Mediano",
+   "rasgos": [
+    "Visión en la oscuridad 60 pies",
+    "Ascendencia feérica: ventaja contra hechizado",
+    "Trance: 4 horas de descanso consciente",
+    "Sentidos agudos: competencia en Percepción, Perspicacia o Supervivencia"
+   ]
+  }
+ },
+ "trasfondos": {
+  "soldado": {
+   "nombre": "Soldado",
+   "caracteristicas": [
+    "FUE",
+    "DES",
+    "CON"
+   ],
+   "habilidades": [
+    "Atletismo",
+    "Intimidación"
+   ],
+   "herramienta": "Un juego de mesa",
+   "dote": "Atacante salvaje",
+   "equipo": [
+    "Equipo de soldado",
+    "Insignia de rango"
+   ]
+  },
+  "acolito": {
+   "nombre": "Acólito",
+   "caracteristicas": [
+    "INT",
+    "SAB",
+    "CAR"
+   ],
+   "habilidades": [
+    "Perspicacia",
+    "Religión"
+   ],
+   "herramienta": "Útiles de caligrafía",
+   "dote": "Iniciado en magia (clérigo)",
+   "equipo": [
+    "Libro de oraciones",
+    "Ropa de sacerdote"
+   ]
+  },
+  "criminal": {
+   "nombre": "Criminal",
+   "caracteristicas": [
+    "DES",
+    "CON",
+    "INT"
+   ],
+   "habilidades": [
+    "Juego de Manos",
+    "Sigilo"
+   ],
+   "herramienta": "Herramientas de ladrón",
+   "dote": "Alerta",
+   "equipo": [
+    "Palanqueta",
+    "Ropa oscura"
+   ]
+  },
+  "sabio": {
+   "nombre": "Sabio",
+   "caracteristicas": [
+    "CON",
+    "INT",
+    "SAB"
+   ],
+   "habilidades": [
+    "Arcana",
+    "Historia"
+   ],
+   "herramienta": "Útiles de caligrafía",
+   "dote": "Iniciado en magia (mago)",
+   "equipo": [
+    "Bastón",
+    "Libros de estudio"
+   ]
+  },
+  "guia": {
+   "nombre": "Guía",
+   "caracteristicas": [
+    "DES",
+    "CON",
+    "SAB"
+   ],
+   "habilidades": [
+    "Sigilo",
+    "Supervivencia"
+   ],
+   "herramienta": "Herramientas de cartógrafo",
+   "dote": "Iniciado en magia (druida)",
+   "equipo": [
+    "Saco de dormir",
+    "Mapa de la región"
+   ]
+  },
+  "artista": {
+   "nombre": "Artista",
+   "caracteristicas": [
+    "FUE",
+    "DES",
+    "CAR"
+   ],
+   "habilidades": [
+    "Acrobacias",
+    "Interpretación"
+   ],
+   "herramienta": "Un instrumento musical",
+   "dote": "Músico",
+   "equipo": [
+    "Instrumento musical",
+    "Ropa de artista"
+   ]
+  }
+ }
+}

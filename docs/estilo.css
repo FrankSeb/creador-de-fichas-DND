@@ -1,0 +1,58 @@
+:root {
+  --fondo: #f6f1e7; --panel: #fffdf8; --texto: #231f1a; --suave: #6b6257; --borde: #ddd2bd;
+  --acento: #8b1e2d; --acento-texto: #fff; --ok: #2f6f4e; --error: #a3201f;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fondo: #1b1815; --panel: #25211d; --texto: #efe8dc; --suave: #a79d8d; --borde: #3b352e;
+    --acento: #c0485a; --acento-texto: #fff; --ok: #6fc69a; --error: #ff8a84; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.cabecera { padding: 2rem 1rem 1rem; max-width: 60rem; margin: 0 auto; }
+.cabecera h1 { margin: 0 0 .25rem; font-size: 1.9rem; letter-spacing: .01em; }
+.cabecera p { margin: 0; color: var(--suave); }
+main { max-width: 60rem; margin: 0 auto; padding: 0 1rem 2rem; display: grid; gap: 1rem; }
+.panel { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 1.25rem; }
+.panel h2 { margin: 0 0 .75rem; font-size: 1.2rem; display: flex; align-items: center; gap: .6rem; }
+.num { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: var(--acento); color: var(--acento-texto); font-size: .95rem; }
+.ayuda { margin: 0 0 .75rem; color: var(--suave); }
+.fila { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .75rem; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .9rem; }
+label { display: grid; gap: .3rem; font-size: .92rem; color: var(--suave); }
+input[type=text], input[type=number], select {
+  font: inherit; color: var(--texto); background: var(--fondo); border: 1px solid var(--borde);
+  border-radius: 8px; padding: .5rem .6rem; width: 100%; }
+input[type=file] { font: inherit; max-width: 100%; }
+button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--borde);
+  background: var(--panel); color: var(--texto); padding: .55rem .95rem; }
+button:hover:not(:disabled) { border-color: var(--acento); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.principal { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); font-weight: 600; }
+button.secundario { color: var(--suave); }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+details { margin-top: .9rem; border-top: 1px solid var(--borde); padding-top: .6rem; }
+summary { cursor: pointer; font-weight: 600; }
+.contador { color: var(--suave); font-weight: 400; margin-left: .4rem; }
+.opciones { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: .6rem; }
+.opciones label { display: flex; align-items: center; gap: .4rem; color: var(--texto); }
+.opciones .todos { margin-left: auto; }
+.estado { margin: .6rem 0 0; color: var(--suave); }
+.estado.ok { color: var(--ok); }
+.aviso { color: var(--error); }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .9rem; margin-top: 1rem; }
+.tarjeta { border: 1px solid var(--borde); border-radius: 10px; padding: .9rem; display: grid; gap: .5rem; background: var(--fondo); }
+.tarjeta input[type=text] { font-weight: 700; font-size: 1.05rem; }
+.tarjeta .linea { color: var(--suave); font-size: .92rem; margin: 0; }
+.caract { display: grid; grid-template-columns: repeat(6, 1fr); gap: .25rem; text-align: center; font-size: .78rem; color: var(--suave); }
+.caract b { display: block; font-size: 1rem; color: var(--texto); }
+.vitales { display: flex; flex-wrap: wrap; gap: .3rem .8rem; font-size: .92rem; }
+.tarjeta .acciones { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tarjeta .acciones button { padding: .4rem .7rem; font-size: .9rem; }
+.notas ul { margin: 0; padding-left: 1.2rem; color: var(--suave); }
+.notas li { margin: .3rem 0; }
+.pie { text-align: center; padding: 1rem 1rem 2rem; color: var(--suave); }
+.pie a { color: var(--acento); }
+@media (prefers-reduced-motion: no-preference) { button { transition: border-color .15s; } }

@@ -1,0 +1,53 @@
+# Especies de D&D 2024 (Manual del Jugador 2024). pg_por_nivel: PG extra por nivel.
+humano:
+  nombre: Humano
+  velocidad: 30
+  tamano: Mediano
+  rasgos: ['Ingenio: Inspiración heroica tras cada descanso largo', 'Hábil: competencia en una habilidad adicional', 'Versátil: una dote de origen adicional']
+aasimar:
+  nombre: Aasimar
+  velocidad: 30
+  tamano: Mediano
+  rasgos: ['Visión en la oscuridad 60 pies', 'Resistencias celestiales: necrótico y radiante', 'Manos curativas: una vez por descanso largo, cura d4 por cada punto de competencia', 'Luz portadora: conoce el truco Luz', 'Revelación celestial (nivel 3): acción adicional, 1 minuto, una vez por descanso largo']
+dragonborn:
+  nombre: Dragonborn
+  velocidad: 30
+  tamano: Mediano
+  elecciones:
+    - {titulo: Ascendencia dracónica, n: 1, opciones: [Azul (relámpago), Rojo (fuego), Verde (veneno), Blanco (frío), Negro (ácido), Oro (fuego), Plata (frío), Bronce (relámpago)]}
+  rasgos: ['Visión en la oscuridad 60 pies', 'Aliento de dragón: cono de 15 pies, salvación de DES, 1d10 (competencia veces por descanso largo)', 'Resistencia al tipo de daño de su ascendencia']
+enano:
+  nombre: Enano
+  velocidad: 30
+  tamano: Mediano
+  pg_por_nivel: 1
+  rasgos: ['Visión en la oscuridad 120 pies', 'Resistencia enana: resistencia al veneno y ventaja contra envenenamiento', 'Dureza enana: +1 PG por nivel (ya incluido)', 'Sentido de la piedra: sentido de la vibración 60 pies sobre piedra']
+goliath:
+  nombre: Goliath
+  velocidad: 35
+  tamano: Mediano
+  elecciones:
+    - {titulo: Ascendencia gigante, n: 1, opciones: [Gigante de piedra (Resistencia de piedra), Gigante de fuego (Quemadura), Gigante de escarcha (Escalofrío), Gigante de las colinas (Tumbo), Gigante de las nubes (Salto de las nubes), Gigante de las tormentas (Trueno)]}
+  rasgos: ['Ascendencia gigante: competencia veces por descanso largo', 'Forma grande (nivel 5)', 'Constitución poderosa']
+orco:
+  nombre: Orco
+  velocidad: 30
+  tamano: Mediano
+  rasgos: ['Visión en la oscuridad 120 pies', 'Oleada de adrenalina: Correr como acción adicional y PG temporales igual a la competencia (competencia veces por descanso largo)', 'Aguante implacable: una vez por descanso largo, al caer a 0 PG queda con 1 PG']
+tiefling:
+  nombre: Tiefling
+  velocidad: 30
+  tamano: Mediano
+  elecciones:
+    - {titulo: Legado ultraterreno, n: 1, opciones: [Abisal (resistencia al veneno), Ínfero (resistencia al fuego), Infernal (resistencia al fuego)]}
+  rasgos: ['Visión en la oscuridad 60 pies', 'Presencia ultraterrena: conoce Taumaturgia']
+mediano:
+  nombre: Mediano (halfling)
+  velocidad: 30
+  tamano: Pequeño
+  rasgos: ['Afortunado: repite un 1 natural en un d20', 'Valiente: ventaja contra asustado', 'Agilidad mediana: atraviesa espacios de criaturas mayores', 'Sigilo natural']
+elfo:
+  nombre: Elfo
+  velocidad: 30
+  tamano: Mediano
+  rasgos: ['Visión en la oscuridad 60 pies', 'Ascendencia feérica: ventaja contra hechizado', 'Trance: 4 horas de descanso consciente', 'Sentidos agudos: competencia en Percepción, Perspicacia o Supervivencia']

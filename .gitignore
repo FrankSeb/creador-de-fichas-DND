@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+salida/*
+!salida/.gitkeep
+# La ficha oficial editable solo permite fotocopia para uso personal: no se sube al repo.
+plantilla/*.pdf

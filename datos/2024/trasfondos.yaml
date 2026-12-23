@@ -1,0 +1,43 @@
+# Trasfondos 2024: +2/+1 a las características indicadas, 2 habilidades, 1 herramienta, 1 dote de origen.
+soldado:
+  nombre: Soldado
+  caracteristicas: [FUE, DES, CON]
+  habilidades: [Atletismo, Intimidación]
+  herramienta: Un juego de mesa
+  dote: Atacante salvaje
+  equipo: [Equipo de soldado, Insignia de rango]
+acolito:
+  nombre: Acólito
+  caracteristicas: [INT, SAB, CAR]
+  habilidades: [Perspicacia, Religión]
+  herramienta: Útiles de caligrafía
+  dote: Iniciado en magia (clérigo)
+  equipo: [Libro de oraciones, Ropa de sacerdote]
+criminal:
+  nombre: Criminal
+  caracteristicas: [DES, CON, INT]
+  habilidades: [Juego de Manos, Sigilo]
+  herramienta: Herramientas de ladrón
+  dote: Alerta
+  equipo: [Palanqueta, Ropa oscura]
+sabio:
+  nombre: Sabio
+  caracteristicas: [CON, INT, SAB]
+  habilidades: [Arcana, Historia]
+  herramienta: Útiles de caligrafía
+  dote: Iniciado en magia (mago)
+  equipo: [Bastón, Libros de estudio]
+guia:
+  nombre: Guía
+  caracteristicas: [DES, CON, SAB]
+  habilidades: [Sigilo, Supervivencia]
+  herramienta: Herramientas de cartógrafo
+  dote: Iniciado en magia (druida)
+  equipo: [Saco de dormir, Mapa de la región]
+artista:
+  nombre: Artista
+  caracteristicas: [FUE, DES, CAR]
+  habilidades: [Acrobacias, Interpretación]
+  herramienta: Un instrumento musical
+  dote: Músico
+  equipo: [Instrumento musical, Ropa de artista]
